@@ -8,11 +8,12 @@ import { and, count, eq, ne } from "drizzle-orm";
 // NOTE: Account for daylight savings time
 // All times are in ISO
 // https://greenwichmeantime.com/articles/clocks/iso/
-
-export const REGISTRATION_START_TIME = new Date("2024-10-24T05:56:35Z");
-export const REGISTRATION_END_TIME = new Date("2024-11-20T05:56:35Z");
-export const HUNT_START_TIME = new Date("2024-11-09T05:59:00Z");
-export const HUNT_END_TIME = new Date("2024-11-20T05:56:35Z");
+export const REGISTRATION_START_TIME = new Date("2024-11-17T17:00:00.000Z");
+// TODO: IMPLEMENT REGISTRATION END
+export const REGISTRATION_END_TIME = new Date("2027-11-17T00:00:00Z");
+export const HUNT_START_TIME = new Date("2024-11-23T17:00:00.000Z");
+// TODO: IMPLEMENT HUNT END
+export const HUNT_END_TIME = new Date("2027-11-17T00:00:00Z");
 export const NUMBER_OF_GUESSES_PER_PUZZLE = 20;
 
 /** PUZZLE UNLOCK SYSTEM
@@ -38,18 +39,18 @@ export async function unlockPuzzleAfterSolve(teamId: string, puzzleId: string) {
   await insertUnlock(teamId, [puzzles[nextIndex].id]);
 
   /* Example: adjacency list unlock
-
-  const PUZZLE_UNLOCK_MAP: { [key: string]: string[] } = {
-    puzzle1: ["puzzle1", "puzzle2", "hello"],
-    puzzle2: ["hello", "sorry"],
-    hello: ["sorry", "puzzle2", "puzzle1"],
-    sorry: ["sorry", "puzzle2", "puzzle1"],
-  };
-
-  if (PUZZLE_UNLOCK_MAP[puzzleId]) {
-    await insertUnlock(teamId, PUZZLE_UNLOCK_MAP[puzzleId]);
-  }
-  */
+  
+    const PUZZLE_UNLOCK_MAP: { [key: string]: string[] } = {
+      puzzle1: ["puzzle1", "puzzle2", "hello"],
+      puzzle2: ["hello", "sorry"],
+      hello: ["sorry", "puzzle2", "puzzle1"],
+      sorry: ["sorry", "puzzle2", "puzzle1"],
+    };
+  
+    if (PUZZLE_UNLOCK_MAP[puzzleId]) {
+      await insertUnlock(teamId, PUZZLE_UNLOCK_MAP[puzzleId]);
+    }
+    */
 
   return null;
 }
@@ -82,10 +83,11 @@ export async function checkFinishHunt(teamId: string, puzzleId: string) {
 
 /** Calculates the total number of hints given to a team */
 export function getTotalHints(teamId: string) {
+  const initialNumberOfHints = 1;
   const currentTime = new Date();
   const timeDifference = currentTime.getTime() - HUNT_START_TIME.getTime(); // In milliseconds
-  const rate = 3 * 60 * 60 * 1000; // 3 hours in milliseconds
-  return Math.floor(timeDifference / rate);
+  const rate = 24 * 60 * 60 * 1000; // 3 hours in milliseconds
+  return initialNumberOfHints + Math.floor(timeDifference / rate);
 }
 
 /** Calculates the total number of hints available to a team */
@@ -139,37 +141,16 @@ export async function getNextPuzzleMap() {
   return nextPuzzleMap;
 
   /* Example: adjacency list unlock
-
-  const PUZZLE_UNLOCK_MAP: { [key: string]: string[] } = {
-    puzzle1: ["puzzle1", "puzzle2", "hello"],
-    puzzle2: ["hello", "sorry"],
-    hello: ["sorry", "puzzle2", "puzzle1"],
-    sorry: ["sorry", "puzzle2", "puzzle1"],
-  };
-
-  if (PUZZLE_UNLOCK_MAP[puzzleId]) {
-    await insertUnlock(teamId, PUZZLE_UNLOCK_MAP[puzzleId]);
-  }
-  */
+  
+    const PUZZLE_UNLOCK_MAP: { [key: string]: string[] } = {
+      puzzle1: ["puzzle1", "puzzle2", "hello"],
+      puzzle2: ["hello", "sorry"],
+      hello: ["sorry", "puzzle2", "puzzle1"],
+      sorry: ["sorry", "puzzle2", "puzzle1"],
+    };
+  
+    if (PUZZLE_UNLOCK_MAP[puzzleId]) {
+      await insertUnlock(teamId, PUZZLE_UNLOCK_MAP[puzzleId]);
+    }
+    */
 }
-
-/**
- * Runs every time a team solves a puzzle.
- */
-// export async function unlockPuzzleAfterSolve(teamId: string, puzzleId: string) {
-//   const nextPuzzles = (await getNextPuzzleMap())[puzzleId];
-
-//   if (!nextPuzzles) {
-//     return null;
-//   }
-
-//   await insertUnlock(
-//     teamId,
-//     nextPuzzles.map((puzzle) => puzzle.id),
-//   );
-// }
-//
-
-/** Checks whether a team has completed the hunt. This is called every time
- * a team submits a correct guess for a puzzle.
- */
