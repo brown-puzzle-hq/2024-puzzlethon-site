@@ -128,7 +128,7 @@ export async function getNumberOfHintsRemaining(teamId: string) {
 /** Checks whether the user can view the solution.
  * WARNING: make sure to exclude certain puzzles if the solutions aren't available.
  */
-export async function canViewSolution(puzzleId: string) {
+export async function canViewSolutions(puzzleId: string) {
   // Get user id
   const session = await auth()!;
   if (!session?.user?.id) {

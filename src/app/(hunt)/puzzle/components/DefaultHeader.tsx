@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { canViewSolution } from "~/hunt.config";
+import { canViewSolutions } from "~/hunt.config";
 
 export default async function DefaultHeader({
   puzzleName,
@@ -27,7 +27,7 @@ export default async function DefaultHeader({
         >
           Hint
         </Link>
-        {hasSolution && (await canViewSolution(puzzleId)) && (
+        {hasSolution && (await canViewSolutions(puzzleId)) && (
           <>
             <span className="text-gray-500">|</span>
             <Link
