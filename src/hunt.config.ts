@@ -5,17 +5,16 @@ import { teams, puzzles, guesses, hints, unlocks } from "./server/db/schema";
 import { and, count, eq, ne } from "drizzle-orm";
 import { redirect } from "next/navigation";
 
-/** REGISTRATION AND HUNT START */
-
 // NOTE: Account for daylight savings time
 // All times are in ISO
 // https://greenwichmeantime.com/articles/clocks/iso/
 
-export const REGISTRATION_START_TIME = new Date("2024-10-24T05:56:35Z");
-export const REGISTRATION_END_TIME = new Date("2024-11-20T05:56:35Z");
-export const HUNT_START_TIME = new Date("2024-11-09T05:59:00Z");
-/** When the hunt ends, the leaderboard locks, solutions drops, and hinting ends. */
-export const HUNT_END_TIME = new Date("2024-11-18T05:56:35Z");
+/** REGISTRATION AND HUNT START */
+export const REGISTRATION_START_TIME = new Date("2024-11-17T17:00:00.000Z");
+// TODO: IMPLEMENT REGISTRATION END
+export const REGISTRATION_END_TIME = new Date("2027-11-17T00:00:00Z");
+export const HUNT_START_TIME = new Date("2024-11-24T17:00:00.000Z");
+export const HUNT_END_TIME = new Date("2027-12-01T00:00:00Z");
 export const NUMBER_OF_GUESSES_PER_PUZZLE = 20;
 
 /** PUZZLE UNLOCK SYSTEM
@@ -23,9 +22,7 @@ export const NUMBER_OF_GUESSES_PER_PUZZLE = 20;
  * You should really avoid changing anything here after the hunt starts
  */
 
-/** Puzzles available at the beginning of the hunt that will never need to be unlocked by the team.
- * This is currently set to the first puzzle in the database alphabetically.
- */
+/** Puzzles available at the beginning of the hunt that will never need to be unlocked by the team. */
 export const INITIAL_PUZZLES = ["example"];
 
 /** Returns a map for the next puzzles unlocked after a puzzle is solved.
@@ -52,18 +49,18 @@ export async function getNextPuzzleMap() {
   return nextPuzzleMap;
 
   /* Example: adjacency list unlock
-
-  const PUZZLE_UNLOCK_MAP: { [key: string]: string[] } = {
-    puzzle1: ["puzzle1", "puzzle2", "hello"],
-    puzzle2: ["hello", "sorry"],
-    hello: ["sorry", "puzzle2", "puzzle1"],
-    sorry: ["sorry", "puzzle2", "puzzle1"],
-  };
-
-  if (PUZZLE_UNLOCK_MAP[puzzleId]) {
-    await insertUnlock(teamId, PUZZLE_UNLOCK_MAP[puzzleId]);
-  }
-  */
+  
+    const PUZZLE_UNLOCK_MAP: { [key: string]: string[] } = {
+      puzzle1: ["puzzle1", "puzzle2", "hello"],
+      puzzle2: ["hello", "sorry"],
+      hello: ["sorry", "puzzle2", "puzzle1"],
+      sorry: ["sorry", "puzzle2", "puzzle1"],
+    };
+  
+    if (PUZZLE_UNLOCK_MAP[puzzleId]) {
+      await insertUnlock(teamId, PUZZLE_UNLOCK_MAP[puzzleId]);
+    }
+    */
 }
 
 /** Handles puzzle unlocks after a puzzle is solved.
@@ -106,17 +103,13 @@ export async function checkFinishHunt(teamId: string, puzzleId: string) {
  * Teams cannot have more than one outstanding request at a time.
  */
 
-/** Calculates the total number of hints given to a team.
- * Teams start off with 1 hint and earn an additional 1 hint every day.
- * Teams stop receiving more hints when the hunt ends.
- */
+/** Calculates the total number of hints given to a team */
 export function getTotalHints(teamId: string) {
+  const initialNumberOfHints = 1;
   const currentTime = new Date();
-  const timeDifference =
-    Math.min(currentTime.getTime(), HUNT_END_TIME.getTime()) -
-    HUNT_START_TIME.getTime(); // In milliseconds
-  const rate = 3 * 60 * 60 * 1000; // 3 hours in milliseconds
-  return Math.floor(timeDifference / rate);
+  const timeDifference = currentTime.getTime() - HUNT_START_TIME.getTime(); // In milliseconds
+  const rate = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+  return initialNumberOfHints + Math.floor(timeDifference / rate);
 }
 
 /** Calculates the total number of hints available to a team */
@@ -132,8 +125,8 @@ export async function getNumberOfHintsRemaining(teamId: string) {
 
 /** Solution drop system */
 
-/** Determines whether the user can view the solutions.
- * WARNING: make sure to exclude certain puzzles if the solutions aren't available
+/** Checks whether the user can view the solution.
+ * WARNING: make sure to exclude certain puzzles if the solutions aren't available.
  */
 export async function canViewSolutions(puzzleId: string) {
   // Get user id
@@ -153,6 +146,7 @@ export async function canViewSolutions(puzzleId: string) {
   return session.user.role == "admin" || isSolved || new Date() > HUNT_END_TIME;
 }
 
+/** Checks whether the user can view the puzzle. */
 export async function canViewPuzzle(puzzleId: string) {
   // Check if team has unlocked the puzzle yet
   const session = await auth()!;
@@ -170,5 +164,7 @@ export async function canViewPuzzle(puzzleId: string) {
       ),
     }));
 
-  return session.user.role == "admin" || isUnlocked || new Date() > HUNT_END_TIME;
+  return (
+    session.user.role == "admin" || isUnlocked || new Date() > HUNT_END_TIME
+  );
 }
