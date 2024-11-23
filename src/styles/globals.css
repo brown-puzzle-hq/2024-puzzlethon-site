@@ -6,7 +6,13 @@
   :root {
     --radius: 0.5rem;
   }
+
   h1 {
-    @apply text-2xl font-bold; /* Adjust these values as needed */
+    @apply text-2xl font-bold;
+    /* Adjust these values as needed */
   }
+}
+
+div {
+  margin: auto;
 }
