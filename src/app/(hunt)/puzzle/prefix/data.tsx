@@ -23,7 +23,7 @@ export function PuzzleBody() {
 }
 
 export function SolutionBody() {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1Kkz50pfOw-gezE-y0LXWNtyv54RGI9444GvujPBZ20s/edit?usp=sharing"></a></div>;
+  return <div className="text-center"><a href="https://docs.google.com/document/d/1Kkz50pfOw-gezE-y0LXWNtyv54RGI9444GvujPBZ20s/edit?usp=sharing">Solution.</a></div>;
 }
 
 export const copyText = `This is the text copied for the puzzle.
