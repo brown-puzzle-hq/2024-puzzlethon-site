@@ -73,9 +73,9 @@ export function PasswordResetForm({ teamId }: PasswordResetForm) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel className="text-zinc-700">Password</FormLabel>
               <FormControl>
-                <Input type="password" {...field} />
+                <Input type="password" className="text-zinc-700" {...field} />
               </FormControl>
               <FormDescription>Don't forget this again.</FormDescription>
               <FormMessage>{error}</FormMessage>
@@ -87,9 +87,9 @@ export function PasswordResetForm({ teamId }: PasswordResetForm) {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Confirm Password</FormLabel>
+              <FormLabel className="text-zinc-700">Confirm Password</FormLabel>
               <FormControl>
-                <Input type="password" {...field} />
+                <Input className="text-zinc-700" type="password" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

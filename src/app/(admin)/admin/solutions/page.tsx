@@ -59,10 +59,12 @@ export default async function Home() {
                         className="hover:underline"
                       >
                         {
-                          (await db.query.puzzles.findFirst({
-                            where: eq(puzzles.id, puzzleId),
-                            columns: { name: true },
-                          }))?.name
+                          (
+                            await db.query.puzzles.findFirst({
+                              where: eq(puzzles.id, puzzleId),
+                              columns: { name: true },
+                            })
+                          )?.name
                         }
                       </Link>
                     ))}

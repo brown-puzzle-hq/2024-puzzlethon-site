@@ -62,7 +62,11 @@ export function LoginForm() {
             <FormItem>
               <FormLabel>Username</FormLabel>
               <FormControl>
-                <Input placeholder="jcarberr" {...field} />
+                <Input
+                  className="placeholder:text-slate-300"
+                  placeholder="jcarberr"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -75,7 +79,12 @@ export function LoginForm() {
             <FormItem>
               <FormLabel>Password</FormLabel>
               <FormControl>
-                <Input type="password" placeholder="password" {...field} />
+                <Input
+                  type="password"
+                  className="placeholder:text-slate-300"
+                  placeholder="password"
+                  {...field}
+                />
               </FormControl>
               <FormMessage>{error}</FormMessage>
             </FormItem>
@@ -84,7 +93,7 @@ export function LoginForm() {
         <Button type="submit">Log In</Button>
         <div className="py-2 text-sm">
           New to the hunt?{" "}
-          <Link href="/register" className="text-blue-600 hover:underline">
+          <Link href="/register" className="text-perwinkle hover:underline">
             Register
           </Link>
         </div>
