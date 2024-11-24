@@ -116,7 +116,7 @@ export async function insertHint(puzzleId: string, hint: string) {
     const user = await db.query.teams.findFirst({
       where: eq(teams.id, session.user.id),
     });
-  
+
     // TODO: get specific hint ID
     await axios.post(process.env.DISCORD_WEBHOOK_URL!, {
       content: `🙏 **Hint** [request](https://puzzlethon.brownpuzzle.club/admin/hints) by [${user?.username}](https://puzzlethon.brownpuzzle.club/teams/${user?.username}) on [${puzzleId}](https://puzzlethon.brownpuzzle.club/puzzle/${puzzleId}): _${hint}_ <@&1310029428864057504>`,
