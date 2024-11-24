@@ -10,21 +10,19 @@ export const puzzleId = "gate-lock";
  * The `PuzzleBody` renders above the guess submission form. Put flavor text, images,
  * and interactive puzzle components here.
  */
-export function PuzzleBody(): JSX.Element {
-  return (
-    <div>
-      <div className="mb-6 text-center">
-        <i>
-          This is a metameta; it uses the answers of Public Eye Exam, Maize
-          Maze, and Alice in Poker Hand.
-        </i>
-      </div>
-      <div className="text-center">
-        This maze took [2][4] hours to construct. How will you get out?
-      </div>
+export const puzzleBody = (
+  <div>
+    <div className="mb-6 text-center">
+      <i>
+        This is a metameta; it uses the answers of Public Eye Exam, Maize Maze,
+        and Alice in Poker Hand.
+      </i>
     </div>
-  );
-}
+    <div className="text-center">
+      This maze took [2][4] hours to construct. How will you get out?
+    </div>
+  </div>
+);
 
 /**
  * The `SolutionBody` renders in the solution page.
@@ -32,7 +30,6 @@ export function PuzzleBody(): JSX.Element {
  */
 export function SolutionBody(): JSX.Element | null {
   return null;
-  // return <div className="text-center">This is an example solution.</div>;
 }
 
 export const copyText = `This is a metameta; it uses the answers of Public Eye Exam, Maize Maze, and Alice in Poker Hand.
