@@ -52,7 +52,7 @@ export default async function Home() {
 
     const puzzlePiece = numberToPuzzlePieces[puzzleNumber]!;
     if (puzzlePieces) {
-      puzzlePieces.concat({ ...puzzlePiece });
+      puzzlePieces = puzzlePieces.concat(puzzlePiece);
     }
 
     const puzzleSection = numberToPuzzleSections[puzzleNumber];
