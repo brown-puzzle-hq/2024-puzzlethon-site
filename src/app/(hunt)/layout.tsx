@@ -1,6 +1,7 @@
 import "~/styles/globals.css";
-import { HuntTopNav, HuntTopNavSpacer } from "../nav/HuntTopNav";
+import { HuntTopNav } from "../nav/HuntTopNav";
 import { Toaster } from "@/components/ui/toaster";
+import { HuntTopNavSpacer } from "../nav/HuntTopNavSpacer";
 
 export default function RootLayout({
   children,
@@ -9,7 +10,7 @@ export default function RootLayout({
     <>
       <HuntTopNav />
       <HuntTopNavSpacer />
-      <main className="mx-5 mb-5 flex min-h-[calc(100vh-80px-5rem)]">
+      <main className="flex min-h-[calc(100vh-80px)]">
         {children}
       </main>
       <Toaster />
