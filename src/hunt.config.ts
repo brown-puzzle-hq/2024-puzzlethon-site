@@ -200,7 +200,7 @@ export async function canViewSolution(puzzleId: string) {
     where: and(
       eq(guesses.teamId, session.user.id),
       eq(guesses.puzzleId, puzzleId),
-      guesses.isCorrect,
+      eq(guesses.isCorrect, true),
     ),
   }));
 

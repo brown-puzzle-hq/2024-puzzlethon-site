@@ -1,28 +1,30 @@
-import { eq } from "drizzle-orm";
-import DefaultHeader from "../components/DefaultHeader";
+import { redirect } from "next/navigation";
 import { db } from "~/server/db";
-import { puzzles } from "~/server/db/schema";
+import { eq, and } from "drizzle-orm";
+import { puzzles, unlocks } from "~/server/db/schema";
+
+import { puzzleId, SolutionBody } from "./data";
+import DefaultHeader from "../components/DefaultHeader";
 
 export default async function RootLayout({
   children,
-  params,
-}: Readonly<{ children: React.ReactNode; params: Promise<{ slug: string }> }>) {
-  const { slug } = await params;
-
+}: Readonly<{ children: React.ReactNode }>) {
   // Get puzzle name
   const puzzle = await db.query.puzzles.findFirst({
-    where: eq(puzzles.id, slug),
+    where: eq(puzzles.id, puzzleId),
   })!;
   if (!puzzle) {
-    throw new Error("Puzzle does not exist in database");
+    redirect("/404");
   }
+
+  const hasSolution = !!SolutionBody();
 
   return (
     <div className="flex w-2/3 min-w-36 grow flex-col items-center">
       <DefaultHeader
-        puzzleId={slug}
+        puzzleId={puzzleId}
         puzzleName={puzzle.name}
-        hasSolution={true}
+        hasSolution={hasSolution}
       />
       {children}
     </div>
