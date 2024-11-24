@@ -8,6 +8,8 @@ export function cn(...inputs: ClassValue[]) {
 export function formatTime(time: any) {
   if (!time) {
     return "";
+  } else if (typeof time === "string") {
+    time = new Date(time);
   }
   return time.toLocaleString("en-US");
 }
