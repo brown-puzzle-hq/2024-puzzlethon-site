@@ -64,7 +64,9 @@ export default function PuzzleTable({
                 className="cursor-pointer hover:bg-darkblue"
                 key={puzzle.id}
               >
-                <TableCell>{puzzle.name}</TableCell>
+                <TableCell>
+                  {puzzle.name.trim() ? puzzle.name : "\u200b"}
+                </TableCell>
                 <TableCell>
                   {solvedPuzzles.some((sp) => sp.puzzleId === puzzle.id) && (
                     <p className="text-emerald-300">{puzzle.answer}</p>
