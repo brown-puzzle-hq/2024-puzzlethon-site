@@ -36,7 +36,3 @@ export function SolutionBody(): JSX.Element | null {
   return null;
   // return <div className="text-center">This is an example solution.</div>;
 }
-
-export const copyText = `This is the text copied for the puzzle.
-Write\tto create a tab.
-Put text on a new line to paste onto a new spreadsheet line.`;

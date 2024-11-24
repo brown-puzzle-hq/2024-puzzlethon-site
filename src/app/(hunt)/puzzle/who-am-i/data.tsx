@@ -29,13 +29,3 @@ export function SolutionBody(): JSX.Element | null {
   return null;
   // return <div className="text-center">This is an example solution.</div>;
 }
-
-export const copyText = `And we're off to the races! These were years where all three were won by one. 
-But who won, and what number were they to take the crowns?
-
-1919
-1935
-1941
-1946
-1977
-2015`;
