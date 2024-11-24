@@ -31,10 +31,7 @@ export default async function Page() {
     return (
       <>
         <div className="mb-6 mt-4 text-center">
-          <i>
-            This is a metameta; it uses the answers of Public Eye Exam, Maize
-            Maze, and Alice in Poker Hand.
-          </i>
+          <i>This is a metameta; it uses the answers of the three metas.</i>
         </div>
         <div>
           {metasSolved.length} of {metas.length} metas solved.
@@ -55,6 +52,7 @@ export default async function Page() {
         <div className="mt-4">{puzzleBody}</div>
         {copyText && <CopyButton copyText={copyText}></CopyButton>}
       </div>
+      <div>Public Eye Exam Maize Maze Alice in Poker Hand</div>
       {!isSolved && <GateLockEscape />}
     </>
   );
