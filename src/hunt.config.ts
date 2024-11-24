@@ -87,7 +87,7 @@ export async function checkFinishHunt(teamId: string, puzzleId: string) {
   query = await db
     .select({ count: count() })
     .from(guesses)
-    .where(and(eq(guesses.teamId, teamId), guesses.isCorrect));
+    .where(and(eq(guesses.teamId, teamId), eq(guesses.isCorrect, true)));
   const numberOfSolves = query[0] ? query[0].count : 0;
 
   if (numberOfPuzzles === numberOfSolves) {
@@ -139,7 +139,7 @@ export async function canViewSolution(puzzleId: string) {
     where: and(
       eq(guesses.teamId, session.user.id),
       eq(guesses.puzzleId, puzzleId),
-      guesses.isCorrect,
+      eq(guesses.isCorrect, true),
     ),
   }));
 
