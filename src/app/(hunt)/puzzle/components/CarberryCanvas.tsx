@@ -2,7 +2,13 @@
 import "@pixi/events";
 import { Stage, Sprite } from "@pixi/react";
 
-export default function Canvas({ images, url }: { images: string[], url: string }) {
+export default function Canvas({
+  images,
+  url,
+}: {
+  images: string[];
+  url: string;
+}) {
   const onDragStart = (event: any) => {
     const sprite = event.currentTarget;
     if (sprite) {
