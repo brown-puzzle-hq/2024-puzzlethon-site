@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import CarberryCanvas from "../components/CarberryCanvas";
 import Image from "next/image";
-import HELENOFTROY from "./solution/HELENOFTROY.png"
+import HELENOFTROY from "./solution/HELENOFTROY.png";
 
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
@@ -42,13 +42,8 @@ export function SolutionBody(): JSX.Element | null {
   return (
     <div className="mb-6">
       <p>This is what the image unscrambles to:</p>
-      <div className="flex py-4 justify-center">
-        <Image
-          width={500}
-          height={500}
-          src={HELENOFTROY}
-          alt="Hector"
-        />
+      <div className="flex justify-center py-4">
+        <Image width={500} height={500} src={HELENOFTROY} alt="Hector" />
       </div>
       <p>
         A reverse image search yields a Harvard site saying that the person in

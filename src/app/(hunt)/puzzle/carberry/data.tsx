@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import CarberryCanvas from "../components/CarberryCanvas";
 import Image from "next/image";
-import HECTOR from "./solution/HECTOR.jpg"
+import HECTOR from "./solution/HECTOR.jpg";
 
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
@@ -26,7 +26,9 @@ export function PuzzleBody(): JSX.Element {
   return (
     <div className="mb-6 text-center">
       <i>You come upon a cracked pot. Who is the person on the right?</i>
-      <div className="mt-10 flex"><CarberryCanvas images={images} url={`/puzzle/${puzzleId}/`}/></div>
+      <div className="mt-10 flex">
+        <CarberryCanvas images={images} url={`/puzzle/${puzzleId}/`} />
+      </div>
     </div>
   );
 }
@@ -40,13 +42,7 @@ export function SolutionBody(): JSX.Element | null {
     <div className="mb-6">
       <p>This is the unscrambled image:</p>
       <div className="flex justify-center py-4">
-        <Image
-          width={500}
-          height={500}
-          src={HECTOR}
-          alt="Hector"
-          priority
-        />
+        <Image width={500} height={500} src={HECTOR} alt="Hector" priority />
       </div>
       <p>
         If you reverse image search this image, you will find a web page from
