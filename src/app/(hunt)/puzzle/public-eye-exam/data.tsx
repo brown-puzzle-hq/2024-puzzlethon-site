@@ -65,34 +65,34 @@ export async function PuzzleBody() {
       </div>
 
       <div className="mx-auto mb-6 max-w-4xl text-center">
-        <span className="border-2 border-black">_ _</span> _ _{" "}
-        <span className="border-2 border-black">_ _ _ _ _</span> _ _{" "}
-        <span className="border-2 border-black">_ _ _ _</span>
+        <span className="border-2 border-white">_ _</span> _ _{" "}
+        <span className="border-2 border-white">_ _ _ _ _</span> _ _{" "}
+        <span className="border-2 border-white">_ _ _ _</span>
       </div>
 
       <div className="mx-auto mb-6 max-w-4xl text-center">
-        _ _ <span className="border-2 border-black">_ _</span> _ _{" "}
-        <span className="border-2 border-black">_ _</span> _ _ _ _ _ _ _ _ _ _ _
-        _ _ <span className="border-2 border-black">_ _ _ _</span> _ _ _ _ _ _ _
+        _ _ <span className="border-2 border-white">_ _</span> _ _{" "}
+        <span className="border-2 border-white">_ _</span> _ _ _ _ _ _ _ _ _ _ _
+        _ _ <span className="border-2 border-white">_ _ _ _</span> _ _ _ _ _ _ _
         _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
       </div>
 
       <div className="mx-auto mb-6 max-w-4xl text-center">
-        <span className="border-2 border-black">_</span>{" "}
-        <span className="border-2 border-black">_ _</span> _ _{" "}
-        <span className="border-2 border-black">_</span>
+        <span className="border-2 border-white">_</span>{" "}
+        <span className="border-2 border-white">_ _</span> _ _{" "}
+        <span className="border-2 border-white">_</span>
       </div>
 
       <div className="mx-auto mb-6 max-w-4xl text-center">
-        <span className="border-2 border-black">_</span> _ _{" "}
-        <span className="border-2 border-black">_</span> _ _{" "}
-        <span className="border-2 border-black">_ _</span>
+        <span className="border-2 border-white">_</span> _ _{" "}
+        <span className="border-2 border-white">_</span> _ _{" "}
+        <span className="border-2 border-white">_ _</span>
       </div>
 
       <div className="mx-auto mb-6 max-w-4xl text-center">
-        <span className="border-2 border-black">_</span>{" "}
-        <span className="border-2 border-black">_ _</span>{" "}
-        <span className="border-2 border-black">_ _ _ _ _</span> _
+        <span className="border-2 border-white">_</span>{" "}
+        <span className="border-2 border-white">_ _</span>{" "}
+        <span className="border-2 border-white">_ _ _ _ _</span> _
       </div>
 
       <div className="mb-6 flex justify-center">

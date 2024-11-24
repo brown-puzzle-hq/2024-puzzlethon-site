@@ -34,7 +34,7 @@ export function PuzzleBody(): JSX.Element {
       </div>
       <div className="mx-auto max-w-3xl">
         Defense: “Objection, your Honor. _ _{" "}
-        <span className="border-2 border-black">_</span> _ _ _ _ _ _.”
+        <span className="border-2 border-white">_</span> _ _ _ _ _ _.”
       </div>
       <div className="mx-auto max-w-3xl">The Queen: “Sustained.”</div>
       <div className="mx-auto max-w-3xl">
@@ -42,7 +42,7 @@ export function PuzzleBody(): JSX.Element {
       </div>
       <div className="mx-auto max-w-3xl">
         Defense: Objection, your Honor. _ _{" "}
-        <span className="border-2 border-black">_</span> _ _ _ _ _ _ _.
+        <span className="border-2 border-white">_</span> _ _ _ _ _ _ _.
       </div>
       <div className="mx-auto max-w-3xl">The Queen: “Sustained.”</div>
       <div className="mx-auto max-w-3xl">
@@ -56,7 +56,7 @@ export function PuzzleBody(): JSX.Element {
       </div>
       <div className="mx-auto max-w-3xl">
         Defense: "Objection, your Honor. _ _ _ _ _ _ _ _ _{" "}
-        <span className="border-2 border-black">_</span> _ _ _."
+        <span className="border-2 border-white">_</span> _ _ _."
       </div>
       <div className="mx-auto max-w-3xl">
         The Queen: Enough objections! Off with your head, and with the
