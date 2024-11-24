@@ -91,7 +91,7 @@ There is more information on the [GitHub docs](https://docs.github.com/en/reposi
     3. To completely customize the puzzle page, throw out the default components and edit `page.tsx` directly.
 
 ### Hunt Structure
-All of the customizable features of the hunt structure is in `hunt.config.ts`. To change how puzzles are unlocked, edit `getNextPuzzleMap` in `hunt.config.ts`. To change how many hints a team gets, edit `getTotalHints`.
+All of the customizable features of the hunt structure is in `hunt.config.ts`. To change how puzzles are unlocked, edit `getNextUnlock` in `hunt.config.ts`. To change how many hints a team gets, edit `getTotalHints`.
 
 ### Final Checks
 Make sure that `hint.config.ts` is correct. 
@@ -102,7 +102,7 @@ Before registration starts,
 
 Before the hunt starts,
 5. Set `NUMBER_OF_GUESSES_PER_PUZZLE`
-6. Set `INITIAL_PUZZLES`, `getNextPuzzleMap`, and `checkFinishHunt`
+6. Set `INITIAL_PUZZLES`, `getNextUnlock`, and `checkFinishHunt`
 7. Set `getTotalHints`
 3. Remove the dynamic puzzles in `src/app/(hunt)/puzzle/[slug]`
 4. Remove the example puzzle in `src/app/(hunt)/puzzle/example`.
