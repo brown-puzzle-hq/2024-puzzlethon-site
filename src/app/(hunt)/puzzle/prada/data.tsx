@@ -26,44 +26,44 @@ export function PuzzleBody(): JSX.Element {
         <div className="w-64 h-64 m-4">
         <Image
           src={Img1a}
-          alt={``}
+          alt={`A cozy room.`}
         />
         </div>
         <div className="w-64 h-64 m-4">
         <Image
           src={Img1b}
-          alt={``}
+          alt={`A cave with an underground lake, and stalactites hanging from the ceiling.`}
         />
         </div>
         <div className="w-64 h-64 m-4">
         <Image
           src={Img2a}
-          alt={``}
+          alt={`A black, circular logo with a white collar logo.`}
         />
         </div>
         <div className="w-64 h-64 m-4">
         <Image
           src={Img2b}
-          alt={``}
+          alt={`A set of red scales.`}
         />
         </div>
         <div className="w-64 h-64 m-4">
         <Image
           src={Img3a}
-          alt={``}
+          alt={`A head of lettuce.`}
         />
         </div>
         <div className="w-64 h-64 m-4">
         <Image
           src={Img3b}
-          alt={``}
+          alt={`Weeeeeeed.`}
         />
         </div>
         <div className="w-64 h-64 m-4">
         <Image
           height={256}
           src={Img4a}
-          alt={``}
+          alt={`A wooden item with a screw on the bottom.`}
         />
         </div>
       </div>
