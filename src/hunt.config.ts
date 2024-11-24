@@ -67,7 +67,7 @@ export const puzzlesToNumbers: Record<string, number> = {
   prefix: 11,
   "public-eye-exam": 12,
   "maize-maze": 13,
-  "prada": 14,
+  prada: 14,
   "flag-code": 15,
   "carberry-2": 16,
   math: 17,

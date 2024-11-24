@@ -21,14 +21,14 @@ export default function PreviousHintTable({
   return (
     <Table className="table-fixed">
       <TableHeader>
-        <TableRow>
+        <TableRow className="hover:bg-transparent">
           <TableHead className="text-center text-perwinkle">Request</TableHead>
           <TableHead className="text-center text-perwinkle">Response</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {previousHints.map((hint) => (
-          <TableRow key={hint.id}>
+          <TableRow key={hint.id} className="hover:bg-darkblue">
             <TableCell className="break-words">{hint.request}</TableCell>
             <TableCell className="break-words">{hint.response}</TableCell>
           </TableRow>

@@ -53,20 +53,24 @@ export default async function Home() {
                   </TableCell>
                   <TableCell>
                     {getNextUnlocks(puzzle.id)?.map(async (puzzleId) => (
-                      <Link
-                        key={puzzleId}
-                        href={`/puzzle/${puzzleId}`}
-                        className="hover:underline"
-                      >
-                        {
-                          (
-                            await db.query.puzzles.findFirst({
-                              where: eq(puzzles.id, puzzleId),
-                              columns: { name: true },
-                            })
-                          )?.name
-                        }
-                      </Link>
+                      <>
+                        <>[</>
+                        <Link
+                          key={puzzleId}
+                          href={`/puzzle/${puzzleId}`}
+                          className="hover:underline"
+                        >
+                          {
+                            (
+                              await db.query.puzzles.findFirst({
+                                where: eq(puzzles.id, puzzleId),
+                                columns: { name: true },
+                              })
+                            )?.name
+                          }
+                        </Link>
+                        <>] </>
+                      </>
                     ))}
                   </TableCell>
                 </TableRow>
