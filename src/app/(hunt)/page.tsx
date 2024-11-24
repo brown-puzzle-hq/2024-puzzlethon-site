@@ -4,10 +4,20 @@ import Image from "next/image";
 import { SparklesCore } from "~/components/ui/sparkles";
 import Countdown from "./Countdown";
 import { HUNT_END_TIME, HUNT_START_TIME } from "~/hunt.config";
+import { db } from "~/server/db";
+import { guesses } from "~/server/db/schema";
+import { and, eq } from "drizzle-orm";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const session = await auth();
+  const huntComplete = session?.user?.id && await db.query.guesses.findFirst({
+    where: and(
+      eq(guesses.teamId, session.user.id),
+      eq(guesses.puzzleId, "gate-lock"),
+      eq(guesses.isCorrect, true),
+    ),
+  });
 
   return (
     <div className="bg-top-left flex h-[100vh] w-[100vw] items-center justify-center bg-[url('/home/maze_background_title.png')] bg-auto bg-no-repeat">
@@ -73,6 +83,15 @@ export default async function Home() {
             className="pointer-events-none relative object-bottom"
             priority={true}
           />
+          {huntComplete && (
+            <Image
+              width={1000}
+              height={500}
+              src="/victory/sign_for_end.png"
+              alt="Win sign"
+              className=""
+            />
+          )}
         </div>
       </div>
     </div>

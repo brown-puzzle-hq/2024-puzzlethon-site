@@ -28,8 +28,8 @@ export function PuzzleBody(): JSX.Element {
         <Image height={124} src={L} alt={`Left`} />
       </div>
       <div className="mx-auto mb-6 flex max-w-3xl items-stretch space-x-4">
-        <Image height={124} src={L} alt={`Left`} />
-        <Image height={124} src={L} alt={`Left`} />
+        <Image height={124} src={R} alt={`Right`} />
+        <Image height={124} src={R} alt={`Right`} />
       </div>
       <div className="mx-auto mb-6 flex max-w-3xl items-stretch space-x-4">
         <Image height={124} src={L} alt={`Left`} />

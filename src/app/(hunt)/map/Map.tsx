@@ -9,10 +9,12 @@ export default function Map({
   puzzleBlocks,
   puzzleSections,
   puzzlePieces,
+  puzzlePieces,
 }: {
   puzzleIcons: PuzzleBlock[];
   puzzleBlocks: PuzzleBlock[];
   puzzleSections: PuzzleSection[];
+  puzzlePieces: PuzzleSection[];
   puzzlePieces: PuzzleSection[];
 }) {
   console.log("puzzleBlocks");
@@ -109,8 +111,14 @@ export default function Map({
       height={height}
       className="rounded-md border-8 border-slate-800"
     >
+    <Stage
+      width={width}
+      height={height}
+      className="rounded-md border-8 border-slate-800"
+    >
       <Sprite image={backgroundUrl}></Sprite>
       <Container>{terrainSprites}</Container>
+      <Container>{puzzleSprites}</Container>
       <Container>{puzzleSprites}</Container>
       <Container>{iconSprites}</Container>
     </Stage>

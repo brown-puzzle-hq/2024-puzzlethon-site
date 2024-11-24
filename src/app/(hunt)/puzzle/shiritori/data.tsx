@@ -42,7 +42,7 @@ export function PuzzleBody(): JSX.Element {
         <Image src={Img2} height={124} alt={`(3)`} />
         <Image src={Img3} height={124} alt={`(7)`} />
         <Image src={Img4} height={124} alt={`(6)`} />
-        <Image src={Img5} height={124} alt={`(6)`} />
+        <Image src={Img5} height={124} alt={`(5)`} />
         <Image src={Img6} height={124} alt={`(5)`} />
         <Image src={Img7} height={124} alt={`(5)`} />
         <Image src={Img8} height={124} alt={`(5)`} />

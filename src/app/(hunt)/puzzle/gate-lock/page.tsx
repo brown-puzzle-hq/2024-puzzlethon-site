@@ -8,6 +8,7 @@ import { guesses } from "~/server/db/schema";
 import CopyButton from "../components/CopyButton";
 import GateLockEscape from "./GateLockEscape";
 import { PuzzleBody } from "./data";
+import Image from "next/image";
 
 export default async function Page() {
   // Get user
@@ -56,12 +57,13 @@ export default async function Page() {
         {copyText && <CopyButton copyText={copyText}></CopyButton>}
       </div>
       {isSolved ? (
-        <>
-          <br />
-          <div className="flex grow items-center text-center text-5xl text-emerald-500">
-            You escaped the maze!
-          </div>
-        </>
+        <Image
+          width={800}
+          height={400}
+          src="/victory/WinningScreen.png"
+          alt="Winning screen"
+          className="mt-6"
+        />
       ) : (
         <GateLockEscape />
       )}
