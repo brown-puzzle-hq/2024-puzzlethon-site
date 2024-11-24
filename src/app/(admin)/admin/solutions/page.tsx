@@ -9,14 +9,14 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/ui/table";
-import { getNextPuzzleMap } from "~/hunt.config";
+import { getNextUnlocks } from "~/hunt.config";
+import { eq } from "drizzle-orm";
+import { puzzles } from "~/server/db/schema";
 
 export default async function Home() {
-  const puzzles = await db.query.puzzles.findMany({
+  const allPuzzles = await db.query.puzzles.findMany({
     columns: { id: true, name: true, answer: true },
   });
-
-  const nextPuzzlesMap = await getNextPuzzleMap();
 
   return (
     <div className="flex grow flex-col items-center">
@@ -31,7 +31,7 @@ export default async function Home() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {puzzles
+            {allPuzzles
               // If both puzzles have null times, sort alphabetically
               // Otherwise, prioritize the puzzle with null time
               // If neither puzzles have null times, sort by earliest unlock
@@ -52,16 +52,20 @@ export default async function Home() {
                     <p className="text-emerald-600">{puzzle.answer}</p>
                   </TableCell>
                   <TableCell>
-                    {nextPuzzlesMap[puzzle.id] &&
-                      nextPuzzlesMap[puzzle.id]?.map((puzzle) => (
-                        <Link
-                          key={puzzle.id}
-                          href={`/puzzle/${puzzle.id}`}
-                          className="hover:underline"
-                        >
-                          {puzzle.name}
-                        </Link>
-                      ))}
+                    {getNextUnlocks(puzzle.id)?.map(async (puzzleId) => (
+                      <Link
+                        key={puzzleId}
+                        href={`/puzzle/${puzzleId}`}
+                        className="hover:underline"
+                      >
+                        {
+                          (await db.query.puzzles.findFirst({
+                            where: eq(puzzles.id, puzzleId),
+                            columns: { name: true },
+                          }))!.name
+                        }
+                      </Link>
+                    ))}
                   </TableCell>
                 </TableRow>
               ))}

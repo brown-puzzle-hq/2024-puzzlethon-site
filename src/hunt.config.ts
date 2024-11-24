@@ -27,94 +27,99 @@ export const NUMBER_OF_GUESSES_PER_PUZZLE = 20;
  */
 export const INITIAL_PUZZLES = ["prefix, carberry"];
 
-/** Returns a map for the next puzzles unlocked after a puzzle is solved.
- * This is currently set to a sequential unlock, sorted alphabetically by puzzle name.
+export const numbersToPuzzles: Record<number, string> = {
+  1: "prefix",
+  2: "carberry",
+  3: "redacted",
+  4: "shiritori",
+  5: "objections",
+  6: "who-am-i",
+  7: "spindle-choreography",
+  8: "bould-idea",
+  9: "previous-commute",
+  10: "bloodsuckers",
+  11: "triple-threat",
+  12: "public-eye-exam",
+  13: "maize-maze",
+  14: "sleeper-agent",
+  15: "snap-story",
+  16: "carberry-2",
+  17: "math",
+  18: "record-time",
+  19: "gone-yesterday",
+  20: "alice",
+  21: "staze",
+  22: "incomplete-instrumentation",
+  23: "gate-lock",
+};
+
+export const puzzlesToNumbers: Record<string, number> = {
+  prefix: 1,
+  carberry: 2,
+  redacted: 3,
+  shiritori: 4,
+  objections: 5,
+  "who-am-i": 6,
+  "spindle-choreography": 7,
+  "bould-idea": 8,
+  "previous-commute": 9,
+  bloodsuckers: 10,
+  "triple-threat": 11,
+  "public-eye-exam": 12,
+  "maize-maze": 13,
+  "sleeper-agent": 14,
+  "snap-story": 15,
+  "carberry-2": 16,
+  math: 17,
+  "record-time": 18,
+  "gone-yesterday": 19,
+  alice: 20,
+  staze: 21,
+  "incomplete-instrumentation": 22,
+  "gate-lock": 23,
+};
+
+export const puzzleUnlockMap: Record<number, number[]> = {
+  0: [],
+  1: [3],
+  2: [4],
+  3: [5, 7],
+  4: [6, 17, 15],
+  5: [3, 7, 9, 11, 13],
+  6: [4, 8],
+  7: [],
+  8: [6, 10, 12, 22],
+  9: [5, 11, 13, 15],
+  10: [8, 12, 21, 22, 23],
+  11: [5, 9, 13, 18, 20],
+  12: [8, 10, 14, 17, 19, 22],
+  13: [5, 9, 11, 15, 19],
+  14: [12, 16, 17, 19],
+  15: [4, 9, 13, 17, 19],
+  16: [14, 18, 22],
+  17: [4, 12, 14, 15, 19],
+  18: [11, 16, 20, 22],
+  19: [12, 13, 14, 15, 17],
+  20: [11, 18, 21],
+  21: [10, 20],
+  22: [8, 10, 12, 16, 18],
+  23: [],
+};
+
+/** Returns the next unlock after a puzzle is solved.
  */
 export function getNextUnlocks(puzzleId: string) {
-  const numbersToPuzzles: Record<number, string> = {
-    1: "prefix",
-    2: "carberry",
-    3: "redacted",
-    4: "shiritori",
-    5: "objections",
-    6: "who-am-i",
-    7: "spindle-choreography",
-    8: "bould-idea",
-    9: "previous-commute",
-    10: "bloodsuckers",
-    11: "triple-threat",
-    12: "public-eye-exam",
-    13: "maize-maze",
-    14: "sleeper-agent",
-    15: "snap-story",
-    16: "carberry-2",
-    17: "math",
-    18: "record-time",
-    19: "gone-yesterday",
-    20: "alice",
-    21: "staze",
-    22: "incomplete-instrumentation",
-    23: "gate-lock",
-  };
+  const puzzleNumber = puzzlesToNumbers[puzzleId];
+  if (!puzzleNumber) {
+    return [];
+  }
 
-  const puzzlesToNumbers: Record<string, number> = {
-    "prefix": 1,
-    "carberry": 2,
-    "redacted": 3,
-    "shiritori": 4,
-    "objections": 5,
-    "who-am-i": 6,
-    "spindle-choreography": 7,
-    "bould-idea": 8,
-    "previous-commute": 9,
-    "bloodsuckers": 10,
-    "triple-threat": 11,
-    "public-eye-exam": 12,
-    "maize-maze": 13,
-    "sleeper-agent": 14,
-    "snap-story": 15,
-    "carberry-2": 16,
-    "math": 17,
-    "record-time": 18,
-    "gone-yesterday": 19,
-    "alice": 20,
-    "staze": 21,
-    "incomplete-instrumentation": 22,
-    "gate-lock": 23
-  };
+  const unlockedPuzzles = puzzleUnlockMap[puzzleNumber];
+  if (!unlockedPuzzles) {
+    return [];
+  }
 
-  const puzzleUnlockMap: Record<number, number[]> = {
-    0: [],
-    1: [3],
-    2: [4],
-    3: [5, 7],
-    4: [6, 17, 15],
-    5: [3, 7, 9, 11, 13],
-    6: [4, 8],
-    7: [],
-    8: [6, 10, 12, 22],
-    9: [5, 11, 13, 15],
-    10: [8, 12, 21, 22, 23],
-    11: [5, 9, 13, 18, 20],
-    12: [8, 10, 14, 17, 19, 22],
-    13: [5, 9, 11, 15, 19],
-    14: [12, 16, 17, 19],
-    15: [4, 9, 13, 17, 19],
-    16: [14, 18, 22],
-    17: [4, 12, 14, 15, 19],
-    18: [11, 16, 20, 22],
-    19: [12, 13, 14, 15, 17],
-    20: [11, 18, 21],
-    21: [10, 20],
-    22: [8, 10, 12, 16, 18],
-    23: [],
-  };
-
-  const puzzleNumber = puzzlesToNumbers[puzzleId]!;
-  const unlockedPuzzles = puzzleUnlockMap[puzzleNumber]!.map(
-    (number) => numbersToPuzzles[number]!,
-  )!;
-  return unlockedPuzzles;
+  return unlockedPuzzles.map((number) => numbersToPuzzles[number]!)!;
 }
 
 /** Handles puzzle unlocks after a puzzle is solved.
