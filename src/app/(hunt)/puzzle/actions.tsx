@@ -74,7 +74,7 @@ export async function insertGuess(puzzleId: string, guess: string) {
   });
 
   await axios.post(process.env.DISCORD_WEBHOOK_URL!, {
-    content: `🧩 **Guess** by [${user?.username}](https://puzzlethon.brownpuzzle.club/teams/${user?.username}) on [${puzzleId}](https://puzzlethon.brownpuzzle.club/puzzle/${puzzleId}): \`${guess}\` [${correct ? "✓" : "✕"}]`,
+    content: `${puzzleId == "gate-lock" && correct ? "🏆" : "🧩"} **Guess** by [${user?.username}](https://puzzlethon.brownpuzzle.club/teams/${user?.username}) on [${puzzleId}](https://puzzlethon.brownpuzzle.club/puzzle/${puzzleId}): \`${guess}\` [${correct ? "✓" : "✕"}]`,
   });
 
   revalidatePath(`/puzzle/${puzzleId}`);

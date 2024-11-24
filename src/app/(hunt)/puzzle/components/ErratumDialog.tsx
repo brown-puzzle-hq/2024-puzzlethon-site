@@ -13,7 +13,7 @@ export default function ErratumDialog({
         {errataList.map((e, index) => (
           <AlertDescription key={e.id} className="overflow-hidden break-words">
             {index != 0 && <br />}
-            <p className="whitespace-normal">
+            <p className="whitespace-normal text-slate-300">
               <strong>Erratum {formatTime(e.timestamp)}</strong>:{" "}
               {e.description}
             </p>
