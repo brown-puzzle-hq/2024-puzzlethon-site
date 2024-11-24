@@ -5,7 +5,7 @@ import { LogoutButton } from "./LogoutButton";
 export async function HuntTopNav() {
   const session = await auth();
   return (
-    <nav className="fixed z-50 flex w-full justify-between bg-slate-50 p-4">
+    <nav className="fixed z-50 flex w-full justify-between bg-slate-50 p-4 bg-green-700">
       <div className="flex space-x-4">
         <Link href="/" className="hover:underline">
           Home
