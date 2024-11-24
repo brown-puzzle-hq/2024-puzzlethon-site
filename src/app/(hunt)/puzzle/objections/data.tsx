@@ -40,8 +40,7 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return null;
-  // return <div className="text-center">This is an example solution.</div>;
+  return <div className="text-center"><a href="https://docs.google.com/document/d/1T-gxZxExknqW1RzoMY3eJxPQQqAMCQ4TxofLMqzoPmY/edit?usp=sharing">Solution.</a></div>;
 }
 
 export const copyText = `At the court of the queen of hearts, many a defendant gives a spluttering response when the queen delivers her verdict. 
