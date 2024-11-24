@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from "next/image";
 import Img1a from "./images/1a.jpg";
 import Img1b from "./images/1b.webp";
 import Img2a from "./images/2a.webp";
@@ -26,33 +26,30 @@ export function InPersonPuzzleBody(): JSX.Element {
         <i>This is the in-person-team half of the puzzle.</i>
       </div>
       <div className="mb-6 text-center">
-        <i>If you're changing certain settings, you may need log out, then log back in again to see them update correctly.</i>
+        <i>
+          If you're changing certain settings, you may need log out, then log
+          back in again to see them update correctly.
+        </i>
       </div>
       <div className="grid grid-cols-1">
-        <div className="w-64 h-64 m-4">
-        <Image
-          src={Img1a}
-          alt={`A cozy room.`}
-        />
+        <div className="m-4 h-64 w-64">
+          <Image src={Img1a} alt={`A cozy room.`} />
         </div>
-        <div className="w-64 h-64 m-4">
-        <Image
-          src={Img2a}
-          alt={`A black, circular logo with a white collar logo.`}
-        />
+        <div className="m-4 h-64 w-64">
+          <Image
+            src={Img2a}
+            alt={`A black, circular logo with a white collar logo.`}
+          />
         </div>
-        <div className="w-64 h-64 m-4">
-        <Image
-          src={Img3a}
-          alt={`A head of lettuce.`}
-        />
+        <div className="m-4 h-64 w-64">
+          <Image src={Img3a} alt={`A head of lettuce.`} />
         </div>
-        <div className="w-64 h-64 m-4">
-        <Image
-          height={256}
-          src={Img4a}
-          alt={`A wooden item with a screw on the bottom.`}
-        />
+        <div className="m-4 h-64 w-64">
+          <Image
+            height={256}
+            src={Img4a}
+            alt={`A wooden item with a screw on the bottom.`}
+          />
         </div>
       </div>
     </div>
@@ -66,32 +63,27 @@ export function RemotePuzzleBody(): JSX.Element {
         <i>This is the remote-team half of the puzzle.</i>
       </div>
       <div className="mb-6 text-center">
-        <i>If you're changing certain settings, you may need log out, then log back in again to see them update correctly.</i>
+        <i>
+          If you're changing certain settings, you may need log out, then log
+          back in again to see them update correctly.
+        </i>
       </div>
       <div className="grid grid-cols-1">
-        <div className="w-64 m-4 ml-auto">
-        <Image
-          src={Img1b}
-          alt={`A cave with an underground lake, and stalactites hanging from the ceiling.`}
-        />
+        <div className="m-4 ml-auto w-64">
+          <Image
+            src={Img1b}
+            alt={`A cave with an underground lake, and stalactites hanging from the ceiling.`}
+          />
         </div>
-        <div className="w-64 h-64 m-4 ml-auto">
-        <Image
-          src={Img2b}
-          alt={`A set of red scales.`}
-        />
+        <div className="m-4 ml-auto h-64 w-64">
+          <Image src={Img2b} alt={`A set of red scales.`} />
         </div>
-        <div className="w-64 h-64 m-4 ml-auto">
-        <Image
-          src={Img3b}
-          alt={`Weeeeeeed.`}
-        />
+        <div className="m-4 ml-auto h-64 w-64">
+          <Image src={Img3b} alt={`Weeeeeeed.`} />
         </div>
-        <div className="w-64 h-32 m-4 ml-auto text-center">
-        ?
-        </div>
+        <div className="m-4 ml-auto h-32 w-64 text-center">?</div>
       </div>
-      </div>
+    </div>
   );
 }
 
@@ -100,7 +92,13 @@ export function RemotePuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1nOfd2I4uQh6ON_OYw3cLePVcasbCn-KBbxJhQlS1CQU/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/1nOfd2I4uQh6ON_OYw3cLePVcasbCn-KBbxJhQlS1CQU/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
 export const copyText = `See puzzle page for images.`;

@@ -13,14 +13,31 @@ export const puzzleId = "prefix";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="mx-auto mb-6 max-w-4xl">Most shaving cream pies thrown into another person's face with the head facing backwards in 30 seconds</div>
-      <div className="mx-auto mb-6 max-w-4xl">Most nails hammered using the back of the hands in 30 seconds</div>
-      <div className="mx-auto mb-6 max-w-4xl">Fewest charge stops to cross New Zealand, in an electric car</div>
-      <div className="mx-auto mb-6 max-w-4xl">Most rotating puzzle cubes solved one-handed underwater</div>
-      <div className="mx-auto mb-6 max-w-4xl">Most hats thrown onto a hat stand in 30 seconds</div>
-      <div className="mx-auto mb-6 max-w-4xl">Fewest eggs per year for a penguin</div>
-      <div className="mx-auto mb-6 max-w-4xl">Fewest fights to become a four-belt undisputed world boxing champion</div>
-      <div className="mx-auto mb-6 max-w-4xl">Most consecutive NFL games kicking at least two field goals</div>
+      <div className="mx-auto mb-6 max-w-4xl">
+        Most shaving cream pies thrown into another person's face with the head
+        facing backwards in 30 seconds
+      </div>
+      <div className="mx-auto mb-6 max-w-4xl">
+        Most nails hammered using the back of the hands in 30 seconds
+      </div>
+      <div className="mx-auto mb-6 max-w-4xl">
+        Fewest charge stops to cross New Zealand, in an electric car
+      </div>
+      <div className="mx-auto mb-6 max-w-4xl">
+        Most rotating puzzle cubes solved one-handed underwater
+      </div>
+      <div className="mx-auto mb-6 max-w-4xl">
+        Most hats thrown onto a hat stand in 30 seconds
+      </div>
+      <div className="mx-auto mb-6 max-w-4xl">
+        Fewest eggs per year for a penguin
+      </div>
+      <div className="mx-auto mb-6 max-w-4xl">
+        Fewest fights to become a four-belt undisputed world boxing champion
+      </div>
+      <div className="mx-auto mb-6 max-w-4xl">
+        Most consecutive NFL games kicking at least two field goals
+      </div>
     </div>
   );
 }
@@ -30,7 +47,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/165_pXvBMaYTy__6QvD-kEQqWyHYtrpyeaF-eCZ-ZqDU/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/165_pXvBMaYTy__6QvD-kEQqWyHYtrpyeaF-eCZ-ZqDU/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
 export const copyText = `Most shaving cream pies thrown into another person's face with the head facing backwards in 30 seconds

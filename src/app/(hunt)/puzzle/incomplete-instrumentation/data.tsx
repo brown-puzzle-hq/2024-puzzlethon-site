@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from "next/image";
 import Img1 from "./images/1.jpg";
 import Img2 from "./images/2.jpg";
 import Img3 from "./images/3.jpg";
@@ -8,7 +8,6 @@ import Img6 from "./images/6.jpg";
 import Img7 from "./images/7.jpg";
 import Img8 from "./images/8.png";
 import Img9 from "./images/9.jpg";
-
 
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
@@ -25,65 +24,44 @@ export const puzzleId = "incomplete-instrumentation";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="mx-auto mb-6 max-w-4xl">You are writing a musical, but you got your scores mixed up! 
-        There seems to be a big part missing- in the end, you can only keep the first four notes. 
-        Can you sort through these parts and figure out what?</div>
-      <div className="text-center mb-6"><u>Instruments</u></div>
-      <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img1}
-          alt={``}
-        />
+      <div className="mx-auto mb-6 max-w-4xl">
+        You are writing a musical, but you got your scores mixed up! There seems
+        to be a big part missing- in the end, you can only keep the first four
+        notes. Can you sort through these parts and figure out what?
+      </div>
+      <div className="mb-6 text-center">
+        <u>Instruments</u>
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img2}
-          alt={``}
-        />
+        <Image src={Img1} alt={``} />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img3}
-          alt={``}
-        />
+        <Image src={Img2} alt={``} />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img4}
-          alt={``}
-        />
+        <Image src={Img3} alt={``} />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img5}
-          alt={``}
-        />
+        <Image src={Img4} alt={``} />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img6}
-          alt={``}
-        />
+        <Image src={Img5} alt={``} />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img7}
-          alt={``}
-        />
+        <Image src={Img6} alt={``} />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img8}
-          alt={``}
-        />
+        <Image src={Img7} alt={``} />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
-          src={Img9}
-          alt={``}
-        />
+        <Image src={Img8} alt={``} />
       </div>
-      <div className="text-center mb-6"><u>Parts</u></div>
+      <div className="mx-auto mb-6 max-w-3xl">
+        <Image src={Img9} alt={``} />
+      </div>
+      <div className="mb-6 text-center">
+        <u>Parts</u>
+      </div>
       <div>
         <ul>
           <li>47th President of the United States (1)</li>
@@ -106,6 +84,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1xFsvHLS18i1ltAuzpXRVwNXXp6OOBEDtRhuVf39QZ2I/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/1xFsvHLS18i1ltAuzpXRVwNXXp6OOBEDtRhuVf39QZ2I/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
+export const copyText = null;

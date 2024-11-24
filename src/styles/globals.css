@@ -7,8 +7,10 @@
     --radius: 0.5rem;
     background-color: #332f4a;
   }
+
   h1 {
-    @apply text-2xl font-bold; /* Adjust these values as needed */
+    @apply text-2xl font-bold;
+    /* Adjust these values as needed */
   }
   /* p {
     color: white;
@@ -17,3 +19,7 @@
     @apply font-bold; /* Adjust these values as needed */
   }
 }
+/* 
+div {
+  margin: auto;
+} */

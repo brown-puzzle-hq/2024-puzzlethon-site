@@ -90,12 +90,11 @@ export default function Canvas({
           image={`${url}${image}`}
           x={positions[index]!.x}
           y={positions[index]!.y}
-          width={75}
-          height={75}
           interactive
           cursor="pointer"
           anchor={0.5}
           pointerdown={onDragStart}
+          scale={0.5}
           index={index} // Custom property to identify the sprite
         />
       ))}

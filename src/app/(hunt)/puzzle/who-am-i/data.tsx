@@ -1,6 +1,5 @@
-import Image from 'next/image'
+import Image from "next/image";
 import WhoAmI from "./images/whoami.png";
-
 
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
@@ -17,8 +16,8 @@ export const puzzleId = "who-am-i";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="text-center mb-6">(41)</div>
-      <div className="max-w-4xl mx-auto mb-6">
+      <div className="mb-6 text-center">(41)</div>
+      <div className="mx-auto mb-6 max-w-4xl">
         <Image
           src={WhoAmI}
           alt={`An image of a webpage, with many parts of the page redacted. Some redactions are in red.`}
@@ -33,5 +32,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1jS8dYR2o7BJDBjKJH9Q8KXwKyn1AS4d813ioBoStip0/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/1jS8dYR2o7BJDBjKJH9Q8KXwKyn1AS4d813ioBoStip0/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
+
+export const copyText = null;

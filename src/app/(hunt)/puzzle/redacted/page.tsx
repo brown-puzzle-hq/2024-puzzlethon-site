@@ -11,3 +11,5 @@ export default async function Page() {
     />
   );
 }
+
+export const copyText = null;
