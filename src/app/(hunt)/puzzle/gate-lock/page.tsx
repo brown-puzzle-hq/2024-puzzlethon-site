@@ -7,6 +7,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { guesses } from "~/server/db/schema";
 import CopyButton from "../components/CopyButton";
 import GateLockEscape from "./GateLockEscape";
+import { puzzleBody } from "./data";
 
 export default async function Page() {
   // Get user
@@ -19,7 +20,11 @@ export default async function Page() {
   const metas = ["public-eye-exam", "alice", "maize-maze"];
   const metasSolved = await db.query.guesses.findMany({
     columns: { puzzleId: true },
-    where: and(eq(guesses.isCorrect, true), inArray(guesses.puzzleId, metas)),
+    where: and(
+      eq(guesses.isCorrect, true),
+      eq(guesses.teamId, session.user.id),
+      inArray(guesses.puzzleId, metas),
+    ),
   });
 
   if (metasSolved.length < metas.length) {
@@ -46,14 +51,8 @@ export default async function Page() {
 
   return (
     <>
-      <div className="mb-6 mt-4 text-center">
-        <i>
-          This is a metameta; it uses the answers of Public Eye Exam, Maize
-          Maze, and Alice in Poker Hand.
-        </i>
-      </div>
-      <div>
-        This maze took [2][4] hours to construct. How will you get out?
+      <div className="flex w-2/3 min-w-36 justify-center space-x-2">
+        <div className="mt-4">{puzzleBody}</div>
         {copyText && <CopyButton copyText={copyText}></CopyButton>}
       </div>
       {!isSolved && <GateLockEscape />}

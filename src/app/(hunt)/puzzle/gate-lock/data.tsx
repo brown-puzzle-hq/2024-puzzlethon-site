@@ -6,7 +6,23 @@
  */
 export const puzzleId = "gate-lock";
 
-/** `PuzzleBody` is moved to page.tsx */
+/**
+ * The `PuzzleBody` renders above the guess submission form. Put flavor text, images,
+ * and interactive puzzle components here.
+ */
+export const puzzleBody = (
+  <div>
+    <div className="mb-6 text-center">
+      <i>
+        This is a metameta; it uses the answers of Public Eye Exam, Maize Maze,
+        and Alice in Poker Hand.
+      </i>
+    </div>
+    <div className="text-center">
+      This maze took [2][4] hours to construct. How will you get out?
+    </div>
+  </div>
+);
 
 /**
  * The `SolutionBody` renders in the solution page.
