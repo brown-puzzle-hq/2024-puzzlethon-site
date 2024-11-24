@@ -70,7 +70,7 @@ export default async function Home() {
   });
 
   return (
-    <div className="flex grow flex-col items-center">
+    <div className="flex grow flex-col items-center mb-6">
       <h1 className="mb-2 text-white">Puzzles!</h1>
       {new Date() < HUNT_START_TIME && session.user.role != "admin" ? (
         <p>The hunt has not started yet.</p>
