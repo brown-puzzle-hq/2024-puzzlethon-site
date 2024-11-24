@@ -136,16 +136,22 @@ export async function unlockPuzzleAfterSolve(teamId: string, puzzleId: string) {
  * a team submits a correct guess for a puzzle.
  */
 export async function checkFinishHunt(teamId: string, puzzleId: string) {
-  let query = await db.select({ count: count() }).from(puzzles);
-  const numberOfPuzzles = query[0] ? query[0].count : 0;
+  // let query = await db.select({ count: count() }).from(puzzles);
+  // const numberOfPuzzles = query[0] ? query[0].count : 0;
 
-  query = await db
-    .select({ count: count() })
-    .from(guesses)
-    .where(and(eq(guesses.teamId, teamId), guesses.isCorrect));
-  const numberOfSolves = query[0] ? query[0].count : 0;
+  // query = await db
+  //   .select({ count: count() })
+  //   .from(guesses)
+  //   .where(and(eq(guesses.teamId, teamId), guesses.isCorrect));
+  // const numberOfSolves = query[0] ? query[0].count : 0;
 
-  if (numberOfPuzzles === numberOfSolves) {
+  // if (numberOfPuzzles === numberOfSolves) {
+  //   await db
+  //     .update(teams)
+  //     .set({ finishTime: new Date() })
+  //     .where(eq(teams.id, teamId));
+  // }
+  if (puzzleId == "gate-lock") {
     await db
       .update(teams)
       .set({ finishTime: new Date() })
