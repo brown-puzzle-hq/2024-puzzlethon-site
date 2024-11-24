@@ -25,14 +25,13 @@ export const NUMBER_OF_GUESSES_PER_PUZZLE = 20;
 /** Puzzles available at the beginning of the hunt that will never need to be unlocked by the team.
  * This is currently set to the first puzzle in the database alphabetically.
  */
-export const INITIAL_PUZZLES = ["example"];
+export const INITIAL_PUZZLES = ["prefix, carberry"];
 
 /** Returns a map for the next puzzles unlocked after a puzzle is solved.
  * This is currently set to a sequential unlock, sorted alphabetically by puzzle name.
  */
 export function getNextUnlocks(puzzleId: string) {
   const numbersToPuzzles: Record<number, string> = {
-    0: "",
     1: "prefix",
     2: "carberry",
     3: "redacted",
@@ -85,14 +84,14 @@ export function getNextUnlocks(puzzleId: string) {
   };
 
   const puzzleUnlockMap: Record<number, number[]> = {
-    0: [1, 2],
+    0: [],
     1: [3],
     2: [4],
     3: [5, 7],
     4: [6, 17, 15],
     5: [3, 7, 9, 11, 13],
     6: [4, 8],
-    7: [0],
+    7: [],
     8: [6, 10, 12, 22],
     9: [5, 11, 13, 15],
     10: [8, 12, 21, 22, 23],
@@ -108,7 +107,7 @@ export function getNextUnlocks(puzzleId: string) {
     20: [11, 18, 21],
     21: [10, 20],
     22: [8, 10, 12, 16, 18],
-    23: [0],
+    23: [],
   };
 
   const puzzleNumber = puzzlesToNumbers[puzzleId]!;
