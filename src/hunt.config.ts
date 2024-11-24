@@ -153,6 +153,9 @@ export async function canViewPuzzle(puzzleId: string) {
   if (!session?.user?.id) {
     redirect("/404");
   }
+  if (session.user.role == "admin") {
+    return true;
+  }
 
   const isUnlocked =
     (INITIAL_PUZZLES && INITIAL_PUZZLES.includes(puzzleId)) ||
@@ -164,7 +167,5 @@ export async function canViewPuzzle(puzzleId: string) {
       ),
     }));
 
-  return (
-    session.user.role == "admin" || isUnlocked || new Date() > HUNT_END_TIME
-  );
+  return isUnlocked || new Date() > HUNT_END_TIME;
 }
