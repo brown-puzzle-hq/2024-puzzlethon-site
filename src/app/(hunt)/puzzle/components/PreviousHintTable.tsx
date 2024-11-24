@@ -22,8 +22,8 @@ export default function PreviousHintTable({
     <Table className="table-fixed">
       <TableHeader>
         <TableRow>
-          <TableHead className="text-perwinkle text-center">Request</TableHead>
-          <TableHead className="text-perwinkle text-center">Response</TableHead>
+          <TableHead className="text-center text-perwinkle">Request</TableHead>
+          <TableHead className="text-center text-perwinkle">Response</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

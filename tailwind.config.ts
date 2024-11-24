@@ -15,10 +15,10 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        "perwinkle": "#B8CDE4",
-        "moon": "#F4DDA5",
+        perwinkle: "#B8CDE4",
+        moon: "#F4DDA5",
         "dark-gray": "#516E83",
-        "darkblue":"#332f4a"
+        darkblue: "#332f4a",
       },
     },
   },

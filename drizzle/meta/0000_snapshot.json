@@ -55,12 +55,8 @@
           "name": "bph_site_erratum_puzzle_id_bph_site_puzzle_id_fk",
           "tableFrom": "bph_site_erratum",
           "tableTo": "bph_site_puzzle",
-          "columnsFrom": [
-            "puzzle_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["puzzle_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -103,12 +99,8 @@
           "name": "bph_site_feedback_team_id_bph_site_team_id_fk",
           "tableFrom": "bph_site_feedback",
           "tableTo": "bph_site_team",
-          "columnsFrom": [
-            "team_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["team_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -185,12 +177,8 @@
           "name": "bph_site_guess_puzzle_id_bph_site_puzzle_id_fk",
           "tableFrom": "bph_site_guess",
           "tableTo": "bph_site_puzzle",
-          "columnsFrom": [
-            "puzzle_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["puzzle_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -198,12 +186,8 @@
           "name": "bph_site_guess_team_id_bph_site_team_id_fk",
           "tableFrom": "bph_site_guess",
           "tableTo": "bph_site_team",
-          "columnsFrom": [
-            "team_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["team_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -306,12 +290,8 @@
           "name": "bph_site_hint_puzzle_id_bph_site_puzzle_id_fk",
           "tableFrom": "bph_site_hint",
           "tableTo": "bph_site_puzzle",
-          "columnsFrom": [
-            "puzzle_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["puzzle_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -319,12 +299,8 @@
           "name": "bph_site_hint_team_id_bph_site_team_id_fk",
           "tableFrom": "bph_site_hint",
           "tableTo": "bph_site_team",
-          "columnsFrom": [
-            "team_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["team_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -332,12 +308,8 @@
           "name": "bph_site_hint_claimer_bph_site_team_id_fk",
           "tableFrom": "bph_site_hint",
           "tableTo": "bph_site_team",
-          "columnsFrom": [
-            "claimer"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["claimer"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -497,12 +469,8 @@
           "name": "bph_site_unlock_puzzle_id_bph_site_puzzle_id_fk",
           "tableFrom": "bph_site_unlock",
           "tableTo": "bph_site_puzzle",
-          "columnsFrom": [
-            "puzzle_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["puzzle_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -510,12 +478,8 @@
           "name": "bph_site_unlock_team_id_bph_site_team_id_fk",
           "tableFrom": "bph_site_unlock",
           "tableTo": "bph_site_team",
-          "columnsFrom": [
-            "team_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["team_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -528,27 +492,17 @@
     "public.status": {
       "name": "status",
       "schema": "public",
-      "values": [
-        "no_response",
-        "answered",
-        "refunded"
-      ]
+      "values": ["no_response", "answered", "refunded"]
     },
     "public.interaction_type": {
       "name": "interaction_type",
       "schema": "public",
-      "values": [
-        "in-person",
-        "remote"
-      ]
+      "values": ["in-person", "remote"]
     },
     "public.role": {
       "name": "role",
       "schema": "public",
-      "values": [
-        "admin",
-        "user"
-      ]
+      "values": ["admin", "user"]
     }
   },
   "schemas": {},

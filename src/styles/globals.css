@@ -8,7 +8,7 @@
     background-color: #332f4a;
   }
   h1 {
-    @apply text-2xl font-bold ; /* Adjust these values as needed */
+    @apply text-2xl font-bold; /* Adjust these values as needed */
     color: white;
   }
   p {
