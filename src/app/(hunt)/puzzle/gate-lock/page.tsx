@@ -41,10 +41,13 @@ export default async function Page() {
   }
 
   // Check if puzzle is solved
-  const isSolved = await db.query.guesses.findFirst({
-    columns: { puzzleId: true },
-    where: eq(guesses.isCorrect, true),
-  });
+  const isSolved = !!(await db.query.guesses.findFirst({
+    where: and(
+      eq(guesses.teamId, session.user.id),
+      eq(guesses.puzzleId, puzzleId),
+      guesses.isCorrect,
+    ),
+  }));
 
   return (
     <>
@@ -52,8 +55,16 @@ export default async function Page() {
         <div className="mt-4">{puzzleBody}</div>
         {copyText && <CopyButton copyText={copyText}></CopyButton>}
       </div>
-      <div>Public Eye Exam Maize Maze Alice in Poker Hand</div>
-      {!isSolved && <GateLockEscape />}
+      {isSolved ? (
+        <>
+          <br />
+          <div className="flex grow items-center text-center text-5xl text-emerald-500">
+            You escaped the maze!
+          </div>
+        </>
+      ) : (
+        <GateLockEscape />
+      )}
     </>
   );
 }
