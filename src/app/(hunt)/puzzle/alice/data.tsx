@@ -30,80 +30,80 @@ export function PuzzleBody(): JSX.Element {
       </div>
 
       <div className="mb-6 flex justify-center space-x-1">
-        <div className="h-32 w-32 border border-black"></div>
-        <div className="h-32 w-32 border border-black"></div>
-        <div className="h-32 w-32 border border-black"></div>
-        <div className="h-32 w-32 border border-black"></div>
+        <div className="h-32 w-32 border border-white"></div>
+        <div className="h-32 w-32 border border-white"></div>
+        <div className="h-32 w-32 border border-white"></div>
+        <div className="h-32 w-32 border border-white"></div>
       </div>
 
       <table className="mx-auto mb-6 min-w-full table-auto border-collapse text-center">
         <thead>
           <tr>
-            <th className="w-1/4 border border-black px-4 py-2">Round</th>
-            <th className="w-1/4 border border-black px-4 py-2">Your Hand</th>
-            <th className="w-1/4 border border-black px-4 py-2">Their Hand</th>
+            <th className="w-1/4 border border-white px-4 py-2">Round</th>
+            <th className="w-1/4 border border-white px-4 py-2">Your Hand</th>
+            <th className="w-1/4 border border-white px-4 py-2">Their Hand</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td className="border border-black px-4 py-2">1</td>
-            <td className="border border-black px-4 py-2">3♣️, 6♥️</td>
-            <td className="border border-black px-4 py-2">3♠️, K♦️</td>
+            <td className="border border-white px-4 py-2">1</td>
+            <td className="border border-white px-4 py-2">3♣️, 6♥️</td>
+            <td className="border border-white px-4 py-2">3♠️, K♦️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">2</td>
-            <td className="border border-black px-4 py-2">2♥️, 5♥️</td>
-            <td className="border border-black px-4 py-2">A♠️, 3♣️</td>
+            <td className="border border-white px-4 py-2">2</td>
+            <td className="border border-white px-4 py-2">2♥️, 5♥️</td>
+            <td className="border border-white px-4 py-2">A♠️, 3♣️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">3</td>
-            <td className="border border-black px-4 py-2">5♥️, 6♦️</td>
-            <td className="border border-black px-4 py-2">6♠️, 7♣️</td>
+            <td className="border border-white px-4 py-2">3</td>
+            <td className="border border-white px-4 py-2">5♥️, 6♦️</td>
+            <td className="border border-white px-4 py-2">6♠️, 7♣️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">4</td>
-            <td className="border border-black px-4 py-2">Q♦️, 8♠️</td>
-            <td className="border border-black px-4 py-2">A♠️, 8♣️</td>
+            <td className="border border-white px-4 py-2">4</td>
+            <td className="border border-white px-4 py-2">Q♦️, 8♠️</td>
+            <td className="border border-white px-4 py-2">A♠️, 8♣️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">5</td>
-            <td className="border border-black px-4 py-2">10♣️, 7♦️</td>
-            <td className="border border-black px-4 py-2">K♣️, J♠️</td>
+            <td className="border border-white px-4 py-2">5</td>
+            <td className="border border-white px-4 py-2">10♣️, 7♦️</td>
+            <td className="border border-white px-4 py-2">K♣️, J♠️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">6</td>
-            <td className="border border-black px-4 py-2">5♦️, 5♠️</td>
-            <td className="border border-black px-4 py-2">5♣️, A♦️</td>
+            <td className="border border-white px-4 py-2">6</td>
+            <td className="border border-white px-4 py-2">5♦️, 5♠️</td>
+            <td className="border border-white px-4 py-2">5♣️, A♦️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">7</td>
-            <td className="border border-black px-4 py-2">A♦️, Q♣️</td>
-            <td className="border border-black px-4 py-2">Q♠️, Q♦️</td>
+            <td className="border border-white px-4 py-2">7</td>
+            <td className="border border-white px-4 py-2">A♦️, Q♣️</td>
+            <td className="border border-white px-4 py-2">Q♠️, Q♦️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">8</td>
-            <td className="border border-black px-4 py-2">5♥️, 9♦️</td>
-            <td className="border border-black px-4 py-2">9♠️, K♦️</td>
+            <td className="border border-white px-4 py-2">8</td>
+            <td className="border border-white px-4 py-2">5♥️, 9♦️</td>
+            <td className="border border-white px-4 py-2">9♠️, K♦️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">9</td>
-            <td className="border border-black px-4 py-2">4♥️, 9♣️</td>
-            <td className="border border-black px-4 py-2">4♦️, 10♦️</td>
+            <td className="border border-white px-4 py-2">9</td>
+            <td className="border border-white px-4 py-2">4♥️, 9♣️</td>
+            <td className="border border-white px-4 py-2">4♦️, 10♦️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">10</td>
-            <td className="border border-black px-4 py-2">9♥️, 9♠️</td>
-            <td className="border border-black px-4 py-2">A♥️, Q♣️</td>
+            <td className="border border-white px-4 py-2">10</td>
+            <td className="border border-white px-4 py-2">9♥️, 9♠️</td>
+            <td className="border border-white px-4 py-2">A♥️, Q♣️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">11</td>
-            <td className="border border-black px-4 py-2">A♠️, 5♣️</td>
-            <td className="border border-black px-4 py-2">A♥️, 7♦️</td>
+            <td className="border border-white px-4 py-2">11</td>
+            <td className="border border-white px-4 py-2">A♠️, 5♣️</td>
+            <td className="border border-white px-4 py-2">A♥️, 7♦️</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">12</td>
-            <td className="border border-black px-4 py-2">2♣️, 3♣️</td>
-            <td className="border border-black px-4 py-2">10♣️, K♣️</td>
+            <td className="border border-white px-4 py-2">12</td>
+            <td className="border border-white px-4 py-2">2♣️, 3♣️</td>
+            <td className="border border-white px-4 py-2">10♣️, K♣️</td>
           </tr>
         </tbody>
       </table>

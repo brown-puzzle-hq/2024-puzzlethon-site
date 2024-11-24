@@ -30,7 +30,7 @@ export async function PuzzleBody() {
     redirect("/puzzle");
   }
 
-  const feeders = ["slug1", "slug2", "slug3", "slug4", "slug5"];
+  const feeders = ["redacted", "bloodsuckers", "record-time", "gone-yesterday", "who-am-i"];
   const solvedFeeders = await db.query.guesses.findMany({
     where: and(
       inArray(guesses.puzzleId, feeders),
@@ -74,7 +74,7 @@ export async function PuzzleBody() {
         _ _ <span className="border-2 border-white">_ _</span> _ _{" "}
         <span className="border-2 border-white">_ _</span> _ _ _ _ _ _ _ _ _ _ _
         _ _ <span className="border-2 border-white">_ _ _ _</span> _ _ _ _ _ _ _
-        _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+        _ _ _ _ _ _ _ _ _
       </div>
 
       <div className="mx-auto mb-6 max-w-4xl text-center">
@@ -125,7 +125,7 @@ export const copyText = `You've come upon a very unconventional ophthalmologist.
 
 (_ _) _ _ (_ _ _ _ _) _ _ (_ _ _ _)
 
-_ _ (_ _) _ _ (_ _) _ _ _ _ _ _ _ _ _ _ _ _ _ (_ _ _ _) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+_ _ (_ _) _ _ (_ _) _ _ _ _ _ _ _ _ _ _ _ _ _ (_ _ _ _) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 (_) (_ _) _ _ (_)
 
