@@ -16,9 +16,9 @@ export default function PreviousGuessTable({
               <TableCell className="min-w-2/3">{guess.guess}</TableCell>
               <TableCell>
                 {guess.isCorrect ? (
-                  <p className="text-emerald-600">CORRECT</p>
+                  <p className="text-emerald-300">CORRECT</p>
                 ) : (
-                  <p className="text-rose-600">INCORRECT</p>
+                  <p className="text-rose-300">INCORRECT</p>
                 )}
               </TableCell>
               <TableCell className="overflow-hidden overflow-ellipsis whitespace-nowrap">

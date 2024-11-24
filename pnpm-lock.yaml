@@ -71,6 +71,15 @@ importers:
       '@trpc/server':
         specifier: ^11.0.0-rc.446
         version: 11.0.0-rc.571
+      '@tsparticles/engine':
+        specifier: ^3.6.0
+        version: 3.6.0
+      '@tsparticles/react':
+        specifier: ^3.0.0
+        version: 3.0.0(@tsparticles/engine@3.6.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@tsparticles/slim':
+        specifier: ^3.6.0
+        version: 3.6.0
       '@types/bcryptjs':
         specifier: ^2.4.6
         version: 2.4.6
@@ -92,6 +101,9 @@ importers:
       drizzle-orm:
         specifier: ^0.33.0
         version: 0.33.0(@neondatabase/serverless@0.10.3)(@types/pg@8.11.6)(@types/react@18.3.11)(@vercel/postgres@0.10.0)(postgres@3.4.4)(react@18.3.1)
+      framer-motion:
+        specifier: ^11.11.17
+        version: 11.11.17(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       geist:
         specifier: ^1.3.0
         version: 1.3.1(next@14.2.15(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
@@ -111,11 +123,14 @@ importers:
         specifier: ^3.4.4
         version: 3.4.4
       react:
-        specifier: ^18.3.1
+        specifier: '*'
         version: 18.3.1
       react-dom:
-        specifier: ^18.3.1
+        specifier: '*'
         version: 18.3.1(react@18.3.1)
+      react-draggable:
+        specifier: ^4.4.6
+        version: 4.4.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react-hook-form:
         specifier: ^7.53.0
         version: 7.53.0(react@18.3.1)
@@ -126,11 +141,14 @@ importers:
         specifier: ^2.2.1
         version: 2.2.1
       tailwind-merge:
-        specifier: ^2.5.3
-        version: 2.5.3
+        specifier: ^2.5.4
+        version: 2.5.4
       tailwindcss-animate:
         specifier: ^1.0.7
         version: 1.0.7(tailwindcss@3.4.13(ts-node@10.9.1(@types/node@20.16.11)(typescript@5.6.3)))
+      tsparticles:
+        specifier: ^3.6.0
+        version: 3.6.0
       vercel:
         specifier: ^37.8.0
         version: 37.8.0
@@ -1542,6 +1560,145 @@ packages:
   '@tsconfig/node16@1.0.4':
     resolution: {integrity: sha512-vxhUy4J8lyeyinH7Azl1pdd43GJhZH/tP2weN8TntQblOY+A0XbT8DJk1/oCPuOOyg/Ja757rG0CgHcWC8OfMA==}
 
+  '@tsparticles/basic@3.6.0':
+    resolution: {integrity: sha512-VWSOTCURUFumvSkxm0ol2ZZ5zCJjwppnHKwt1I6TYRQ2PFUBVJsCpiuEHDWvIAGl6/ZQxgrVBBi+J3+J+edMqQ==}
+
+  '@tsparticles/engine@3.6.0':
+    resolution: {integrity: sha512-iDBD0ZTTtoI5WwZkcjAgMVP2oCK2GkNgO7/Eipsfb8ZWKxtD/niGI14ynVQ31sBzp/weARwTxc4BTpbMeQHCGg==}
+
+  '@tsparticles/interaction-external-attract@3.6.0':
+    resolution: {integrity: sha512-Dz3ekytC8yW8jm8vbFVGolOqf5nUmD+xU8Cj9SuiXwgvfvYOCEHguhnTlloHvw8Cxi/DDSskKvHU3xtSG3QacQ==}
+
+  '@tsparticles/interaction-external-bounce@3.6.0':
+    resolution: {integrity: sha512-ukuKINpiIx4iO8CBtwvwMWpb1le5fXbP/YtDdcbHpUwya4NvcllSsr+5NEE+0uMjepblVGwvApfua70lLwMlKg==}
+
+  '@tsparticles/interaction-external-bubble@3.6.0':
+    resolution: {integrity: sha512-cIPTy04HScuITwC4lnadElqNEwryP9Q+G1Jy9tGrcbBPIf5PUG9iF7mM9MImXhrPzxBPf39YCQxKdmWoxHlxig==}
+
+  '@tsparticles/interaction-external-connect@3.6.0':
+    resolution: {integrity: sha512-G5Ynn4Crn7dICnAKDHXR2be5ApLPOD048jL4PWU4oe69di0uSnQaiIvCdDsX+ljQZKOxzLsqqOFvvjLoN2uDvw==}
+
+  '@tsparticles/interaction-external-grab@3.6.0':
+    resolution: {integrity: sha512-cpMC1BrAkM4rYf4qrwCNMt1ryFDW7B1TaMBAUS9tFv2iaNSio23mRI0js+0UFzhfJEf/ZRKhamM0pubEv95Ujg==}
+
+  '@tsparticles/interaction-external-pause@3.6.0':
+    resolution: {integrity: sha512-57cIXv+o31xjPCspw+RxDAyn/zsuCY3M3XNGnrLMDZFXO9bRFG6z8DFqQJgr+Boy452bC2w1H/OLsJUe1Jd7Cw==}
+
+  '@tsparticles/interaction-external-push@3.6.0':
+    resolution: {integrity: sha512-ILILrHLz/rGXlaCa2lTkCKTAUghX3BdWxMCQawoJ1SNSTE8nxnBH+/sMSt/wpd3pp2yUuPsknpdOvJtcqah/xQ==}
+
+  '@tsparticles/interaction-external-remove@3.6.0':
+    resolution: {integrity: sha512-5LvQdu+AAmOs9Vyb7fL9JxXL09ZBi5JiWhhz4I1QWVSZloOeA85ZR/BCraRRunbgT/LNktET2NZsNudg/LGgPw==}
+
+  '@tsparticles/interaction-external-repulse@3.6.0':
+    resolution: {integrity: sha512-v4jVUV8yz0RWCb9yS1FOgor8ksfb9MhtXvqCgJuIf0vWbux8+BIwWrfomAv8bVajrP0KDxXCjpK6O0Yxp4MHfw==}
+
+  '@tsparticles/interaction-external-slow@3.6.0':
+    resolution: {integrity: sha512-ZehG+0/Gm7qT6H3sdhkBOkD8o+dnQo8gdsSc5bNSacmP8JHVyak+1chrft54O5UYTYjbxJJPm0k/e2vwO57k6w==}
+
+  '@tsparticles/interaction-external-trail@3.6.0':
+    resolution: {integrity: sha512-Z9RPrl4tyjkQm8rOYqN79G1FQJdnV7uqcs2LDyNaYRuSojGsTfpwqqH9BANXkK8A2Jj2IbpLC0blBgdglRtnOg==}
+
+  '@tsparticles/interaction-particles-attract@3.6.0':
+    resolution: {integrity: sha512-LeurBClyTa4LySQv8Xc+FSyCQErbc8UaF0GaGXvc0/pqJtKDyGaDDxTLYgphz/WXMeGlVenSmx/bNBGX8lcGCA==}
+
+  '@tsparticles/interaction-particles-collisions@3.6.0':
+    resolution: {integrity: sha512-bfrL9TNE6huPTm9ZBE5Q+txiteDNZWWDaSwMberQAQZbUqMMwrUFib88QuMdh5kl5Tk2q+/PSAJ24ZzCUmhmKA==}
+
+  '@tsparticles/interaction-particles-links@3.6.0':
+    resolution: {integrity: sha512-AXHwWsu88lQoE0sf4YX6CisTNu54cNI6d8fE+psxhxbx/H9tmeVjI4qcziKyWAweWxjTSfx+RYk1NsRVRamVVw==}
+
+  '@tsparticles/move-base@3.6.0':
+    resolution: {integrity: sha512-g32LGNcTyNekwTJL0UD9pgTImdysRMxiRii7d+KDdzNMjv/OIiWK7Ar069TVtEtmKnXaiVCUmCX4vcTJzflDKA==}
+
+  '@tsparticles/move-parallax@3.6.0':
+    resolution: {integrity: sha512-akvJKearGWDPBTxKLPGk8zBVKSfmQiUgdlMOWPj7Pg0vNAr/oVZ6emzr1B35oS6SyUjqPesiEV15ukVQkQhFsA==}
+
+  '@tsparticles/plugin-absorbers@3.6.0':
+    resolution: {integrity: sha512-FPgVHUnZOlL7+LIfyqW883eDNR5PBYrREXUL9X8l576vUKAmS49jsAFfsoFVnfFm8q2MCPYzL5FGc37zpIQN9Q==}
+
+  '@tsparticles/plugin-easing-quad@3.6.0':
+    resolution: {integrity: sha512-bCGM+MrvjhB4Xy4kIR7mabGXFt/dD/jxFfjNBX9D241HEkXTgpKviEtY1zjMzOSiYpFmOFISl2CdumQoylda4Q==}
+
+  '@tsparticles/plugin-emitters-shape-circle@3.6.0':
+    resolution: {integrity: sha512-xgOT5T5cP9N8i5prrWhl6InCDzNLs32B6cF1/y8woPPOu8X2i/BV94lv1lvVFLu0ua/BIFfaO1btW3m9vQOzwQ==}
+
+  '@tsparticles/plugin-emitters-shape-square@3.6.0':
+    resolution: {integrity: sha512-k+lZ/CO3ASzELg2mxc3mHEjoaFU2IKo3jpOGdz3iVOtSlkQoc1qPjHeqQFxj2wS8O97VquHx9EwmoZsKl6iFlQ==}
+
+  '@tsparticles/plugin-emitters@3.6.0':
+    resolution: {integrity: sha512-+nzyAPniZJszozKoImMC88IYObujATL5ZmqJlgrx68eaLcwohUmHttWpaC+olMAHcPWx+bLRROSpbu6LSkiu4A==}
+
+  '@tsparticles/react@3.0.0':
+    resolution: {integrity: sha512-hjGEtTT1cwv6BcjL+GcVgH++KYs52bIuQGW3PWv7z3tMa8g0bd6RI/vWSLj7p//NZ3uTjEIeilYIUPBh7Jfq/Q==}
+    peerDependencies:
+      '@tsparticles/engine': ^3.0.2
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
+
+  '@tsparticles/shape-circle@3.6.0':
+    resolution: {integrity: sha512-kOnoKMgK72TD5R179PoblVFX1V7Xy63Bhg8zHEowtZo839SkHygmyBFl1U1o1oz3Ff/5dr1is4qZGJD/6HweQg==}
+
+  '@tsparticles/shape-emoji@3.6.0':
+    resolution: {integrity: sha512-i3KtxMzlwR7hLipiWjISiGBMCdY+Nx4k2clZsu1LMHS3okpk7yYkO0JkDUIQ8ZPUXQi7M07h42PkY0oyNuc36Q==}
+
+  '@tsparticles/shape-image@3.6.0':
+    resolution: {integrity: sha512-m1hW7AFjBsD/SJ3CbiH7QKIted6KOxXaNKXnnkBQpRWKPI9XayYB5NeWBhhxCD4vWynaLpGJT/xiba15ih9COA==}
+
+  '@tsparticles/shape-line@3.6.0':
+    resolution: {integrity: sha512-fGWDsLAwPk8Z9SXUcWVCXD+m4cPWW0s2uuPi5fTD5ypp08J/RjwuZA2l/AGgIWaUrMXCWI5wgD8aXHKnF25rBg==}
+
+  '@tsparticles/shape-polygon@3.6.0':
+    resolution: {integrity: sha512-ubxw2XPY3pAphSR2Aq9lOzq60kG09QY0YxAMkxjFp6/3aeLopm9EondIVOb4LsdTUn12thvCtlxuqpt8cjl3Xg==}
+
+  '@tsparticles/shape-square@3.6.0':
+    resolution: {integrity: sha512-HSkxmRnlk+N67lm5hgctjLWdaEAAd/XAVXoCD0z6Jtn58Yj/UbmvKqN3n+YXmZGO3dOrKKfJy5mpDJoOo/yHKQ==}
+
+  '@tsparticles/shape-star@3.6.0':
+    resolution: {integrity: sha512-4UOtrqUgcn8isFbeb58r21HBQubmU84W9R/NwU6rKAB+lmYhmLZMmT5pslRDolYgpSBfugncI2CMPmRFqdKicA==}
+
+  '@tsparticles/shape-text@3.6.0':
+    resolution: {integrity: sha512-i2pYeNEeeUHfsxCXCe4wjJjlYGxY9UbyU28cswxcmNIoGdgNKZAZrsTAvgxWy3qENvrooR5mjDLJIa2ZsuVNDQ==}
+
+  '@tsparticles/slim@3.6.0':
+    resolution: {integrity: sha512-qXEPcBFOM2PF2s5cnmoJEW/7bOasFJkMZlNwCHGh8OgL8l2kPvlWUADli32i/pK6g+pXDqFWOERITko4p2BDAQ==}
+
+  '@tsparticles/updater-color@3.6.0':
+    resolution: {integrity: sha512-P0Ub1vuA8B9CU2ocRuHTM44vFsYA1cqOrdl/YehAeNsIA1N31jUdiRUYDIrQKj+9I+XbL4eyPf/P94eJIMCfMw==}
+
+  '@tsparticles/updater-destroy@3.6.0':
+    resolution: {integrity: sha512-KtIlC1DQjXyHx9P/tYIUL5o0EOSTkQywIhUbf/+3cVapggPtMDLWzSixWL0dacNZE7fadbVFEqRtJ8x4eD3NKQ==}
+
+  '@tsparticles/updater-life@3.6.0':
+    resolution: {integrity: sha512-srpgYazcd9jH2r3po/Y21ZB+E9fN6N+va9KrLlO52scfA+vh5B8v5/em427O+ZeM2FIJHflkOMfEP3a3fxzpEA==}
+
+  '@tsparticles/updater-opacity@3.6.0':
+    resolution: {integrity: sha512-qlXfEvYrxy/PQwGKkucu5yHA7GEq6cV4SNAyzON1udbwBu3HKeLjUa0xBEyufpZlwnokg45Vtof0C4WrGSgX2w==}
+
+  '@tsparticles/updater-out-modes@3.6.0':
+    resolution: {integrity: sha512-ohwKYPw8n4rva+Nm7vXRRA7OUMsSF0xvpXX+rrJ28qUoAjaYntDX/jekPbWiUO1u+0yBdYSqgcKHgO6zUMcYdA==}
+
+  '@tsparticles/updater-roll@3.6.0':
+    resolution: {integrity: sha512-1yhF+MjqYLnapt+NyPiQLWu/jWlBbVIsz9tOsRiiygcwkoNZI6CV9S0Wh5Fjtqn62iy+Cw8MflbMHFSzXK6iEQ==}
+
+  '@tsparticles/updater-rotate@3.6.0':
+    resolution: {integrity: sha512-E9S2mZ6Qr6p8xyMqo6WEj9Ixqi7W5OYppd16SfR/bjgUkcZSVHabhpVyEoBFbhsnJn/6rFfmE6i+RPpza7OhcA==}
+
+  '@tsparticles/updater-size@3.6.0':
+    resolution: {integrity: sha512-XzDC6F6FNBv4PoG1SgQ7wMQuAhjzRwwZetTR8ayUaCBk2cjhhruT4YaLmMBpSyrzVjRdvZ+FOyljejUkCT8R3g==}
+
+  '@tsparticles/updater-stroke-color@3.6.0':
+    resolution: {integrity: sha512-0l1LlWRX6kaXpmi3206gb+SpwHQtsZ0hAjuoDWQBi4B1OGDclxBaTLhrTZG3M41z7MdoMyvW7OgOmITbpc5GQw==}
+
+  '@tsparticles/updater-tilt@3.6.0':
+    resolution: {integrity: sha512-LzYy25KjV6xt0Nx/J3mJ+ry5Pr9zWkiOuth2d8khLu08OQSMxY2iApZggb0wnqk6+tUxJ0+49nCfiX6RMjDJ/A==}
+
+  '@tsparticles/updater-twinkle@3.6.0':
+    resolution: {integrity: sha512-2PEprskgZQp1bNcypAvg16A+AW9CLThrVEXMS9j/VpJg0RTeaWpe4GzwahQCKkNubJDNzjJKKUkfJ+LxMxgyZg==}
+
+  '@tsparticles/updater-wobble@3.6.0':
+    resolution: {integrity: sha512-eD/DSuuVfG4jo6LTCJTakgwo5iuqdz/yw9ChhaYr15WCTxNt/2iTfld9gtLKVb/09un+dD5OWV9mN0oiqs/2Ow==}
+
   '@types/bcryptjs@2.4.6':
     resolution: {integrity: sha512-9xlo6R2qDs5uixm0bcIqCeMCE6HiQsIyel9KQySStiyqNl2tnj2mP3DX1Nf56MD6KMenNNlBBsy3LJ7gUEQPXQ==}
 
@@ -1928,6 +2085,10 @@ packages:
 
   client-only@0.0.1:
     resolution: {integrity: sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==}
+
+  clsx@1.2.1:
+    resolution: {integrity: sha512-EcR6r5a8bj6pu3ycsa/E/cKVGuTgZJZdsyUYHOksG/UHIiKfjxzRxYJpyVBwYaQeOvghal9fcc4PidlgzugAQg==}
+    engines: {node: '>=6'}
 
   clsx@2.0.0:
     resolution: {integrity: sha512-rQ1+kcj+ttHG0MKVGBUXwayCCF1oh39BF5COIpRzuCEv8Mwjv0XucrI2ExNTOn9IlLifGClWQcU9BrZORvtw6Q==}
@@ -2568,6 +2729,20 @@ packages:
   foreground-child@3.3.0:
     resolution: {integrity: sha512-Ld2g8rrAyMYFXBhEqMz8ZAHBi4J4uS1i/CxGMDnjyFWddMXLVcDp051DZfu+t7+ab7Wv6SMqpWmyFIj5UbfFvg==}
     engines: {node: '>=14'}
+
+  framer-motion@11.11.17:
+    resolution: {integrity: sha512-O8QzvoKiuzI5HSAHbcYuL6xU+ZLXbrH7C8Akaato4JzQbX2ULNeniqC2Vo5eiCtFktX9XsJ+7nUhxcl2E2IjpA==}
+    peerDependencies:
+      '@emotion/is-prop-valid': '*'
+      react: ^18.0.0
+      react-dom: ^18.0.0
+    peerDependenciesMeta:
+      '@emotion/is-prop-valid':
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   fs-extra@11.1.0:
     resolution: {integrity: sha512-0rcTq621PD5jM/e0a3EJoGC/1TC5ZBCERW82LQuwfGnCa1V8w7dpYH1yNu+SLb6E5dkeCBzKEyLGlFrnr+dUyw==}
@@ -3520,6 +3695,12 @@ packages:
     peerDependencies:
       react: ^18.3.1
 
+  react-draggable@4.4.6:
+    resolution: {integrity: sha512-LtY5Xw1zTPqHkVmtM3X8MUOxNDOUhv/khTgBgrUvwaS064bwVvxT+q5El0uUFNx5IEPKXuRejr7UqLwBIg5pdw==}
+    peerDependencies:
+      react: '>= 16.3.0'
+      react-dom: '>= 16.3.0'
+
   react-hook-form@7.53.0:
     resolution: {integrity: sha512-M1n3HhqCww6S2hxLxciEXy2oISPnAzxY7gvwVPrtlczTM/1dDadXgUxDpHMrMTblDOcm/AXtXxHwZ3jpg1mqKQ==}
     engines: {node: '>=18.0.0'}
@@ -3819,8 +4000,8 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  tailwind-merge@2.5.3:
-    resolution: {integrity: sha512-d9ZolCAIzom1nf/5p4LdD5zvjmgSxY0BGgdSvmXIoMYAiPdAW/dSpP7joCDYFY7r/HkEa2qmPtkgsu0xjQeQtw==}
+  tailwind-merge@2.5.4:
+    resolution: {integrity: sha512-0q8cfZHMu9nuYP/b5Shb7Y7Sh1B7Nnl5GqNr1U+n2p6+mybvRtayrQ+0042Z5byvTA8ihjlP8Odo8/VnHbZu4Q==}
 
   tailwindcss-animate@1.0.7:
     resolution: {integrity: sha512-bl6mpH3T7I3UFxuvDEXLxy/VuFxBk5bbzplh7tXI68mwMokNYd1t9qPBHlnyTwfa4JGC4zP516I1hYYtQ/vspA==}
@@ -3907,6 +4088,9 @@ packages:
 
   tslib@2.7.0:
     resolution: {integrity: sha512-gLXCKdN1/j47AiHiOkJN69hJmcbGTHI0ImLmbYLHykhgeN0jVGola9yVjFgzCUklsZQMW55o+dW7IXv3RCXDzA==}
+
+  tsparticles@3.6.0:
+    resolution: {integrity: sha512-Rn5MEgooQtFSqUOmBtwFYsStUeldv+8cJ0TTeHT5xKb4B3VnyU3ic1bw9ueTP19UNnBIIzs0jfdrC5Utfpo6JA==}
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -5258,6 +5442,219 @@ snapshots:
 
   '@tsconfig/node16@1.0.4': {}
 
+  '@tsparticles/basic@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+      '@tsparticles/move-base': 3.6.0
+      '@tsparticles/shape-circle': 3.6.0
+      '@tsparticles/updater-color': 3.6.0
+      '@tsparticles/updater-opacity': 3.6.0
+      '@tsparticles/updater-out-modes': 3.6.0
+      '@tsparticles/updater-size': 3.6.0
+
+  '@tsparticles/engine@3.6.0': {}
+
+  '@tsparticles/interaction-external-attract@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-bounce@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-bubble@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-connect@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-grab@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-pause@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-push@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-remove@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-repulse@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-slow@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-external-trail@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-particles-attract@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-particles-collisions@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/interaction-particles-links@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/move-base@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/move-parallax@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/plugin-absorbers@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/plugin-easing-quad@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/plugin-emitters-shape-circle@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+      '@tsparticles/plugin-emitters': 3.6.0
+
+  '@tsparticles/plugin-emitters-shape-square@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+      '@tsparticles/plugin-emitters': 3.6.0
+
+  '@tsparticles/plugin-emitters@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/react@3.0.0(@tsparticles/engine@3.6.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+
+  '@tsparticles/shape-circle@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/shape-emoji@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/shape-image@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/shape-line@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/shape-polygon@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/shape-square@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/shape-star@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/shape-text@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/slim@3.6.0':
+    dependencies:
+      '@tsparticles/basic': 3.6.0
+      '@tsparticles/engine': 3.6.0
+      '@tsparticles/interaction-external-attract': 3.6.0
+      '@tsparticles/interaction-external-bounce': 3.6.0
+      '@tsparticles/interaction-external-bubble': 3.6.0
+      '@tsparticles/interaction-external-connect': 3.6.0
+      '@tsparticles/interaction-external-grab': 3.6.0
+      '@tsparticles/interaction-external-pause': 3.6.0
+      '@tsparticles/interaction-external-push': 3.6.0
+      '@tsparticles/interaction-external-remove': 3.6.0
+      '@tsparticles/interaction-external-repulse': 3.6.0
+      '@tsparticles/interaction-external-slow': 3.6.0
+      '@tsparticles/interaction-particles-attract': 3.6.0
+      '@tsparticles/interaction-particles-collisions': 3.6.0
+      '@tsparticles/interaction-particles-links': 3.6.0
+      '@tsparticles/move-parallax': 3.6.0
+      '@tsparticles/plugin-easing-quad': 3.6.0
+      '@tsparticles/shape-emoji': 3.6.0
+      '@tsparticles/shape-image': 3.6.0
+      '@tsparticles/shape-line': 3.6.0
+      '@tsparticles/shape-polygon': 3.6.0
+      '@tsparticles/shape-square': 3.6.0
+      '@tsparticles/shape-star': 3.6.0
+      '@tsparticles/updater-life': 3.6.0
+      '@tsparticles/updater-rotate': 3.6.0
+      '@tsparticles/updater-stroke-color': 3.6.0
+
+  '@tsparticles/updater-color@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-destroy@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-life@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-opacity@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-out-modes@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-roll@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-rotate@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-size@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-stroke-color@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-tilt@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-twinkle@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
+  '@tsparticles/updater-wobble@3.6.0':
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+
   '@types/bcryptjs@2.4.6': {}
 
   '@types/cookie@0.6.0': {}
@@ -5789,6 +6186,8 @@ snapshots:
 
   client-only@0.0.1: {}
 
+  clsx@1.2.1: {}
+
   clsx@2.0.0: {}
 
   clsx@2.1.1: {}
@@ -6240,8 +6639,8 @@ snapshots:
       '@typescript-eslint/parser': 8.8.1(eslint@8.57.1)(typescript@5.6.3)
       eslint: 8.57.1
       eslint-import-resolver-node: 0.3.9
-      eslint-import-resolver-typescript: 3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1)
-      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-typescript@3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1)
+      eslint-import-resolver-typescript: 3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0)(eslint@8.57.1)
+      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-typescript@3.6.3)(eslint@8.57.1)
       eslint-plugin-jsx-a11y: 6.10.0(eslint@8.57.1)
       eslint-plugin-react: 7.37.1(eslint@8.57.1)
       eslint-plugin-react-hooks: 5.0.0-canary-7118f5dd7-20230705(eslint@8.57.1)
@@ -6260,33 +6659,33 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-typescript@3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1):
+  eslint-import-resolver-typescript@3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0)(eslint@8.57.1):
     dependencies:
       '@nolyfill/is-core-module': 1.0.39
       debug: 4.3.7
       enhanced-resolve: 5.17.1
       eslint: 8.57.1
-      eslint-module-utils: 2.12.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1)
+      eslint-module-utils: 2.12.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.3)(eslint@8.57.1)
       fast-glob: 3.3.2
       get-tsconfig: 4.8.1
       is-bun-module: 1.2.1
       is-glob: 4.0.3
     optionalDependencies:
-      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-typescript@3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1)
+      eslint-plugin-import: 2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-typescript@3.6.3)(eslint@8.57.1)
     transitivePeerDependencies:
       - '@typescript-eslint/parser'
       - eslint-import-resolver-node
       - eslint-import-resolver-webpack
       - supports-color
 
-  eslint-module-utils@2.12.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1):
+  eslint-module-utils@2.12.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.3)(eslint@8.57.1):
     dependencies:
       debug: 3.2.7
     optionalDependencies:
       '@typescript-eslint/parser': 8.8.1(eslint@8.57.1)(typescript@5.6.3)
       eslint: 8.57.1
       eslint-import-resolver-node: 0.3.9
-      eslint-import-resolver-typescript: 3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1)
+      eslint-import-resolver-typescript: 3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0)(eslint@8.57.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -6294,7 +6693,7 @@ snapshots:
     dependencies:
       eslint: 8.57.1
 
-  eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-typescript@3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1):
+  eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-typescript@3.6.3)(eslint@8.57.1):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.1.8
@@ -6305,7 +6704,7 @@ snapshots:
       doctrine: 2.1.0
       eslint: 8.57.1
       eslint-import-resolver-node: 0.3.9
-      eslint-module-utils: 2.12.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.3(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-plugin-import@2.31.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1))(eslint@8.57.1))(eslint@8.57.1)
+      eslint-module-utils: 2.12.0(@typescript-eslint/parser@8.8.1(eslint@8.57.1)(typescript@5.6.3))(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@3.6.3)(eslint@8.57.1)
       hasown: 2.0.2
       is-core-module: 2.15.1
       is-glob: 4.0.3
@@ -6511,6 +6910,13 @@ snapshots:
     dependencies:
       cross-spawn: 7.0.3
       signal-exit: 4.1.0
+
+  framer-motion@11.11.17(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      tslib: 2.7.0
+    optionalDependencies:
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
 
   fs-extra@11.1.0:
     dependencies:
@@ -7387,6 +7793,13 @@ snapshots:
       react: 18.3.1
       scheduler: 0.23.2
 
+  react-draggable@4.4.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      clsx: 1.2.1
+      prop-types: 15.8.1
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+
   react-hook-form@7.53.0(react@18.3.1):
     dependencies:
       react: 18.3.1
@@ -7701,7 +8114,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  tailwind-merge@2.5.3: {}
+  tailwind-merge@2.5.4: {}
 
   tailwindcss-animate@1.0.7(tailwindcss@3.4.13(ts-node@10.9.1(@types/node@20.16.11)(typescript@5.6.3))):
     dependencies:
@@ -7837,6 +8250,22 @@ snapshots:
       strip-bom: 3.0.0
 
   tslib@2.7.0: {}
+
+  tsparticles@3.6.0:
+    dependencies:
+      '@tsparticles/engine': 3.6.0
+      '@tsparticles/interaction-external-trail': 3.6.0
+      '@tsparticles/plugin-absorbers': 3.6.0
+      '@tsparticles/plugin-emitters': 3.6.0
+      '@tsparticles/plugin-emitters-shape-circle': 3.6.0
+      '@tsparticles/plugin-emitters-shape-square': 3.6.0
+      '@tsparticles/shape-text': 3.6.0
+      '@tsparticles/slim': 3.6.0
+      '@tsparticles/updater-destroy': 3.6.0
+      '@tsparticles/updater-roll': 3.6.0
+      '@tsparticles/updater-tilt': 3.6.0
+      '@tsparticles/updater-twinkle': 3.6.0
+      '@tsparticles/updater-wobble': 3.6.0
 
   type-check@0.4.0:
     dependencies:

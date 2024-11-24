@@ -42,7 +42,7 @@ export default async function DefaultSolutionPage({
           Please return to the{" "}
           <Link
             href={`/puzzle/${puzzleId}`}
-            className="text-blue-600 hover:underline"
+            className="text-perwinkle hover:underline"
           >
             puzzle
           </Link>{" "}

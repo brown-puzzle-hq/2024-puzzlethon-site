@@ -59,7 +59,7 @@ export default async function DefaultPuzzlePage({
           </div>
         )}
         {numberOfGuessesLeft === 0 && !hasCorrectGuess && (
-          <div className="mb-4 text-center text-rose-600">
+          <div className="mb-4 text-center text-rose-300">
             You have no guesses left. Please contact HQ for help.
           </div>
         )}

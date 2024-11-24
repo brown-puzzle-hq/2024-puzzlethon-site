@@ -23,7 +23,7 @@ export default async function Home() {
       <div className="flex grow flex-col items-center text-white">
         <h1 className="mb-2">Puzzles!</h1>
         <div>
-          <Link href="/login" className="text-blue-600 hover:underline">
+          <Link href="/login" className="text-perwinkle hover:underline">
             Login
           </Link>{" "}
           to access puzzles
@@ -115,7 +115,7 @@ export default async function Home() {
                     <TableCell>
                       {solvedPuzzles.some(
                         (sp) => sp.puzzleId === puzzle.id,
-                      ) && <p className="text-emerald-600">{puzzle.answer}</p>}
+                      ) && <p className="text-emerald-300">{puzzle.answer}</p>}
                     </TableCell>
                   </TableRow>
                 ))}

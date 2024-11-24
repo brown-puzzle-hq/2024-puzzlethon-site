@@ -10,7 +10,7 @@ export default function RootLayout({
     <>
       <HuntTopNav />
       <HuntTopNavSpacer />
-      <main className="flex min-h-[calc(100vh-80px)]">
+      <main className="to-dark-blue flex min-h-[calc(100vh-80px)] bg-gradient-to-t from-slate-500 text-white">
         {children}
       </main>
       <Toaster />
