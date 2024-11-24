@@ -71,8 +71,8 @@ export default async function DefaultPuzzlePage({
         )}
       </div>
 
-      <h2 className="mb-2">Previous Guesses</h2>
-      <div className="mb-4 w-2/3 min-w-36">
+      <h2>Previous Guesses</h2>
+      <div className="mb-4">
         <PreviousGuessTable previousGuesses={previousGuesses} />
       </div>
     </>

@@ -1,6 +1,5 @@
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { formatTime } from "~/lib/utils";
-import { feedback } from "~/server/db/schema";
 
 export default function FeedbackDialog({
   feedbackList,
