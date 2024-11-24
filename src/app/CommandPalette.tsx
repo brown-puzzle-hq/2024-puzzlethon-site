@@ -21,6 +21,7 @@ import {
   PartyPopper,
   UserSearch,
   MessageCircleWarning,
+  Map
 } from "lucide-react";
 
 export function CommandPalette() {
@@ -65,7 +66,7 @@ export function CommandPalette() {
               setOpen(false);
             }}
           >
-            <Puzzle className="text-red-500" />
+            <Map className="text-red-500" />
             <span>Map</span>
           </CommandItem>
           <CommandItem
