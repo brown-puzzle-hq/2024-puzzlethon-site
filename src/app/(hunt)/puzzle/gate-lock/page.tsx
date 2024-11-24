@@ -1,13 +1,70 @@
-import DefaultPuzzlePage from "../components/DefaultPuzzlePage";
-import { copyText, PuzzleBody } from "./data";
-import { puzzleId } from "./data";
+import { auth } from "~/server/auth/auth";
+import { puzzleId, copyText } from "./data";
+import { redirect } from "next/navigation";
+import { canViewPuzzle } from "~/hunt.config";
+import { db } from "~/server/db";
+import { and, eq, inArray } from "drizzle-orm";
+import { guesses } from "~/server/db/schema";
+import CopyButton from "../components/CopyButton";
+import GateLockEscape from "./GateLockEscape";
+import { PuzzleBody } from "./data";
 
 export default async function Page() {
+  // Get user
+  const session = await auth()!;
+  if (!session?.user?.id || !(await canViewPuzzle(puzzleId))) {
+    redirect("/404");
+  }
+
+  // Get solved metas
+  const metas = ["public-eye-exam", "alice", "maize-maze"];
+  const metasSolved = await db.query.guesses.findMany({
+    columns: { puzzleId: true },
+    where: and(
+      eq(guesses.isCorrect, true),
+      eq(guesses.teamId, session.user.id),
+      inArray(guesses.puzzleId, metas),
+    ),
+  });
+
+  if (metasSolved.length < metas.length) {
+    return (
+      <>
+        <div className="mb-6 mt-4 text-center">
+          <i>This is a metameta; it uses the answers of the three metas.</i>
+        </div>
+        <div>
+          {metasSolved.length} of {metas.length} metas solved.
+        </div>
+      </>
+    );
+  }
+
+  // Check if puzzle is solved
+  const isSolved = !!(await db.query.guesses.findFirst({
+    where: and(
+      eq(guesses.teamId, session.user.id),
+      eq(guesses.puzzleId, puzzleId),
+      guesses.isCorrect,
+    ),
+  }));
+
   return (
-    <DefaultPuzzlePage
-      puzzleId={puzzleId}
-      puzzleBody={PuzzleBody()}
-      copyText={copyText}
-    />
+    <>
+      <div className="flex w-2/3 min-w-36 justify-center space-x-2">
+        <div className="mt-4">{PuzzleBody()}</div>
+        {copyText && <CopyButton copyText={copyText}></CopyButton>}
+      </div>
+      {isSolved ? (
+        <>
+          <br />
+          <div className="flex grow items-center text-center text-5xl text-emerald-500">
+            You escaped the maze!
+          </div>
+        </>
+      ) : (
+        <GateLockEscape />
+      )}
+    </>
   );
 }
