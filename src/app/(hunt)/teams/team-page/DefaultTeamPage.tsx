@@ -60,7 +60,9 @@ export default async function DefaultTeamPage({
           </TabsContent>
           <TabsContent value="members">
             <div className="p-4">
-              <p className="text-sm font-medium text-zinc-700">Under construction.</p>
+              <p className="text-sm font-medium text-zinc-700">
+                Under construction.
+              </p>
             </div>
           </TabsContent>
           <TabsContent value="password">

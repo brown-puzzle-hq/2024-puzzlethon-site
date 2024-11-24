@@ -10,7 +10,7 @@ export default async function Home() {
   if (!session?.user?.id) {
     return (
       <div className="flex grow flex-col items-center justify-center text-white">
-        <h1 className="text-white mb-2">Feedback</h1>
+        <h1 className="mb-2 text-white">Feedback</h1>
         <div>
           <Link href="/login" className="text-perwinkle hover:underline">
             Login
@@ -29,7 +29,7 @@ export default async function Home() {
 
   return (
     <div className="mx-auto flex max-w-4xl grow flex-col">
-      <h1 className="text-white mb-2">Feedback</h1>
+      <h1 className="mb-2 text-white">Feedback</h1>
       <FeedbackForm feedbackList={feedbackList} />
     </div>
   );

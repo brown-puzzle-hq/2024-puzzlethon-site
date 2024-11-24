@@ -14,7 +14,7 @@ export default async function Home() {
   if (!session?.user?.id) {
     return (
       <div className="flex grow flex-col items-center text-white">
-        <h1 className="text-white mb-2">Puzzles!</h1>
+        <h1 className="mb-2 text-white">Puzzles!</h1>
         <div>
           <Link href="/login" className="text-perwinkle hover:underline">
             Login
@@ -71,7 +71,7 @@ export default async function Home() {
 
   return (
     <div className="flex grow flex-col items-center">
-      <h1 className="text-white mb-2">Puzzles!</h1>
+      <h1 className="mb-2 text-white">Puzzles!</h1>
       {new Date() < HUNT_START_TIME && session.user.role != "admin" ? (
         <p>The hunt has not started yet.</p>
       ) : (
