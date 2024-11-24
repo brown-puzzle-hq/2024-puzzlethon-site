@@ -34,3 +34,7 @@ export function SolutionBody(): JSX.Element | null {
   return null;
   // return <div className="text-center">This is an example solution.</div>;
 }
+
+export const copyText = `This is a metameta; it uses the answers of Public Eye Exam, Maize Maze, and Alice in Poker Hand.
+
+This maze took [2][4] hours to construct. How will you get out?`;
