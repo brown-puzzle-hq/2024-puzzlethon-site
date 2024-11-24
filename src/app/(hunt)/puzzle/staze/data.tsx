@@ -15,7 +15,7 @@ import map from './images/map.png';
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <p>In a race across the contiguous states, you’ll have to avoid some states to stay safe. You’ve also been provided a map of where to go, but you only have time to worry about initials.</p>
+      <p>In a race across the contiguous United States, you’ll have to avoid some states to stay safe. You’ve also been provided a map of where to go, but you only have time to worry about initials.</p>
       <table className="mx-auto mb-6 min-w-full table-auto border-collapse text-center">
         <tbody>
         <tr>
