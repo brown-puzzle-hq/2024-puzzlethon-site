@@ -10,7 +10,7 @@ export type Block = {
 };
 
 export default function Map({ blocks }: { blocks: Block[] }) {
-  const backgroundUrl = "/map/background.png";
+  const backgroundUrl = "/map/cloud.png";
 
   // Initialize sprites
   const blockSize = 100;
