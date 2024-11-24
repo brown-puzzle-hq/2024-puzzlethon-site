@@ -82,7 +82,7 @@ export default function Map({
   };
 
   return (
-    <Stage width={width} height={height}>
+    <Stage width={width} height={height} className="rounded-md border-8 border-slate-800">
       <Sprite image={backgroundUrl}></Sprite>
       <Container>{terrainSprites}</Container>
       <Container>{iconSprites}</Container>

@@ -61,6 +61,15 @@ export function CommandPalette() {
           </CommandItem>
           <CommandItem
             onSelect={() => {
+              router.push("/map");
+              setOpen(false);
+            }}
+          >
+            <Puzzle className="text-red-500" />
+            <span>Map</span>
+          </CommandItem>
+          <CommandItem
+            onSelect={() => {
               router.push("/puzzle");
               setOpen(false);
             }}

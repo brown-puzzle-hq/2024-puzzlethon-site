@@ -81,7 +81,8 @@ export default async function Home() {
   const uniquePuzzleIcons = Array.from(new Set(puzzleIcons));
 
   return (
-    <div>
+    <div className="mx-auto mb-10">
+      <h1 className="text-center mb-6">Map!</h1>
       <Map
         puzzleIcons={uniquePuzzleIcons}
         puzzleSections={uniquePuzzleSections}
