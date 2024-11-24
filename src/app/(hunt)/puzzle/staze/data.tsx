@@ -5,7 +5,8 @@
  * example.com/puzzle/puzzleId.
  */
 export const puzzleId = "alice";
-import map from './map.png';
+import Image from "next/image";
+import map from './images/map.png';
 
 /**
  * The `PuzzleBody` renders above the guess submission form. Put flavor text, images,
