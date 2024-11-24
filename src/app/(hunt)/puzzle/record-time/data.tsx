@@ -30,8 +30,7 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return null;
-  // return <div className="text-center">This is an example solution.</div>;
+  return <div className="text-center"><a href="https://docs.google.com/document/d/165_pXvBMaYTy__6QvD-kEQqWyHYtrpyeaF-eCZ-ZqDU/edit?usp=sharing">Solution.</a></div>;
 }
 
 export const copyText = `Most shaving cream pies thrown into another person's face with the head facing backwards in 30 seconds
