@@ -29,7 +29,7 @@ export function PuzzleBody(): JSX.Element {
         You come across another cracked pot. What is the full name of the person
         in the middle?
       </i>
-      <CarberryCanvas images={images} url={`/puzzle/${puzzleId}/`} />
+      <div className="mt-10 flex"><CarberryCanvas images={images} url={`/puzzle/${puzzleId}/`} /></div>
     </div>
   );
 }

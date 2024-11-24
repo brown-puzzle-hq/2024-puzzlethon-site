@@ -2,7 +2,13 @@
 import "@pixi/events";
 import { Stage, Sprite } from "@pixi/react";
 
-export default function Canvas({ images, url }: { images: string[], url: string }) {
+export default function Canvas({
+  images,
+  url,
+}: {
+  images: string[];
+  url: string;
+}) {
   const onDragStart = (event: any) => {
     const sprite = event.currentTarget;
     if (sprite) {
@@ -34,7 +40,12 @@ export default function Canvas({ images, url }: { images: string[], url: string 
   const rows = Math.ceil(images.length / columns); // Calculate rows based on total images
 
   return (
-    <Stage width={width} height={height} options={{ background: 0x1099bb }}>
+    <Stage
+      width={width}
+      height={height}
+      options={{ background: 0x1099bb }}
+      className="rounded-md border-8 border-blue-300"
+    >
       {images.map((image, index) => {
         const x = (index % columns) * (width / columns) + width / (2 * columns);
         const y =

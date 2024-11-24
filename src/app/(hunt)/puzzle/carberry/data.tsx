@@ -26,7 +26,7 @@ export function PuzzleBody(): JSX.Element {
   return (
     <div className="mb-6 text-center">
       <i>You come upon a cracked pot. Who is the person on the right?</i>
-      <CarberryCanvas images={images} url={`/puzzle/${puzzleId}/`}/>
+      <div className="mt-10 flex"><CarberryCanvas images={images} url={`/puzzle/${puzzleId}/`}/></div>
     </div>
   );
 }
