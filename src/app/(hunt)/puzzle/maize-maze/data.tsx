@@ -15,7 +15,7 @@ export function PuzzleBody(): JSX.Element {
     <div>
       <div className="text-center mb-6">
         <i>
-          This is a metapuzzle. It uses answers from 9 of the feeders.
+          This is a metapuzzle. It uses answers from 10 of the feeders.
         </i>
         </div>
 
@@ -52,7 +52,7 @@ export function SolutionBody(): JSX.Element | null {
   // return <div className="text-center">This is an example solution.</div>;
 }
 
-export const copyText = `This is a metapuzzle. It uses answers from 9 of the feeders.
+export const copyText = `This is a metapuzzle. It uses answers from 10 of the feeders.
 
 This puzzle uses the layout of the page.
 
