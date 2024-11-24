@@ -5,8 +5,8 @@ import { LogoutButton } from "./LogoutButton";
 export async function HuntTopNav() {
   const session = await auth();
   return (
-    <nav className="fixed z-50 flex w-full justify-between bg-slate-50 p-4">
-      <div className="flex space-x-4">
+    <nav className="fixed z-50 flex w-full justify-between bg-darkblue p-4">
+      <div className="flex space-x-4 text-white">
         <Link href="/" className="hover:underline">
           Home
         </Link>
@@ -23,7 +23,7 @@ export async function HuntTopNav() {
           Feedback
         </Link>
       </div>
-      <div className="flex space-x-4">
+      <div className="flex space-x-4 text-white">
         {session?.user?.id ? (
           <>
             <Link
@@ -47,7 +47,4 @@ export async function HuntTopNav() {
       </div>
     </nav>
   );
-}
-export async function HuntTopNavSpacer() {
-  return <div className="min-h-[80px]"></div>;
 }

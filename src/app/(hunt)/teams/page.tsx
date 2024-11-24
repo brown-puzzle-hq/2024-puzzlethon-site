@@ -11,6 +11,7 @@ import { sql } from "drizzle-orm";
 import { and, asc, desc, eq, lt } from "drizzle-orm/expressions";
 import { teams, guesses } from "~/server/db/schema";
 import { HUNT_END_TIME } from "~/hunt.config";
+import { formatTime } from "~/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -50,23 +51,25 @@ export default async function Home() {
     );
 
   return (
-    <div className="flex grow flex-col items-center">
-      <h1 className="mb-2">Leaderboard!</h1>
+    <div className="mb-6 flex grow flex-col items-center text-white">
+      <h1 className="mb-2 text-white">Leaderboard!</h1>
       <div>
         <Table>
           <TableHeader>
-            <TableRow>
-              <TableHead>#</TableHead>
-              <TableHead className="w-[20em]">Team Name</TableHead>
-              <TableHead className="w-[10em] text-center">
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="text-perwinkle">#</TableHead>
+              <TableHead className="w-[20em] text-perwinkle">
+                Team Name
+              </TableHead>
+              <TableHead className="w-[10em] text-center text-perwinkle">
                 Total Solved
               </TableHead>
-              <TableHead>Finish Time</TableHead>
+              <TableHead className="text-perwinkle">Finish Time</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {teamRows.map((teamRow, index) => (
-              <TableRow>
+              <TableRow className="hover:bg-darkblue">
                 <TableCell>{index + 1}</TableCell>
                 <TableCell className="w-[20em] break-all">
                   {teamRow.displayName}
@@ -74,11 +77,7 @@ export default async function Home() {
                 <TableCell className="text-center">
                   {teamRow.correctGuesses ?? 0}
                 </TableCell>
-                <TableCell>
-                  {teamRow.finishTime
-                    ? teamRow.finishTime.toLocaleString()
-                    : ""}
-                </TableCell>
+                <TableCell>{formatTime(teamRow.finishTime)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

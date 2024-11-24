@@ -82,7 +82,7 @@ There is more information on the [GitHub docs](https://docs.github.com/en/reposi
     
         Eg. `https://localhost:3000/puzzle/sudoku51`
 
-    2. To customize the puzzle page, create a folder in `src/app/(hunt)/puzzle/`. The folder must be named after the puzzle slug. Copy the contents of the `src/app/(hunt)/puzzle/example` folder. **Hard-code the puzzle id, the puzzle body, and the solution body inside of data.tsx.** The puzzle, hint, and solution pages for this particular puzzle will be automatically updated. You can view them at:
+    2. To customize the puzzle page, create a folder in `src/app/(hunt)/puzzle/`. The folder must be named after the puzzle slug. Copy the contents of the `src/app/(hunt)/puzzle/example` folder. **Hard-code the puzzle id, the puzzle body, the solution body, and the copy text inside of data.tsx.** If you do not want to include a copy button, set `copyText = null`. The puzzle page, hint page, solution page, and copy button for this particular puzzle will be automatically updated. You can view the pages at:
 
         1. Puzzle: `https://localhost:3000/puzzle/sudoku51/`
         2. Solution: `https://localhost:3000/puzzle/sudoku51/solution`
@@ -91,7 +91,7 @@ There is more information on the [GitHub docs](https://docs.github.com/en/reposi
     3. To completely customize the puzzle page, throw out the default components and edit `page.tsx` directly.
 
 ### Hunt Structure
-All of the customizable features of the hunt structure is in `hunt.config.ts`. To change how puzzles are unlocked, edit `getNextPuzzleMap` in `hunt.config.ts`. To change how many hints a team gets, edit `getTotalHints`.
+All of the customizable features of the hunt structure is in `hunt.config.ts`. To change how puzzles are unlocked, edit `getNextUnlock` in `hunt.config.ts`. To change how many hints a team gets, edit `getTotalHints`.
 
 ### Final Checks
 Make sure that `hint.config.ts` is correct. 
@@ -102,7 +102,7 @@ Before registration starts,
 
 Before the hunt starts,
 5. Set `NUMBER_OF_GUESSES_PER_PUZZLE`
-6. Set `INITIAL_PUZZLES`, `getNextPuzzleMap`, and `checkFinishHunt`
+6. Set `INITIAL_PUZZLES`, `getNextUnlock`, and `checkFinishHunt`
 7. Set `getTotalHints`
 3. Remove the dynamic puzzles in `src/app/(hunt)/puzzle/[slug]`
 4. Remove the example puzzle in `src/app/(hunt)/puzzle/example`.

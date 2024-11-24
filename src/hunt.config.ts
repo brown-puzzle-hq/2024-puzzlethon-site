@@ -41,8 +41,8 @@ export const numbersToPuzzles: Record<number, string> = {
   11: "prefix",
   12: "public-eye-exam",
   13: "maize-maze",
-  14: "sleeper-agent",
-  15: "snap-story",
+  14: "prada",
+  15: "flag-code",
   16: "carberry-2",
   17: "math",
   18: "record-time",
@@ -67,8 +67,8 @@ export const puzzlesToNumbers: Record<string, number> = {
   prefix: 11,
   "public-eye-exam": 12,
   "maize-maze": 13,
-  "sleeper-agent": 14,
-  "snap-story": 15,
+  prada: 14,
+  "flag-code": 15,
   "carberry-2": 16,
   math: 17,
   "record-time": 18,
@@ -136,16 +136,22 @@ export async function unlockPuzzleAfterSolve(teamId: string, puzzleId: string) {
  * a team submits a correct guess for a puzzle.
  */
 export async function checkFinishHunt(teamId: string, puzzleId: string) {
-  let query = await db.select({ count: count() }).from(puzzles);
-  const numberOfPuzzles = query[0] ? query[0].count : 0;
+  // let query = await db.select({ count: count() }).from(puzzles);
+  // const numberOfPuzzles = query[0] ? query[0].count : 0;
 
-  query = await db
-    .select({ count: count() })
-    .from(guesses)
-    .where(and(eq(guesses.teamId, teamId), guesses.isCorrect));
-  const numberOfSolves = query[0] ? query[0].count : 0;
+  // query = await db
+  //   .select({ count: count() })
+  //   .from(guesses)
+  //   .where(and(eq(guesses.teamId, teamId), guesses.isCorrect));
+  // const numberOfSolves = query[0] ? query[0].count : 0;
 
-  if (numberOfPuzzles === numberOfSolves) {
+  // if (numberOfPuzzles === numberOfSolves) {
+  //   await db
+  //     .update(teams)
+  //     .set({ finishTime: new Date() })
+  //     .where(eq(teams.id, teamId));
+  // }
+  if (puzzleId == "gate-lock") {
     await db
       .update(teams)
       .set({ finishTime: new Date() })

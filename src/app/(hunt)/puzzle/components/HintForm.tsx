@@ -73,7 +73,7 @@ export default function HintForm({
             You have an outstanding hint on the puzzle{" "}
             <Link
               href={`/puzzle/${unansweredHint.puzzleId}`}
-              className="text-blue-500 hover:underline"
+              className="text-perwinkle hover:underline"
             >
               {unansweredHint.puzzleName}
             </Link>
@@ -101,7 +101,7 @@ export default function HintForm({
           render={({ field }) => (
             <FormItem>
               <FormLabel>Hint Request</FormLabel>
-              <FormDescription>
+              <FormDescription className="text-slate-300">
                 Please provide as much detail as possible to help us understand
                 where you're at and where you're stuck! Specific clues, steps,
                 and hypotheses are all helpful. If you're working with any
@@ -111,7 +111,7 @@ export default function HintForm({
               <FormControl>
                 <AutosizeTextarea
                   maxHeight={500}
-                  className="resize-none"
+                  className="text-black resize-none"
                   disabled={
                     isSolved ||
                     !!unansweredHint ||
@@ -121,7 +121,7 @@ export default function HintForm({
                   {...field}
                 />
               </FormControl>
-              <FormDescription>{getFormDescription()}</FormDescription>
+              <FormDescription className="text-slate-300">{getFormDescription()}</FormDescription>
               <FormMessage />
             </FormItem>
           )}

@@ -9,19 +9,19 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/ui/table";
-import { getNextPuzzleMap } from "~/hunt.config";
+import { getNextUnlocks } from "~/hunt.config";
+import { eq } from "drizzle-orm";
+import { puzzles } from "~/server/db/schema";
 
 export default async function Home() {
-  const puzzles = await db.query.puzzles.findMany({
+  const allPuzzles = await db.query.puzzles.findMany({
     columns: { id: true, name: true, answer: true },
   });
-
-  const nextPuzzlesMap = await getNextPuzzleMap();
 
   return (
     <div className="flex grow flex-col items-center">
       <h1 className="mb-2">Solutions!</h1>
-      <div className="w-1/3">
+      <div className="min-w-[40%]">
         <Table className="justify-center">
           <TableHeader>
             <TableRow>
@@ -31,7 +31,7 @@ export default async function Home() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {puzzles
+            {allPuzzles
               // If both puzzles have null times, sort alphabetically
               // Otherwise, prioritize the puzzle with null time
               // If neither puzzles have null times, sort by earliest unlock
@@ -45,23 +45,33 @@ export default async function Home() {
                       className="text-blue-600 hover:underline"
                       href={`/puzzle/${puzzle.id}`}
                     >
-                      {puzzle.name}
+                      {puzzle.name.trim() ? puzzle.name : `[${puzzle.id}]`}
                     </Link>
                   </TableCell>
                   <TableCell>
                     <p className="text-emerald-600">{puzzle.answer}</p>
                   </TableCell>
                   <TableCell>
-                    {nextPuzzlesMap[puzzle.id] &&
-                      nextPuzzlesMap[puzzle.id]?.map((puzzle) => (
+                    {getNextUnlocks(puzzle.id)?.map(async (puzzleId) => (
+                      <>
+                        <>[</>
                         <Link
-                          key={puzzle.id}
-                          href={`/puzzle/${puzzle.id}`}
+                          key={puzzleId}
+                          href={`/puzzle/${puzzleId}`}
                           className="hover:underline"
                         >
-                          {puzzle.name}
+                          {
+                            (
+                              await db.query.puzzles.findFirst({
+                                where: eq(puzzles.id, puzzleId),
+                                columns: { name: true },
+                              })
+                            )?.name
+                          }
                         </Link>
-                      ))}
+                        <>] </>
+                      </>
+                    ))}
                   </TableCell>
                 </TableRow>
               ))}

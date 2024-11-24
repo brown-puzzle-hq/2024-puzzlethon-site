@@ -31,7 +31,7 @@ const formSchema = z.object({
       .min(1, {
         message: "Guess must contain at least one alphabetical character",
       })
-      .max(50, { message: "Answer will not be longer than 50 characters" }),
+      .max(100, { message: "Answer will not be longer than 100 characters" }),
   ),
 });
 
@@ -83,9 +83,10 @@ export default function GuessForm({
                     });
                     setError(null);
                   }}
+                  className="bg-white text-black"
                 />
               </FormControl>
-              <FormDescription>
+              <FormDescription className="text-white">
                 {numberOfGuessesLeft}{" "}
                 {numberOfGuessesLeft === 1 ? "guess" : "guesses"} left
               </FormDescription>
