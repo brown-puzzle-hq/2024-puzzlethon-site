@@ -33,6 +33,5 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return null;
-  // return <div className="text-center">This is an example solution.</div>;
+  return <div className="text-center"><a href="https://docs.google.com/document/d/1jS8dYR2o7BJDBjKJH9Q8KXwKyn1AS4d813ioBoStip0/edit?usp=sharing">Solution.</a></div>;
 }
