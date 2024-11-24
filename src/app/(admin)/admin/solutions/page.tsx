@@ -62,7 +62,7 @@ export default async function Home() {
                           (await db.query.puzzles.findFirst({
                             where: eq(puzzles.id, puzzleId),
                             columns: { name: true },
-                          }))!.name
+                          }))?.name
                         }
                       </Link>
                     ))}
