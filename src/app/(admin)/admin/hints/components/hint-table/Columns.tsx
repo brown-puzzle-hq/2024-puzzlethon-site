@@ -4,19 +4,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import { hints } from "~/server/db/schema";
 import HintStatusBox from "./HintStatusBox";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
-
-export function formatTime(time: unknown) {
-  if (!(time instanceof Date)) {
-    return "";
-  }
-  return time.toLocaleString("en-US", {
-    year: "2-digit",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
+import { formatTime } from "~/lib/utils";
 
 export type HintClaimer = { id: string; displayName: string } | null;
 

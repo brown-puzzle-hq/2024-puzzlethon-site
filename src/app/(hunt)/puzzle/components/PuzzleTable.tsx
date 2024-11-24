@@ -27,12 +27,12 @@ export default function PuzzleTable({
 }) {
   const router = useRouter();
   return (
-    <div className="w-1/3">
+    <div className="min-w-[40%]">
       <Table className="justify-center">
         <TableHeader>
           <TableRow>
-            <TableHead className="w-1/3">Puzzle</TableHead>
-            <TableHead className="w-1/3">Answer</TableHead>
+            <TableHead>Puzzle</TableHead>
+            <TableHead>Answer</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
