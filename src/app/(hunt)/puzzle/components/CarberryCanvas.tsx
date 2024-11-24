@@ -3,16 +3,29 @@ import "@pixi/events";
 import { Stage, Sprite } from "@pixi/react";
 import { useState } from "react";
 
-export default function Canvas({ images, url }: { images: string[], url: string }) {
+export default function Canvas({
+  images,
+  url,
+}: {
+  images: string[];
+  url: string;
+}) {
   const [draggingSprite, setDraggingSprite] = useState<any>(null);
   const [draggingOffset, setDraggingOffset] = useState<any>(null);
-  const [positions, setPositions] = useState<{ [key: number]: { x: number, y: number } }>(
-    images.reduce((acc, _, index) => {
-      const x = (index % 6) * (1000 / 6) + 1000 / (2 * 6);
-      const y = Math.floor(index / 6) * (1000 / Math.ceil(images.length / 6)) + 1000 / (2 * Math.ceil(images.length / 6));
-      acc[index] = { x, y };
-      return acc;
-    }, {} as { [key: number]: { x: number, y: number } })
+  const [positions, setPositions] = useState<{
+    [key: number]: { x: number; y: number };
+  }>(
+    images.reduce(
+      (acc, _, index) => {
+        const x = (index % 6) * (1000 / 6) + 1000 / (2 * 6);
+        const y =
+          Math.floor(index / 6) * (1000 / Math.ceil(images.length / 6)) +
+          1000 / (2 * Math.ceil(images.length / 6));
+        acc[index] = { x, y };
+        return acc;
+      },
+      {} as { [key: number]: { x: number; y: number } },
+    ),
   );
 
   const onDragStart = (event: any) => {
@@ -40,7 +53,9 @@ export default function Canvas({ images, url }: { images: string[], url: string 
 
   const onDragMove = (event: any) => {
     if (draggingSprite && draggingSprite.dragging) {
-      const newPosition = draggingSprite.data!.getLocalPosition(draggingSprite.parent);
+      const newPosition = draggingSprite.data!.getLocalPosition(
+        draggingSprite.parent,
+      );
       const newX = newPosition.x + draggingOffset.x;
       const newY = newPosition.y + draggingOffset.y;
       draggingSprite.x = newX;
