@@ -61,7 +61,7 @@ export default function PuzzleTable({
                     router.refresh();
                   }
                 }}
-                className="hover:bg-darkblue cursor-pointer"
+                className="cursor-pointer hover:bg-darkblue"
                 key={puzzle.id}
               >
                 <TableCell>{puzzle.name}</TableCell>
