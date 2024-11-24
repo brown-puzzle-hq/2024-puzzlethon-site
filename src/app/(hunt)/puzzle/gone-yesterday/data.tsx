@@ -32,7 +32,7 @@ export function PuzzleBody(): JSX.Element {
 export function SolutionBody(): JSX.Element | null {
   return (
     <div className="text-center hover:underline">
-      <a href="https://docs.google.com/document/d/1ELrYrxbqNhVDKHmBRAq9_SzrvnjScnESOY6VVe1px-w/edit?usp=sharing">
+      <a href="https://docs.google.com/document/d/1wR3oj_D-LvfRfs0QJLFT5cJxZQLohtroIJ6eQSoJxjw/edit?usp=sharing">
         Solution
       </a>
     </div>

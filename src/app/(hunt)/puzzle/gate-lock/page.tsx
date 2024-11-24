@@ -62,7 +62,7 @@ export default async function Page() {
           height={400}
           src="/victory/WinningScreen.png"
           alt="Winning screen"
-          className="mt-6"
+          className="my-auto"
         />
       ) : (
         <GateLockEscape />
