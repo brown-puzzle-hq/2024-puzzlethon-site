@@ -1,0 +1,83 @@
+import Image from 'next/image'
+import Img1a from "./images/1a.jpg";
+import Img1b from "./images/1b.webp";
+import Img2a from "./images/2a.webp";
+import Img2b from "./images/2b.png";
+import Img3a from "./images/3a.jpg";
+import Img3b from "./images/3b.jpg";
+import Img4a from "./images/4a.jpg";
+
+/**
+ * The puzzle ID is used to uniquely identify the puzzle in the database.
+ * It should be equal to the name of the folder this file is currently under.
+ * Feel free to make this creative, because the route to the puzzle will be
+ * example.com/puzzle/puzzleId.
+ */
+export const puzzleId = "prada";
+
+/**
+ * The `PuzzleBody` renders above the guess submission form. Put flavor text, images,
+ * and interactive puzzle components here.
+ */
+export function PuzzleBody(): JSX.Element {
+  return (
+    <div>
+      <div className="grid grid-cols-2">
+        <div className="w-64 h-64 m-4">
+        <Image
+          src={Img1a}
+          alt={``}
+        />
+        </div>
+        <div className="w-64 h-64 m-4">
+        <Image
+          src={Img1b}
+          alt={``}
+        />
+        </div>
+        <div className="w-64 h-64 m-4">
+        <Image
+          src={Img2a}
+          alt={``}
+        />
+        </div>
+        <div className="w-64 h-64 m-4">
+        <Image
+          src={Img2b}
+          alt={``}
+        />
+        </div>
+        <div className="w-64 h-64 m-4">
+        <Image
+          src={Img3a}
+          alt={``}
+        />
+        </div>
+        <div className="w-64 h-64 m-4">
+        <Image
+          src={Img3b}
+          alt={``}
+        />
+        </div>
+        <div className="w-64 h-64 m-4">
+        <Image
+          height={256}
+          src={Img4a}
+          alt={``}
+        />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The `SolutionBody` renders in the solution page.
+ * If there are no solutions available, return null.
+ */
+export function SolutionBody(): JSX.Element | null {
+  return null;
+  // return <div className="text-center">This is an example solution.</div>;
+}
+
+export const copyText = `See puzzle page for images.`;

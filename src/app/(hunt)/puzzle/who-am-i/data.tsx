@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import WhoAmI from "./images/whoami.png";
+
 
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
@@ -16,7 +18,12 @@ export function PuzzleBody(): JSX.Element {
   return (
     <div>
       <div className="text-center mb-6">(41)</div>
-      <img className="max-w-4xl mx-auto mb-6" src="/whoami.png" />
+      <div className="max-w-4xl mx-auto mb-6">
+        <Image
+          src={WhoAmI}
+          alt={`An image of a webpage, with many parts of the page redacted. Some redactions are in red.`}
+        />
+      </div>
     </div>
   );
 }
