@@ -32,7 +32,7 @@ export default async function Home() {
     );
   }
 
-  if (new Date() > HUNT_END_TIME) {
+  if (new Date() < HUNT_END_TIME) {
     var availablePuzzles: {
       unlockTime: Date | null;
       id: string;
@@ -79,7 +79,7 @@ export default async function Home() {
   return (
     <div className="flex grow flex-col items-center">
       <h1 className="mb-2">Puzzles!</h1>
-      {new Date() < HUNT_START_TIME ? (
+      {new Date() > HUNT_START_TIME ? (
         <p>The hunt has not started yet.</p>
       ) : (
         <div className="w-1/3">
