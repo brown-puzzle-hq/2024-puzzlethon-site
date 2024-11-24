@@ -9,11 +9,10 @@
   }
   h1 {
     @apply text-2xl font-bold; /* Adjust these values as needed */
-    color: white;
   }
-  p {
+  /* p {
     color: white;
-  }
+  } */
   h2 {
     @apply font-bold; /* Adjust these values as needed */
   }

@@ -12,7 +12,7 @@ export default async function DefaultHeader({
 }) {
   return (
     <div className="mb-4 w-2/3 min-w-36 flex-col items-center text-center">
-      <h1>{puzzleName}</h1>
+      <h1 className="text-white">{puzzleName}</h1>
       <div className="space-x-2 text-sm">
         <Link
           href={`/puzzle/${puzzleId}`}

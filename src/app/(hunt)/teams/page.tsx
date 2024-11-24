@@ -52,7 +52,7 @@ export default async function Home() {
 
   return (
     <div className="flex grow flex-col items-center text-white">
-      <h1 className="mb-2">Leaderboard!</h1>
+      <h1 className="mb-2 text-white">Leaderboard!</h1>
       <div>
         <Table>
           <TableHeader>

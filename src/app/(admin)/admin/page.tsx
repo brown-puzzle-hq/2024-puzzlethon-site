@@ -3,7 +3,7 @@ import Link from "next/link";
 export default async function Home() {
   return (
     <div className="flex grow flex-col items-center justify-center">
-      <h1 className="mb-2 text-black">Admin!</h1>
+      <h1 className="mb-2">Admin!</h1>
       <p className="text-black">
         See{" "}
         <Link href="admin/solutions" className="text-blue-600 hover:underline">
