@@ -4,7 +4,7 @@
  * Feel free to make this creative, because the route to the puzzle will be
  * example.com/puzzle/puzzleId.
  */
-export const puzzleId = "alice";
+export const puzzleId = "staze";
 import Image from "next/image";
 import map from "./images/map.png";
 
