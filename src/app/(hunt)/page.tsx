@@ -49,10 +49,7 @@ export default async function Home() {
             ) : (
               <p>
                 New to the hunt?{" "}
-                <Link
-                  href="/register"
-                  className="text-white hover:underline"
-                >
+                <Link href="/register" className="text-white hover:underline">
                   Register
                 </Link>
               </p>

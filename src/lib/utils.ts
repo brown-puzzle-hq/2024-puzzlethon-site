@@ -5,7 +5,6 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-
 export function formatTime(time: unknown) {
   if (!(time instanceof Date)) {
     return "";

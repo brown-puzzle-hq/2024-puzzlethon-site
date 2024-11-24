@@ -58,7 +58,9 @@ export default async function Home() {
           <TableHeader>
             <TableRow>
               <TableHead className="text-perwinkle">#</TableHead>
-              <TableHead className="w-[20em] text-perwinkle">Team Name</TableHead>
+              <TableHead className="w-[20em] text-perwinkle">
+                Team Name
+              </TableHead>
               <TableHead className="w-[10em] text-center text-perwinkle">
                 Total Solved
               </TableHead>
