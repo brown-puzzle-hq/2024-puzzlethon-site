@@ -73,7 +73,10 @@ export default async function Home() {
   // Check which puzzles are solved
   let solvedPuzzles = await db.query.guesses.findMany({
     columns: { puzzleId: true },
-    where: and(eq(guesses.teamId, session.user.id), guesses.isCorrect),
+    where: and(
+      eq(guesses.teamId, session.user.id),
+      eq(guesses.isCorrect, true),
+    ),
   });
 
   return (
