@@ -181,15 +181,25 @@ export function RegisterForm({}: RegisterFormProps) {
                 >
                   <FormItem className="flex items-center space-x-3 space-y-0">
                     <FormControl>
-                      <RadioGroupItem className="border-white text-white" value="in-person" />
+                      <RadioGroupItem
+                        className="border-white text-white"
+                        value="in-person"
+                      />
                     </FormControl>
-                    <FormLabel className="font-normal text-white">In-person</FormLabel>
+                    <FormLabel className="font-normal text-white">
+                      In-person
+                    </FormLabel>
                   </FormItem>
                   <FormItem className="flex items-center space-x-3 space-y-0">
                     <FormControl>
-                      <RadioGroupItem className="border-white text-white" value="remote" />
+                      <RadioGroupItem
+                        className="border-white text-white"
+                        value="remote"
+                      />
                     </FormControl>
-                    <FormLabel className="font-normal text-white">Remote</FormLabel>
+                    <FormLabel className="font-normal text-white">
+                      Remote
+                    </FormLabel>
                   </FormItem>
                 </RadioGroup>
               </FormControl>
