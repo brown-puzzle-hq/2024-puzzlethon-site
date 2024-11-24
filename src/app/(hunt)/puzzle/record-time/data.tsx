@@ -4,7 +4,7 @@
  * Feel free to make this creative, because the route to the puzzle will be
  * example.com/puzzle/puzzleId.
  */
-export const puzzleId = "prefix";
+export const puzzleId = "record-time";
 
 /**
  * The `PuzzleBody` renders above the guess submission form. Put flavor text, images,
