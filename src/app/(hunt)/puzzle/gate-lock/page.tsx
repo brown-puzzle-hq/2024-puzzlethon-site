@@ -27,8 +27,7 @@ export default async function Page() {
       <>
         <div className="mb-6 mt-4 text-center">
           <i>
-            This is a metameta; it uses the answers of Public Eye Exam, Maize
-            Maze, and Alice in Poker Hand.
+            This is a metameta; it uses the answers of the three metas.
           </i>
         </div>
         <div>
@@ -48,13 +47,17 @@ export default async function Page() {
     <>
       <div className="mb-6 mt-4 text-center">
         <i>
-          This is a metameta; it uses the answers of Public Eye Exam, Maize
-          Maze, and Alice in Poker Hand.
+          This is a metameta; it uses the answers of the three metas.
         </i>
       </div>
-      <div>
+      <div className="mb-6 mt-4 text-center">
         This maze took [2][4] hours to construct. How will you get out?
         {copyText && <CopyButton copyText={copyText}></CopyButton>}
+      </div>
+      <div>
+        Public Eye Exam 
+        Maize Maze
+        Alice in Poker Hand
       </div>
       {!isSolved && <GateLockEscape />}
     </>
