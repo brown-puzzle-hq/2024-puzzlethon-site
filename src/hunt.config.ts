@@ -25,7 +25,7 @@ export const NUMBER_OF_GUESSES_PER_PUZZLE = 20;
 /** Puzzles available at the beginning of the hunt that will never need to be unlocked by the team.
  * This is currently set to the first puzzle in the database alphabetically.
  */
-export const INITIAL_PUZZLES = ["prefix, carberry"];
+export const INITIAL_PUZZLES = ["triple-threat", "carberry"];
 
 export const numbersToPuzzles: Record<number, string> = {
   1: "triple-threat",
