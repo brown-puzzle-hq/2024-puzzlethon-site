@@ -1,8 +1,9 @@
 "use client";
+import { toast } from "~/hooks/use-toast";
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import FeedbackDialog from "~/app/(hunt)/feedback/FeedbackDialog";
 import {
@@ -13,11 +14,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-
-import { feedback } from "~/server/db/schema";
 import { insertFeedback } from "./actions";
-import { Textarea } from "@/components/ui/textarea";
-import { toast } from "~/hooks/use-toast";
+import { AutosizeTextarea } from "~/components/ui/autosize-textarea";
 
 export const feedbackFormSchema = z.object({
   description: z.string().min(1, { message: "Feedback is required" }),
@@ -65,16 +63,26 @@ export default function FeedbackForm({
             name="description"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-white">Please enter your thoughts on the hunt!</FormLabel>
+                <FormLabel className="text-white">
+                  Please enter your thoughts on the hunt! Any puzzle errors,
+                  website bugs, and general comments will be enormously helpful
+                  for us.
+                </FormLabel>
                 <FormControl>
-                  <Textarea className="text-white" placeholder="No response yet" {...field} />
+                  <AutosizeTextarea
+                    className="bg-slate-50 text-black"
+                    placeholder="No response yet"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
           {error && <p className="text-red-500">{error}</p>}
-          <Button className="text-white" type="submit">Submit</Button>
+          <Button className="text-white" type="submit">
+            Submit
+          </Button>
         </form>
       </Form>
       <FeedbackDialog feedbackList={feedbackList} />

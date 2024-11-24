@@ -57,12 +57,12 @@ export default async function Home() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>#</TableHead>
-              <TableHead className="w-[20em]">Team Name</TableHead>
-              <TableHead className="w-[10em] text-center">
+              <TableHead className="text-perwinkle">#</TableHead>
+              <TableHead className="w-[20em] text-perwinkle">Team Name</TableHead>
+              <TableHead className="w-[10em] text-center text-perwinkle">
                 Total Solved
               </TableHead>
-              <TableHead>Finish Time</TableHead>
+              <TableHead className="text-perwinkle">Finish Time</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

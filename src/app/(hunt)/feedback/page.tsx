@@ -12,7 +12,7 @@ export default async function Home() {
       <div className="flex grow flex-col items-center justify-center text-white">
         <h1 className="mb-2">Feedback</h1>
         <div>
-          <Link href="/login" className="text-blue-600 hover:underline">
+          <Link href="/login" className="text-perwinkle hover:underline">
             Login
           </Link>{" "}
           to submit feedback.

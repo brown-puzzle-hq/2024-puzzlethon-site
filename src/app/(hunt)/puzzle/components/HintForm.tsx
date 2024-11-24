@@ -73,7 +73,7 @@ export default function HintForm({
             You have an outstanding hint on the puzzle{" "}
             <Link
               href={`/puzzle/${unansweredHint.puzzleId}`}
-              className="text-blue-500 hover:underline"
+              className="text-perwinkle hover:underline"
             >
               {unansweredHint.puzzleName}
             </Link>
