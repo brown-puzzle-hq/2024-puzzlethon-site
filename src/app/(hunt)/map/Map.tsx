@@ -9,10 +9,12 @@ export default function Map({
   puzzleBlocks,
   puzzleSections,
   puzzlePieces,
+  puzzlePieces,
 }: {
   puzzleIcons: PuzzleBlock[];
   puzzleBlocks: PuzzleBlock[];
   puzzleSections: PuzzleSection[];
+  puzzlePieces: PuzzleSection[];
   puzzlePieces: PuzzleSection[];
 }) {
   console.log("puzzleBlocks");
@@ -35,7 +37,7 @@ export default function Map({
         x={j * blockSize}
         y={i * blockSize}
         scale={scale}
-        pointerdown={() => onClick(`${i}-${j}-block`)} // Handle click event
+        // pointerdown={() => onClick(`${i}-${j}-block`)} // Handle click event
         eventMode="dynamic"
       />
     ));
@@ -47,7 +49,7 @@ export default function Map({
         x={j * blockSize}
         y={i * blockSize}
         scale={scale}
-        pointerdown={() => onClick(`${i}-${j}-section`)} // Handle click event
+        // pointerdown={() => onClick(`${i}-${j}-section`)} // Handle click event
         eventMode="dynamic"
       />
     ));
@@ -57,14 +59,13 @@ export default function Map({
   const puzzleSprites = useMemo(() => {
     const puzzlePiecesSprites = puzzlePieces.map(({ i, j, url }) => (
       <Sprite
-        key={`${i}-${j}-icon`}
+        key={`${i}-${j}-pieces`}
         image={url}
         x={j * blockSize}
         y={i * blockSize}
         scale={scale}
         eventMode="dynamic"
-        pointerdown={() => onClick(`${i}-${j}-icons`)} // Handle click event
-        // pointerdown={() => onClick(`/puzzle/${puzzleId}`)} // Handle click event
+        // pointerdown={() => onClick(`${i}-${j}-icons`)} // Handle click event
         pointerover={(event) => onHover(event.currentTarget)} // Handle hover event
         pointerout={(event) => onHoverOut(event.currentTarget)}
       />
@@ -81,8 +82,8 @@ export default function Map({
         y={i * blockSize}
         scale={scale}
         eventMode="dynamic"
-        pointerdown={() => onClick(`${i}-${j}-icons`)} // Handle click event
-        // pointerdown={() => onClick(`/puzzle/${puzzleId}`)} // Handle click event
+        // pointerdown={() => onClick(`${i}-${j}-icons`)} // Handle click event
+        pointerdown={() => onClick(`/puzzle/${puzzleId}`)} // Handle click event
         pointerover={(event) => onHover(event.currentTarget)} // Handle hover event
         pointerout={(event) => onHoverOut(event.currentTarget)}
       />
@@ -110,8 +111,14 @@ export default function Map({
       height={height}
       className="rounded-md border-8 border-slate-800"
     >
+    <Stage
+      width={width}
+      height={height}
+      className="rounded-md border-8 border-slate-800"
+    >
       <Sprite image={backgroundUrl}></Sprite>
       <Container>{terrainSprites}</Container>
+      <Container>{puzzleSprites}</Container>
       <Container>{puzzleSprites}</Container>
       <Container>{iconSprites}</Container>
     </Stage>
