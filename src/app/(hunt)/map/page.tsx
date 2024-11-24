@@ -1,64 +1,93 @@
-"use client";
 import "@pixi/events";
-import { useMemo } from "react";
-import { BlurFilter, TextStyle } from "pixi.js";
-import { Stage, Container, Sprite, Text } from "@pixi/react";
-// import { useRouter } from "next/navigation";
+import Map from "./Map";
+import { auth } from "~/server/auth/auth";
+import { db } from "~/server/db";
+import { unlocks } from "~/server/db/schema";
+import { eq } from "drizzle-orm";
+import {
+  PuzzleSection,
+  PuzzleBlock,
+  numberToPuzzleBlock,
+  numberToPuzzleSections,
+  numberToPuzzleIcon,
+} from "./types";
+import {
+  numbersToPuzzles,
+  puzzlesToNumbers,
+  INITIAL_PUZZLES,
+} from "~/hunt.config";
 
-export default function Home() {
-  //   const router = useRouter();
-  const blurFilter = useMemo(() => new BlurFilter(2), []);
-  const bunnyUrl = "https://pixijs.io/pixi-react/img/bunny.png";
+export default async function Home() {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return <div>Login to see the map.</div>;
+  }
 
-  const onHover = (sprite: any) => {
-    sprite.tint = 0xe72264; // Change the tint color on hover
-    sprite.scale.set(1.2); // Scale up the sprite on hover
-  };
+  // Get unlocked blocks
+  var puzzleBlocks: PuzzleBlock[] = [];
+  var puzzleSections: PuzzleSection[] = [];
+  var puzzleIcons: PuzzleBlock[] = [];
 
-  const onHoverOut = (sprite: any) => {
-    sprite.tint = 0xffffff; // Reset tint color
-    sprite.scale.set(1); // Reset scale
-  };
+  // Includes puzzles in unlock table and initial puzzles
+  const unlockedPuzzles = [
+    ...INITIAL_PUZZLES,
+    ...(
+      await db.query.unlocks.findMany({
+        columns: { puzzleId: true },
+        where: eq(unlocks.teamId, session.user.id),
+      })
+    )?.map((unlock) => unlock.puzzleId),
+  ];
 
-  const onClick = (link: string) => {
-    window.open(link, "_blank");
-  };
+  for (const puzzleId of unlockedPuzzles) {
+    const puzzleNumber = puzzlesToNumbers[puzzleId]!;
+
+    const puzzleBlock = numberToPuzzleBlock[puzzleNumber]!;
+    puzzleBlocks.push({ ...puzzleBlock, puzzleId: puzzleId });
+
+    const puzzleIcon = numberToPuzzleIcon[puzzleNumber]!;
+    puzzleIcons.push({ ...puzzleIcon, puzzleId: puzzleId });
+
+    const puzzleSection = numberToPuzzleSections[puzzleNumber];
+    if (puzzleSection) {
+      puzzleSections = puzzleSections.concat(puzzleSection);
+    }
+  }
+
+  // const unlockedPuzzles = [1, 2, 4, 6];
+  // const unlockedPuzzles = [0, 1, 2, 3];
+
+  // const unlockedPuzzles = [
+  //   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+  //   21, 22, 23,
+  // ];
+
+  // for (const number of unlockedPuzzles) {
+  //   puzzleSections = puzzleSections.concat(numberToPuzzleSections[number]!);
+
+  //   puzzleBlocks.push({
+  //     ...numberToPuzzleBlock[number]!,
+  //     puzzleId: numbersToPuzzles[number]!,
+  //   });
+
+  //   puzzleIcons.push({
+  //     ...numberToPuzzleIcon[number]!,
+  //     puzzleId: numbersToPuzzles[number]!,
+  //   });
+  // }
+
+  const uniquePuzzleSections = Array.from(new Set(puzzleSections));
+  const uniquePuzzleBlocks = Array.from(new Set(puzzleBlocks));
+  const uniquePuzzleIcons = Array.from(new Set(puzzleIcons));
 
   return (
-    <Stage width={800} height={600} options={{ background: 0x1099bb }}>
-      <Sprite image={bunnyUrl} x={300} y={150} />
-      <Sprite image={bunnyUrl} x={500} y={150} />
-      <Sprite
-        image={bunnyUrl}
-        x={400}
-        y={200}
-        interactive={true}
-        pointerdown={() => onClick("/")} // Handle click event
-        pointerover={(event) => onHover(event.currentTarget)} // Handle hover event
-        pointerout={(event) => onHoverOut(event.currentTarget)}
-        anchor={0.5} // Center the sprite
+    <div className="mx-auto mb-10">
+      <h1 className="text-center mb-6">Map!</h1>
+      <Map
+        puzzleIcons={uniquePuzzleIcons}
+        puzzleSections={uniquePuzzleSections}
+        puzzleBlocks={uniquePuzzleBlocks}
       />
-
-      <Container x={200} y={200}>
-        <Text
-          text="Hello World"
-          anchor={0.5}
-          x={220}
-          y={150}
-          filters={[blurFilter]}
-          style={
-            new TextStyle({
-              align: "center",
-              fill: "0xffffff",
-              fontSize: 50,
-              letterSpacing: 20,
-              dropShadow: true,
-              dropShadowColor: "#E72264",
-              dropShadowDistance: 6,
-            })
-          }
-        />
-      </Container>
-    </Stage>
+    </div>
   );
 }
