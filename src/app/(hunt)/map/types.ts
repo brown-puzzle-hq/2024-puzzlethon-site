@@ -27,9 +27,10 @@ export const numberToPuzzlePieces: Record<number, PuzzleSection[]> = {
 };
 
 export const numberToPuzzleBlock: Record<number, PuzzleSection> = {
+  0: { i: 9, j: 0, url: "/map/block-9-0.png" },
   1: { i: 9, j: 3, url: "/map/block-9-3.png" },
   2: { i: 7, j: 0, url: "/map/block-7-0.png" },
-  3: { i: 8, j: 5, url: "/map/block-8-6.png" },
+  3: { i: 8, j: 5, url: "/map/block-8-5.png" },
   4: { i: 4, j: 0, url: "/map/block-4-0.png" },
   5: { i: 8, j: 7, url: "/map/block-8-7.png" },
   6: { i: 2, j: 0, url: "/map/block-2-0.png" },
@@ -53,6 +54,7 @@ export const numberToPuzzleBlock: Record<number, PuzzleSection> = {
 };
 
 export const numberToPuzzleIcon: Record<number, PuzzleSection> = {
+  0: { i: 9, j: 0, url: "/map/block-9-0.png" },
   1: { i: 9, j: 3, url: "/map/PuzzlePiece.png" },
   2: { i: 7, j: 0, url: "/map/PuzzlePiece.png" },
   3: { i: 8, j: 5, url: "/map/PuzzlePiece.png" },
@@ -79,26 +81,33 @@ export const numberToPuzzleIcon: Record<number, PuzzleSection> = {
 };
 
 export const numberToPuzzleSections: PuzzleSectionMap = {
+  0: [{ i: 8, j: 0, url: "/map/block-8-0.png" }],
   1: [
     { i: 9, j: 0, url: "/map/block-9-0.png" }, //backwards
+    { i: 8, j: 3, url: "/map/block-8-3.png" },
     { i: 8, j: 0, url: "/map/block-8-0.png" }, //backwards
   ],
   2: [
+    { i: 5, j: 0, url: "/map/block-5-0.png" },
     { i: 9, j: 0, url: "/map/block-9-0.png" }, //backwards
     { i: 8, j: 0, url: "/map/block-8-0.png" }, //backwards
   ],
-  3: [{ i: 8, j: 3, url: "/map/block-8-3.png" }],
+  3: [
+    { i: 8, j: 5, url: "/map/block-8-5.png" },
+    // { i: 8, j: 3, url: "/map/block-8-6.png" }, //backwards
+  ],
   4: [
-    { i: 5, j: 0, url: "/map/block-5-0.png" },
-    // { i: 4, j: 1, url: "/map/block-4-1.png" },
+    { i: 3, j: 0, url: "/map/block-3-0.png" },
+    { i: 4, j: 1, url: "/map/block-4-1.png" },
     { i: 5, j: 0, url: "/map/block-5-0.png" }, //backwards
   ],
   5: [
-    { i: 8, j: 5, url: "/map/block-8-5.png" }, //backwards REDUNDANT
-    // { i: 8, j: 5, url: "/map/block-8-6.png" }, //backwards
+    { i: 6, j: 5, url: "/map/block-6-5.png" },
+    { i: 8, j: 5, url: "/map/block-8-6.png" }, //backwards
   ],
   6: [
     { i: 1, j: 0, url: "/map/block-1-0.png" },
+    { i: 1, j: 1, url: "/map/block-1-1.png" },
     { i: 3, j: 0, url: "/map/block-3-0.png" }, //backwards
   ],
   7: [
@@ -107,18 +116,19 @@ export const numberToPuzzleSections: PuzzleSectionMap = {
   ],
   8: [
     { i: 0, j: 0, url: "/map/block-0-0.png" },
+    { i: 0, j: 2, url: "/map/block-0-2.png" },
     { i: 1, j: 1, url: "/map/block-1-1.png" }, //backwards
   ],
   9: [
-    { i: 6, j: 5, url: "/map/block-6-5.png" },
-    // { i: 7, j: 2, url: "/map/block-7-2.png" },
+    { i: 7, j: 2, url: "/map/block-7-2.png" },
     // { i: 7, j: 2, url: "/map/block-6-5.png" }, //backwards
   ],
   10: [
-    // { i: 0, j: 6, url: "/map/block-0-6.png" },
-    { i: 0, j: 2, url: "/map/block-0-2.png" }, //backwards
+    { i: 0, j: 6, url: "/map/block-0-0.png" },
+    { i: 0, j: 2, url: "/map/block-0-0.png" }, //backwards
   ],
   11: [
+    { i: 3, j: 7, url: "/map/block-3-7.png" },
     { i: 6, j: 5, url: "/map/block-6-5.png" }, //backwards
   ],
   12: [
@@ -126,26 +136,28 @@ export const numberToPuzzleSections: PuzzleSectionMap = {
     { i: 0, j: 2, url: "/map/block-0-2.png" }, //backwards
   ],
   13: [
-    // { i: 7, j: 2, url: "/map/block-7-2.png" }, //backwards
+    { i: 5, j: 2, url: "/map/block-5-2.png" },
+    // { i: 7, j: 2, url: "/map/block-5-2.png" }, //backwards
     { i: 6, j: 5, url: "/map/block-6-5.png" }, //backwards
   ],
   14: [
+    { i: 4, j: 4, url: "/map/block-4-4.png" },
     { i: 2, j: 2, url: "/map/block-2-2.png" }, //backwards
   ],
   15: [
-    // { i: 5, j: 2, url: "/map/block-5-2.png" }, //backwards
+    { i: 4, j: 1, url: "/map/block-4-1.png" },
+    { i: 5, j: 2, url: "/map/block-5-2.png" }, //backwards
     { i: 7, j: 2, url: "/map/block-7-2.png" }, //backwards
   ],
   16: [
+    { i: 2, j: 6, url: "/map/block-2-6.png" },
     { i: 4, j: 4, url: "/map/block-4-4.png" }, //backwards
   ],
   17: [
-    // { i: 3, j: 0, url: "/map/block-3-0.png" },
-    // { i: 2, j: 2, url: "/map/block-2-2.png" },
+    { i: 2, j: 2, url: "/map/block-2-2.png" },
     { i: 4, j: 1, url: "/map/block-4-1.png" }, //backwards
   ],
   18: [
-    { i: 3, j: 7, url: "/map/block-3-7.png" },
     { i: 3, j: 7, url: "/map/block-3-7.png" },
     { i: 2, j: 6, url: "/map/block-2-6.png" }, //backwards
   ],
@@ -154,16 +166,16 @@ export const numberToPuzzleSections: PuzzleSectionMap = {
     { i: 5, j: 2, url: "/map/block-5-2.png" }, //backwards
   ],
   20: [
-    { i: 3, j: 7, url: "/map/block-3-7.png" },
+    { i: 1, j: 8, url: "/map/block-1-8.png" },
     { i: 3, j: 7, url: "/map/block-3-7.png" }, //backwards
   ],
   21: [
     { i: 1, j: 6, url: "/map/block-1-6.png" },
     { i: 1, j: 8, url: "/map/block-1-8.png" }, //could be backwards
-    // { i: 0, j: 6, url: "/map/block-0-6.png" }, //could backwards
+    { i: 0, j: 6, url: "/map/block-0-6.png" }, //could backwards
   ],
   22: [
-    // { i: 2, j: 6, url: "/map/block-2-6.png" },
+    { i: 2, j: 6, url: "/map/block-2-6.png" },
     { i: 0, j: 2, url: "/map/block-0-2.png" },
   ],
   23: [
