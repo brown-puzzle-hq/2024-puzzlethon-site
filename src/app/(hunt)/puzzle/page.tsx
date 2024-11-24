@@ -16,7 +16,7 @@ export default async function Home() {
       <div className="flex grow flex-col items-center text-white">
         <h1 className="mb-2 text-white">Puzzles!</h1>
         <div>
-          <Link href="/login" className="text-periwinkle hover:underline">
+          <Link href="/login" className="text-perwinkle hover:underline">
             Login
           </Link>{" "}
           to access puzzles
