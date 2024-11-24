@@ -15,8 +15,7 @@ export function PuzzleBody(): JSX.Element {
     <div>
       <div className="mb-6 text-center">
         <i>
-          This is a metameta; it uses the answers of Public Eye Exam, Maize
-          Maze, and Alice in Poker Hand.
+          This is a metameta; it uses the answers of the three metas.
         </i>
       </div>
       <div className="text-center">
@@ -35,6 +34,6 @@ export function SolutionBody(): JSX.Element | null {
   // return <div className="text-center">This is an example solution.</div>;
 }
 
-export const copyText = `This is a metameta; it uses the answers of Public Eye Exam, Maize Maze, and Alice in Poker Hand.
+export const copyText = `This is a metameta; it uses the answers of the three metas.
 
 This maze took [2][4] hours to construct. How will you get out?`;

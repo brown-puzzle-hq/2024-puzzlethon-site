@@ -11,20 +11,36 @@ export const puzzleId = "maize-maze";
  * and interactive puzzle components here.
  */
 export function PuzzleBody(): JSX.Element {
-  return <>
-    <div className="text-center mb-6"><i>This is a metapuzzle. It uses answers from 9 of the feeders.</i></div>
+  return (
+    <div>
+      <div className="text-center mb-6">
+        <i>
+          This is a metapuzzle. It uses answers from 9 of the feeders.
+        </i>
+        </div>
 
-    <div className="text-center mb-6"><i>This puzzle uses the layout of the maze.</i></div>
+      <div className="text-center mb-6">
+        <i>
+          This puzzle uses the layout of the maze.
+        </i>
+      </div>
 
-    <div className="max-w-4xl mx-auto mb-6">While walking through the maze, you stumble across a tiny maize maze, 
-      which happens to be laid out exactly the same as the maze... but this one's burning away!</div>
+      <div className="max-w-4xl mx-auto mb-6">
+        While walking through the maze, you stumble across a tiny maize maze, 
+        which happens to be laid out exactly the same as the maze... but this one's burning away!
+      </div>
 
-    <div className="max-w-4xl mx-auto mb-6">There are two paths in the maize maze, each starting at a FIXME and finishing at a FIXME.
-      When you traverse each path, you'll find letters on the ground. When you do, you must 
-      continue traveling straight.</div>
+      <div className="max-w-4xl mx-auto mb-6">
+        There are two paths in the maize maze, each starting at a FIXME and finishing at a FIXME.
+        When you traverse each path, you'll find letters on the ground. When you do, you must 
+        continue traveling straight.
+      </div>
 
-    <div className="max-w-4xl mx-auto mb-6">How should you put out the burning corn?</div>
-  </>;
+      <div className="max-w-4xl mx-auto mb-6">
+        How should you put out the burning corn?
+      </div>
+    </div>
+  );
 }
 
 /**
@@ -35,3 +51,12 @@ export function SolutionBody(): JSX.Element | null {
   return null;
   // return <div className="text-center">This is an example solution.</div>;
 }
+
+export const copyText = `This is a metapuzzle. It uses answers from 9 of the feeders.
+
+This puzzle uses the layout of the page.
+
+While walking through the maze, you stumble across a tiny maize maze, which happens to be laid out exactly the same as the maze... but this one's burning away!
+There are two paths in the maize maze, each starting at a FIXME and finishing at a FIXME. When you traverse each path, you'll find letters on the ground. When you do, you must continue traveling straight.
+
+How should you put out the burning corn?`;
