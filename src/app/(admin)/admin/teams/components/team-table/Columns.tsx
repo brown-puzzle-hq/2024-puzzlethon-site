@@ -3,19 +3,8 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { teams } from "~/server/db/schema";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
+import { formatTime } from "~/lib/utils";
 
-export function formatTime(time: unknown) {
-  if (!(time instanceof Date)) {
-    return "";
-  }
-  return time.toLocaleString("en-US", {
-    year: "2-digit",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
 // Define the columns for the table using TanStack
 export const columns: ColumnDef<typeof teams.$inferSelect>[] = [
   {

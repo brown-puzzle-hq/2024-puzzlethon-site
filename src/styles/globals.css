@@ -14,4 +14,7 @@
   p {
     color: white;
   }
+  h2 {
+    @apply font-bold; /* Adjust these values as needed */
+  }
 }
