@@ -106,4 +106,4 @@ export function SolutionBody(): JSX.Element | null {
   return <div className="text-center"><a href="https://docs.google.com/document/d/1cwy6T4li33uyURaNr7l4ncC179Psve8FtMMMk79yPpc/edit?usp=sharing">Solution.</a></div>;
 }
 
-export const copyText = ``;
+export const copyText = null;

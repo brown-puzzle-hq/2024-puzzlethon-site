@@ -1,7 +1,12 @@
 import DefaultPuzzlePage from "../components/DefaultPuzzlePage";
-import { PuzzleBody } from "./data";
-import { puzzleId } from "./data";
+import { PuzzleBody, puzzleId, copyText } from "./data";
 
 export default async function Page() {
-  return <DefaultPuzzlePage puzzleId={puzzleId} puzzleBody={PuzzleBody()} />;
+  return (
+    <DefaultPuzzlePage
+      puzzleId={puzzleId}
+      puzzleBody={PuzzleBody()}
+      copyText={copyText}
+    />
+  );
 }

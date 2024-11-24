@@ -37,3 +37,5 @@ export function PuzzleBody(): JSX.Element {
 export function SolutionBody(): JSX.Element | null {
   return <div className="text-center"><a href="https://docs.google.com/document/d/1PhUGXcpOX1GKu7sJTuiwkgysO4GHxeJ7RrKetsMabj8/edit?usp=sharing">Solution.</a>.</div>;
 }
+
+export const copyText = null;

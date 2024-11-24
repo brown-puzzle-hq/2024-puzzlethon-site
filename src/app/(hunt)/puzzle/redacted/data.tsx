@@ -48,3 +48,4 @@ export function SolutionBody(): JSX.Element | null {
   return <div className="text-center"><a href="https://docs.google.com/document/d/1ckY9YmNDis19peWDMtFO4dcGSdL83PBVs5jS-b5LAgA/edit?usp=sharing">Solution.</a></div>;
 }
 
+export const copyText = null;

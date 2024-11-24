@@ -35,3 +35,5 @@ export function PuzzleBody(): JSX.Element {
 export function SolutionBody(): JSX.Element | null {
   return <div className="text-center"><a href="https://www.overleaf.com/read/pvbfssxjdthk#aec144">Solution.</a></div>;
 }
+
+export const copyText = null;
