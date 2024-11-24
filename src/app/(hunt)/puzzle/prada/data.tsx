@@ -19,20 +19,20 @@ export const puzzleId = "prada";
  * The `PuzzleBody` renders above the guess submission form. Put flavor text, images,
  * and interactive puzzle components here.
  */
-export function PuzzleBody(): JSX.Element {
+export function InPersonPuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="grid grid-cols-2">
+      <div className="mb-6 text-center">
+        <i>This is the in-person-team half of the puzzle.</i>
+      </div>
+      <div className="mb-6 text-center">
+        <i>If you're changing certain settings, you may need log out, then log back in again to see them update correctly.</i>
+      </div>
+      <div className="grid grid-cols-1">
         <div className="w-64 h-64 m-4">
         <Image
           src={Img1a}
           alt={`A cozy room.`}
-        />
-        </div>
-        <div className="w-64 h-64 m-4">
-        <Image
-          src={Img1b}
-          alt={`A cave with an underground lake, and stalactites hanging from the ceiling.`}
         />
         </div>
         <div className="w-64 h-64 m-4">
@@ -43,20 +43,8 @@ export function PuzzleBody(): JSX.Element {
         </div>
         <div className="w-64 h-64 m-4">
         <Image
-          src={Img2b}
-          alt={`A set of red scales.`}
-        />
-        </div>
-        <div className="w-64 h-64 m-4">
-        <Image
           src={Img3a}
           alt={`A head of lettuce.`}
-        />
-        </div>
-        <div className="w-64 h-64 m-4">
-        <Image
-          src={Img3b}
-          alt={`Weeeeeeed.`}
         />
         </div>
         <div className="w-64 h-64 m-4">
@@ -68,6 +56,42 @@ export function PuzzleBody(): JSX.Element {
         </div>
       </div>
     </div>
+  );
+}
+
+export function RemotePuzzleBody(): JSX.Element {
+  return (
+    <div>
+      <div className="mb-6 text-center">
+        <i>This is the remote-team half of the puzzle.</i>
+      </div>
+      <div className="mb-6 text-center">
+        <i>If you're changing certain settings, you may need log out, then log back in again to see them update correctly.</i>
+      </div>
+      <div className="grid grid-cols-1">
+        <div className="w-64 m-4 ml-auto">
+        <Image
+          src={Img1b}
+          alt={`A cave with an underground lake, and stalactites hanging from the ceiling.`}
+        />
+        </div>
+        <div className="w-64 h-64 m-4 ml-auto">
+        <Image
+          src={Img2b}
+          alt={`A set of red scales.`}
+        />
+        </div>
+        <div className="w-64 h-64 m-4 ml-auto">
+        <Image
+          src={Img3b}
+          alt={`Weeeeeeed.`}
+        />
+        </div>
+        <div className="w-64 h-32 m-4 ml-auto text-center">
+        ?
+        </div>
+      </div>
+      </div>
   );
 }
 
