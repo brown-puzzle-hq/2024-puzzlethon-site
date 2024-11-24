@@ -21,6 +21,7 @@ import {
   PartyPopper,
   UserSearch,
   MessageCircleWarning,
+  Map
 } from "lucide-react";
 
 export function CommandPalette() {
@@ -58,6 +59,15 @@ export function CommandPalette() {
           >
             <PartyPopper className="text-red-500" />
             <span>Hunt</span>
+          </CommandItem>
+          <CommandItem
+            onSelect={() => {
+              router.push("/map");
+              setOpen(false);
+            }}
+          >
+            <Map className="text-red-500" />
+            <span>Map</span>
           </CommandItem>
           <CommandItem
             onSelect={() => {

@@ -112,7 +112,13 @@ export async function PuzzleBody() {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="test-center"><a href="https://docs.google.com/spreadsheets/d/1e-5yjCpyKwk-I4YnSySet2N0s27XP1Xl3A3vfZscGNo/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="test-center">
+      <a href="https://docs.google.com/spreadsheets/d/1e-5yjCpyKwk-I4YnSySet2N0s27XP1Xl3A3vfZscGNo/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
 export const copyText = `You've come upon a very unconventional ophthalmologist. She makes you take this eye exam five times in a row, scoring you by sums of letter values; but your eyes are darting around... what do you need to exhibit to pass the eye exam?
