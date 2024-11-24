@@ -45,7 +45,7 @@ export default async function Home() {
                       className="text-blue-600 hover:underline"
                       href={`/puzzle/${puzzle.id}`}
                     >
-                      {puzzle.name}
+                      {puzzle.name.trim() ? puzzle.name : `[${puzzle.id}]`}
                     </Link>
                   </TableCell>
                   <TableCell>

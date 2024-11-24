@@ -25,7 +25,7 @@ export default async function Home() {
     );
   }
 
-  if (new Date() > HUNT_END_TIME) {
+  if (new Date() > HUNT_END_TIME || session.user.role === "admin") {
     var availablePuzzles: {
       unlockTime: Date | null;
       id: string;
