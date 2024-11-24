@@ -40,8 +40,8 @@ export default async function Page() {
 
   // Check if puzzle is solved
   const isSolved = await db.query.guesses.findFirst({
-    columns: { puzzleId: true},
-    where: eq(guesses.isCorrect, true)
+    columns: { puzzleId: true },
+    where: eq(guesses.isCorrect, true),
   });
 
   return (
