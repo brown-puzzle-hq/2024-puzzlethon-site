@@ -30,7 +30,7 @@ export async function PuzzleBody() {
     redirect("/puzzle");
   }
 
-  const feeders = ["slug1", "slug2", "slug3", "slug4", "slug5"];
+  const feeders = ["redacted", "bloodsuckers", "record-time", "gone-yesterday", "who-am-i"];
   const solvedFeeders = await db.query.guesses.findMany({
     where: and(
       inArray(guesses.puzzleId, feeders),
