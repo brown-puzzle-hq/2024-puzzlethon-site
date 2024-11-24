@@ -13,24 +13,55 @@ export const puzzleId = "objections";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="mx-auto mb-6 max-w-3xl">At the court of the queen of hearts, many a 
-        defendant gives a spluttering response when the queen delivers her verdict.</div>
-      <div className="text-center mb-6"><u>Court Transcript</u></div>
-      <div className="mx-auto max-w-3xl">Prosecution: "Your Honor, I would like to cross-examine the witness.”</div>
+      <div className="mx-auto mb-6 max-w-3xl">
+        At the court of the queen of hearts, many a defendant gives a
+        spluttering response when the queen delivers her verdict.
+      </div>
+      <div className="mb-6 text-center">
+        <u>Court Transcript</u>
+      </div>
+      <div className="mx-auto max-w-3xl">
+        Prosecution: "Your Honor, I would like to cross-examine the witness.”
+      </div>
       <div className="mx-auto max-w-3xl">The Queen: “Very well.”</div>
-      <div className="mx-auto max-w-3xl">Prosecution: “On the date in question, were you present in her Honor's royal garden at all?”</div>
+      <div className="mx-auto max-w-3xl">
+        Prosecution: “On the date in question, were you present in her Honor's
+        royal garden at all?”
+      </div>
       <div className="mx-auto max-w-3xl">Alice: “Yes.”</div>
-      <div className="mx-auto max-w-3xl">Prosecution: “Did you see these three playing card gardeners earlier?”</div>
-      <div className="mx-auto max-w-3xl">Defense: “Objection, your Honor.  _ _ <span className="border-2 border-black">_</span> _ _ _ _ _ _.”</div>
+      <div className="mx-auto max-w-3xl">
+        Prosecution: “Did you see these three playing card gardeners earlier?”
+      </div>
+      <div className="mx-auto max-w-3xl">
+        Defense: “Objection, your Honor. _ _{" "}
+        <span className="border-2 border-black">_</span> _ _ _ _ _ _.”
+      </div>
       <div className="mx-auto max-w-3xl">The Queen: “Sustained.”</div>
-      <div className="mx-auto max-w-3xl">Prosecution: “How do you grow a white rose bush?" </div>
-      <div className="mx-auto max-w-3xl">Defense: Objection, your Honor. _ _ <span className="border-2 border-black">_</span> _ _ _ _ _ _ _.</div>
+      <div className="mx-auto max-w-3xl">
+        Prosecution: “How do you grow a white rose bush?"{" "}
+      </div>
+      <div className="mx-auto max-w-3xl">
+        Defense: Objection, your Honor. _ _{" "}
+        <span className="border-2 border-black">_</span> _ _ _ _ _ _ _.
+      </div>
       <div className="mx-auto max-w-3xl">The Queen: “Sustained.”</div>
-      <div className="mx-auto max-w-3xl">Prosecution: “Did you see the playing card gardeners while you were present in the garden?”</div>
+      <div className="mx-auto max-w-3xl">
+        Prosecution: “Did you see the playing card gardeners while you were
+        present in the garden?”
+      </div>
       <div className="mx-auto max-w-3xl">Alice: “Yes.”</div>
-      <div className="mx-auto max-w-3xl">Prosecution: “How could you justify seeing the gardeners causing damage to the roses, and not do anything to stop them?”</div>
-      <div className="mx-auto max-w-3xl">Defense: "Objection, your Honor. _ _ _ _ _ _ _ _ _ <span className="border-2 border-black">_</span> _ _ _."</div>
-      <div className="mx-auto max-w-3xl">The Queen: Enough objections! Off with your head, and with the gardeners' heads too! </div>
+      <div className="mx-auto max-w-3xl">
+        Prosecution: “How could you justify seeing the gardeners causing damage
+        to the roses, and not do anything to stop them?”
+      </div>
+      <div className="mx-auto max-w-3xl">
+        Defense: "Objection, your Honor. _ _ _ _ _ _ _ _ _{" "}
+        <span className="border-2 border-black">_</span> _ _ _."
+      </div>
+      <div className="mx-auto max-w-3xl">
+        The Queen: Enough objections! Off with your head, and with the
+        gardeners' heads too!{" "}
+      </div>
     </div>
   );
 }
@@ -40,7 +71,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1T-gxZxExknqW1RzoMY3eJxPQQqAMCQ4TxofLMqzoPmY/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/1T-gxZxExknqW1RzoMY3eJxPQQqAMCQ4TxofLMqzoPmY/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
 export const copyText = `At the court of the queen of hearts, many a defendant gives a spluttering response when the queen delivers her verdict. 

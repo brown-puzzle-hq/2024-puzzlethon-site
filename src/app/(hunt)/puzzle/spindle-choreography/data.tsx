@@ -13,16 +13,27 @@ export const puzzleId = "spindle-choreography";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="text-center mb-6">
-        <i>Please note that this puzzle is much, much harder than the rest of the hunt. Why? Why not!</i>
+      <div className="mb-6 text-center">
+        <i>
+          Please note that this puzzle is much, much harder than the rest of the
+          hunt. Why? Why not!
+        </i>
       </div>
 
-      <div className="text-center mb-6">
-        <i>The above sentences (and this sentence) are merely warnings, and not part of the puzzle.</i>
+      <div className="mb-6 text-center">
+        <i>
+          The above sentences (and this sentence) are merely warnings, and not
+          part of the puzzle.
+        </i>
       </div>
 
-      <div className="text-center mb-6">
-        <u><a href="https://drive.google.com/file/d/1Z_DAfpSp1MxlKkCpQrcxUex9U4-_QIYK/view?usp=sharing">Link to the puzzle</a></u>.
+      <div className="mb-6 text-center">
+        <u>
+          <a href="https://drive.google.com/file/d/1Z_DAfpSp1MxlKkCpQrcxUex9U4-_QIYK/view?usp=sharing">
+            Link to the puzzle
+          </a>
+        </u>
+        .
       </div>
     </div>
   );
@@ -33,7 +44,11 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://www.overleaf.com/read/pvbfssxjdthk#aec144">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://www.overleaf.com/read/pvbfssxjdthk#aec144">Solution.</a>
+    </div>
+  );
 }
 
 export const copyText = null;

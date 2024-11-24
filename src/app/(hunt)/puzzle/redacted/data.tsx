@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from "next/image";
 import Img1 from "./images/redacted1.png";
 import Img2 from "./images/redacted2.png";
 import Img3 from "./images/redacted3.png";
@@ -19,19 +19,19 @@ export function PuzzleBody(): JSX.Element {
   return (
     <div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
+        <Image
           src={Img1}
           alt={`An image of a webpage, with text redacted out.`}
         />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
+        <Image
           src={Img2}
           alt={`An image of a webpage, with text redacted out.`}
         />
       </div>
       <div className="mx-auto mb-6 max-w-3xl">
-      <Image
+        <Image
           src={Img3}
           alt={`An image of a webpage, with text redacted out.`}
         />
@@ -45,7 +45,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1ckY9YmNDis19peWDMtFO4dcGSdL83PBVs5jS-b5LAgA/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/1ckY9YmNDis19peWDMtFO4dcGSdL83PBVs5jS-b5LAgA/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
 export const copyText = null;

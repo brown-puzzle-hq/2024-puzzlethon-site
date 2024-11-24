@@ -6,7 +6,7 @@
  */
 export const puzzleId = "alice";
 import Image from "next/image";
-import map from './images/map.png';
+import map from "./images/map.png";
 
 /**
  * The `PuzzleBody` renders above the guess submission form. Put flavor text, images,
@@ -15,10 +15,14 @@ import map from './images/map.png';
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <p>In a race across the contiguous states, you’ll have to avoid some states to stay safe. You’ve also been provided a map of where to go, but you only have time to worry about initials.</p>
+      <p>
+        In a race across the contiguous states, you’ll have to avoid some states
+        to stay safe. You’ve also been provided a map of where to go, but you
+        only have time to worry about initials.
+      </p>
       <table className="mx-auto mb-6 min-w-full table-auto border-collapse text-center">
         <tbody>
-        <tr>
+          <tr>
             <td className="border border-black px-4 py-2">Envy</td>
           </tr>
           <tr>
@@ -67,32 +71,31 @@ export function PuzzleBody(): JSX.Element {
             <td className="border border-black px-4 py-2">Starts with U</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">“West”</td> 
+            <td className="border border-black px-4 py-2">“West”</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">"Sweet home"</td> 
+            <td className="border border-black px-4 py-2">"Sweet home"</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">With 2 southernmost capitals (2)</td> 
+            <td className="border border-black px-4 py-2">
+              With 2 southernmost capitals (2)
+            </td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">Derby</td> 
+            <td className="border border-black px-4 py-2">Derby</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">Garden State</td> 
+            <td className="border border-black px-4 py-2">Garden State</td>
           </tr>
           <tr>
-            <td className="border border-black px-4 py-2">Home of Independent Sanders</td> 
+            <td className="border border-black px-4 py-2">
+              Home of Independent Sanders
+            </td>
           </tr>
         </tbody>
       </table>
       <div className="flex justify-center py-4">
-        <Image 
-          width={500} 
-          height={500} 
-          src={map} 
-          alt="Map"
-        />
+        <Image width={500} height={500} src={map} alt="Map" />
       </div>
     </div>
   );
@@ -103,7 +106,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1cwy6T4li33uyURaNr7l4ncC179Psve8FtMMMk79yPpc/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/1cwy6T4li33uyURaNr7l4ncC179Psve8FtMMMk79yPpc/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
 export const copyText = null;
