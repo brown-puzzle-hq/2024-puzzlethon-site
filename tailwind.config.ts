@@ -15,7 +15,8 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        "pine": "#068167"
+        "pine": "#332f4a",
+        "darkblue":"#332f4a"
       },
     },
   },
