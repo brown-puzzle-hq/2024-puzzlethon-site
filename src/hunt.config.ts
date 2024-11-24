@@ -25,20 +25,20 @@ export const NUMBER_OF_GUESSES_PER_PUZZLE = 20;
 /** Puzzles available at the beginning of the hunt that will never need to be unlocked by the team.
  * This is currently set to the first puzzle in the database alphabetically.
  */
-export const INITIAL_PUZZLES = ["prefix", "carberry"];
+export const INITIAL_PUZZLES = ["triple-threat", "carberry"];
 
 export const numbersToPuzzles: Record<number, string> = {
-  1: "prefix",
+  1: "triple-threat",
   2: "carberry",
   3: "redacted",
-  4: "shiritori",
+  4: "bould-idea",
   5: "objections",
   6: "who-am-i",
   7: "spindle-choreography",
-  8: "bould-idea",
+  8: "shiritori",
   9: "previous-commute",
   10: "bloodsuckers",
-  11: "triple-threat",
+  11: "prefix",
   12: "public-eye-exam",
   13: "maize-maze",
   14: "sleeper-agent",
@@ -54,17 +54,17 @@ export const numbersToPuzzles: Record<number, string> = {
 };
 
 export const puzzlesToNumbers: Record<string, number> = {
-  prefix: 1,
+  "triple-threat": 1,
   carberry: 2,
   redacted: 3,
-  shiritori: 4,
+  "bould-idea": 4,
   objections: 5,
   "who-am-i": 6,
   "spindle-choreography": 7,
-  "bould-idea": 8,
+  shiritori: 8,
   "previous-commute": 9,
   bloodsuckers: 10,
-  "triple-threat": 11,
+  prefix: 11,
   "public-eye-exam": 12,
   "maize-maze": 13,
   "sleeper-agent": 14,

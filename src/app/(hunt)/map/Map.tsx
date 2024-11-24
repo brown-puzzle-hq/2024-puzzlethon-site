@@ -33,7 +33,6 @@ export default function Map({
         x={j * blockSize}
         y={i * blockSize}
         scale={scale}
-        pointerdown={() => onClick(`${i}-${j}-block`)} // Handle click event
         eventMode="dynamic"
       />
     ));
@@ -45,7 +44,6 @@ export default function Map({
         x={j * blockSize}
         y={i * blockSize}
         scale={scale}
-        pointerdown={() => onClick(`${i}-${j}-section`)} // Handle click event
         eventMode="dynamic"
       />
     ));
@@ -61,8 +59,7 @@ export default function Map({
         y={i * blockSize}
         scale={scale}
         eventMode="dynamic"
-        pointerdown={() => onClick(`${i}-${j}-icon`)} // Handle click event
-        // pointerdown={() => onClick(`/puzzle/${puzzleId}`)} // Handle click event
+        pointerdown={() => onClick(`/puzzle/${puzzleId}`)} // Handle click event
         pointerover={(event) => onHover(event.currentTarget)} // Handle hover event
         pointerout={(event) => onHoverOut(event.currentTarget)}
       />

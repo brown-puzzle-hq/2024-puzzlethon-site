@@ -23,6 +23,11 @@ export default async function Home() {
     return <div>Login to see the map.</div>;
   }
 
+  // Get unlocked blocks
+  var puzzleBlocks: PuzzleBlock[] = [];
+  var puzzleSections: PuzzleSection[] = [];
+  var puzzleIcons: PuzzleBlock[] = [];
+
   // Includes puzzles in unlock table and initial puzzles
   const unlockedPuzzles = [
     ...INITIAL_PUZZLES,
@@ -33,11 +38,6 @@ export default async function Home() {
       })
     )?.map((unlock) => unlock.puzzleId),
   ];
-
-  // Get unlocked blocks
-  var puzzleBlocks: PuzzleBlock[] = [];
-  var puzzleSections: PuzzleSection[] = [];
-  var puzzleIcons: PuzzleBlock[] = [];
 
   for (const puzzleId of unlockedPuzzles) {
     const puzzleNumber = puzzlesToNumbers[puzzleId]!;
@@ -63,13 +63,11 @@ export default async function Home() {
   // ];
 
   // for (const number of unlockedPuzzles) {
-  //   puzzleSections = puzzleSections.concat(
-  //     numberToPuzzleSections[number]!,
-  //   );
+  //   puzzleSections = puzzleSections.concat(numberToPuzzleSections[number]!);
 
   //   puzzleBlocks.push({
   //     ...numberToPuzzleBlock[number]!,
-  //     puzzleId: numbersToPuzzles[number]!, 
+  //     puzzleId: numbersToPuzzles[number]!,
   //   });
 
   //   puzzleIcons.push({

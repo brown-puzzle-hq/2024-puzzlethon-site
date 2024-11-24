@@ -11,6 +11,21 @@ export type PuzzleBlock = PuzzleSection & {
 export type PuzzleSectionMap = Record<number, PuzzleSection[]>;
 export type PuzzleBlockMap = Record<number, PuzzleBlock[]>;
 
+export const numberToPuzzlePieces: Record<number, PuzzleSection[]> = {
+  1: [{ i: 8, j: 3, url: "/map/WhitePawn.png" }],
+  4: [{ i: 7, j: 1, url: "/map/BlackPawn.png" }],
+  15: [
+    { i: 7, j: 1, url: "/map/BlackPawn.png" },
+    { i: 5, j: 4, url: "/map/Mushroom.png" }, // 5-2
+  ],
+  17: [{ i: 7, j: 1, url: "/map/BlackPawn.png" }],
+  13: [{ i: 5, j: 4, url: "/map/Mushroom.png" }], // 2-6
+  19: [{ i: 5, j: 4, url: "/map/Mushroom.png" }],
+  16: [{ i: 3, j: 7, url: "/map/Mushroom.png" }],
+  18: [{ i: 3, j: 7, url: "/map/Mushroom.png" }],
+  22: [{ i: 3, j: 7, url: "/map/Mushroom.png" }],
+};
+
 export const numberToPuzzleBlock: Record<number, PuzzleSection> = {
   0: { i: 9, j: 0, url: "/map/block-9-0.png" },
   1: { i: 9, j: 3, url: "/map/block-9-3.png" },
@@ -51,28 +66,30 @@ export const numberToPuzzleIcon: Record<number, PuzzleSection> = {
   9: { i: 7, j: 6, url: "/map/PuzzlePiece.png" },
   10: { i: 0, j: 5, url: "/map/PuzzlePiece.png" },
   11: { i: 6, j: 8, url: "/map/PuzzlePiece.png" },
-  12: { i: 1, j: 3, url: "/map/PuzzlePiece.png" },
-  13: { i: 6, j: 4, url: "/map/PuzzlePiece.png" },
+  12: { i: 1, j: 3, url: "/map/EyeTest.png" },
+  13: { i: 6, j: 4, url: "/map/FireCorn.png" },
   14: { i: 3, j: 4, url: "/map/PuzzlePiece.png" },
   15: { i: 6, j: 2, url: "/map/PuzzlePiece.png" },
   16: { i: 5, j: 6, url: "/map/PuzzlePiece.png" },
   17: { i: 3, j: 1, url: "/map/PuzzlePiece.png" },
   18: { i: 2, j: 8, url: "/map/PuzzlePiece.png" },
   19: { i: 4, j: 3, url: "/map/PuzzlePiece.png" },
-  20: { i: 4, j: 9, url: "/map/PuzzlePiece.png" },
+  20: { i: 4, j: 9, url: "/map/Crown.png" },
   21: { i: 1, j: 7, url: "/map/PuzzlePiece.png" },
   22: { i: 3, j: 5, url: "/map/PuzzlePiece.png" },
-  23: { i: 0, j: 9, url: "/map/PuzzlePiece.png" },
+  23: { i: 0, j: 9, url: "/map/Gate.png" },
 };
 
 export const numberToPuzzleSections: PuzzleSectionMap = {
   0: [{ i: 8, j: 0, url: "/map/block-8-0.png" }],
   1: [
+    { i: 9, j: 0, url: "/map/block-9-0.png" }, //backwards
     { i: 8, j: 3, url: "/map/block-8-3.png" },
     { i: 8, j: 0, url: "/map/block-8-0.png" }, //backwards
   ],
   2: [
     { i: 5, j: 0, url: "/map/block-5-0.png" },
+    { i: 9, j: 0, url: "/map/block-9-0.png" }, //backwards
     { i: 8, j: 0, url: "/map/block-8-0.png" }, //backwards
   ],
   3: [
@@ -86,7 +103,7 @@ export const numberToPuzzleSections: PuzzleSectionMap = {
   ],
   5: [
     { i: 6, j: 5, url: "/map/block-6-5.png" },
-    { i: 8, j: 6, url: "/map/block-8-6.png" }, //backwards
+    { i: 8, j: 5, url: "/map/block-8-6.png" }, //backwards
   ],
   6: [
     { i: 1, j: 0, url: "/map/block-1-0.png" },
