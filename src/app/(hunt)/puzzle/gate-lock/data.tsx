@@ -11,10 +11,26 @@ export const puzzleId = "gate-lock";
  * and interactive puzzle components here.
  */
 export function PuzzleBody(): JSX.Element {
+<<<<<<< HEAD
   return <div>
     <div className="text-center mb-6"><i>This is a metameta; it uses the answers of the other three metas.</i></div>
     <div className="text-center">This maze took [2][4] hours to construct. How will you get out?</div>
   </div>;
+=======
+  return (
+    <div>
+      <div className="mb-6 text-center">
+        <i>
+          This is a metameta; it uses the answers of Public Eye Exam, Maize
+          Maze, and Alice in Poker Hand.
+        </i>
+      </div>
+      <div className="text-center">
+        This maze took [2][4] hours to construct. How will you get out?
+      </div>
+    </div>
+  );
+>>>>>>> 4c9e4d7f5ed475103e08aeb6c736d8f3a2446f7a
 }
 
 /**
