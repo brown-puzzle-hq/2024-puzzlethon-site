@@ -10,6 +10,7 @@ import {
   numberToPuzzleBlock,
   numberToPuzzleSections,
   numberToPuzzleIcon,
+  numberToPuzzlePieces,
 } from "./types";
 import {
   numbersToPuzzles,
@@ -27,6 +28,7 @@ export default async function Home() {
   var puzzleBlocks: PuzzleBlock[] = [];
   var puzzleSections: PuzzleSection[] = [];
   var puzzleIcons: PuzzleBlock[] = [];
+  var puzzlePieces: PuzzleSection[] = [];
 
   // Includes puzzles in unlock table and initial puzzles
   const unlockedPuzzles = [
@@ -48,15 +50,22 @@ export default async function Home() {
     const puzzleIcon = numberToPuzzleIcon[puzzleNumber]!;
     puzzleIcons.push({ ...puzzleIcon, puzzleId: puzzleId });
 
+    const puzzlePiece = numberToPuzzlePieces[puzzleNumber]!;
+    if (puzzlePieces) {
+      puzzlePieces.concat({ ...puzzlePiece });
+    }
+
     const puzzleSection = numberToPuzzleSections[puzzleNumber];
     if (puzzleSection) {
       puzzleSections = puzzleSections.concat(puzzleSection);
     }
   }
 
-  // const unlockedPuzzles = [1, 2, 4, 6];
-  // const unlockedPuzzles = [0, 1, 2, 3];
-
+  // NOTE: This must be non-empty.
+  // const unlockedPuzzles = [
+  //   1, 2, 3, 5, 7, 9, 11, 13, 15, 4, 17, 6, 8, 10, 12, 22, 14, 19, 16, 18, 20,
+  //   21, 23,
+  // ];
   // const unlockedPuzzles = [
   //   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
   //   21, 22, 23,
@@ -64,6 +73,7 @@ export default async function Home() {
 
   // for (const number of unlockedPuzzles) {
   //   puzzleSections = puzzleSections.concat(numberToPuzzleSections[number]!);
+  //   puzzlePieces = puzzlePieces.concat(numberToPuzzlePieces[number]!);
 
   //   puzzleBlocks.push({
   //     ...numberToPuzzleBlock[number]!,
@@ -79,14 +89,16 @@ export default async function Home() {
   const uniquePuzzleSections = Array.from(new Set(puzzleSections));
   const uniquePuzzleBlocks = Array.from(new Set(puzzleBlocks));
   const uniquePuzzleIcons = Array.from(new Set(puzzleIcons));
+  const uniquePuzzlePieces = Array.from(new Set(puzzlePieces));
 
   return (
     <div className="mx-auto mb-10">
-      <h1 className="text-center mb-6">Map!</h1>
+      <h1 className="mb-6 text-center">Map!</h1>
       <Map
         puzzleIcons={uniquePuzzleIcons}
         puzzleSections={uniquePuzzleSections}
         puzzleBlocks={uniquePuzzleBlocks}
+        puzzlePieces={uniquePuzzlePieces}
       />
     </div>
   );
