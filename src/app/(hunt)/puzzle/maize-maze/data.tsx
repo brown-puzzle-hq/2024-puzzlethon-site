@@ -31,13 +31,28 @@ export function PuzzleBody(): JSX.Element {
       </div>
 
       <div className="max-w-4xl mx-auto mb-6">
-        There are two paths in the maize maze, each starting at a FIXME and finishing at a FIXME.
+        There are two paths in the maize maze, each starting at a statue and finishing at a mushroom.
         When you traverse each path, you'll find letters on the ground. When you do, you must 
         continue traveling straight.
       </div>
 
       <div className="max-w-4xl mx-auto mb-6">
         How should you put out the burning corn?
+      </div>
+
+      <div>
+        <ol>
+          <li>數學題目</li>
+          <li>Shiritori</li>
+          <li>Previous Commute</li>
+          <li>Prefix</li>
+          <li>Incomplete Instrumentation</li>
+          <li>Objections</li>
+          <li>An Elementary Introduction to Spindle Choreography</li>
+          <li>Triple Threat</li>
+          <li>Flag Code</li>
+          <li>Staze</li>
+        </ol>
       </div>
     </div>
   );
