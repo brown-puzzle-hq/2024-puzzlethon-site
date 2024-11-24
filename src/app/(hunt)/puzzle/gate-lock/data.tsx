@@ -12,7 +12,7 @@ export const puzzleId = "gate-lock";
  */
 export function PuzzleBody(): JSX.Element {
   return <div>
-    <div className="text-center mb-6"><i>This is a metameta; it uses the answers of Public Eye Exam, Maize Maze, and Alice in Poker Hand.</i></div>
+    <div className="text-center mb-6"><i>This is a metameta; it uses the answers of the other three metas.</i></div>
     <div className="text-center">This maze took [2][4] hours to construct. How will you get out?</div>
   </div>;
 }
