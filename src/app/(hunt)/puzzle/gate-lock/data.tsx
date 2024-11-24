@@ -14,9 +14,7 @@ export function PuzzleBody(): JSX.Element {
   return (
     <div>
       <div className="mb-6 text-center">
-        <i>
-          This is a metameta; it uses the answers of the three metas.
-        </i>
+        <i>This is a metameta; it uses the answers of the three metas.</i>
       </div>
       <div className="text-center">
         This maze took [2][4] hours to construct. How will you get out?

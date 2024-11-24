@@ -13,8 +13,9 @@ export const puzzleId = "triple-threat";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="mx-auto mb-6 max-w-4xl">And we're off to the races! These were years where all 
-        three were won by one. But who won, and what number were they to take the crowns?
+      <div className="mx-auto mb-6 max-w-4xl">
+        And we're off to the races! These were years where all three were won by
+        one. But who won, and what number were they to take the crowns?
       </div>
       <div className="text-center">1919</div>
       <div className="text-center">1935</div>
@@ -31,7 +32,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1bhLms00H8FoqSA0XyxSOjWvNd0sMnEw5GqJDC3DJjFY/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/1bhLms00H8FoqSA0XyxSOjWvNd0sMnEw5GqJDC3DJjFY/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
 export const copyText = `And we're off to the races! These were years where all three were won by one. 

@@ -13,30 +13,28 @@ export const puzzleId = "maize-maze";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="text-center mb-6">
-        <i>
-          This is a metapuzzle. It uses answers from 10 of the feeders.
-        </i>
-        </div>
-
-      <div className="text-center mb-6">
-        <i>
-          This puzzle uses the layout of the maze.
-        </i>
+      <div className="mb-6 text-center">
+        <i>This is a metapuzzle. It uses answers from 10 of the feeders.</i>
       </div>
 
-      <div className="max-w-4xl mx-auto mb-6">
-        While walking through the maze, you stumble across a tiny maize maze, 
-        which happens to be laid out exactly the same as the maze... but this one's burning away!
+      <div className="mb-6 text-center">
+        <i>This puzzle uses the layout of the maze.</i>
       </div>
 
-      <div className="max-w-4xl mx-auto mb-6">
-        There are two paths in the maize maze, each starting at a statue and finishing at a mushroom.
-        When you traverse each path, you'll find letters on the ground. When you do, you must 
-        continue traveling straight.
+      <div className="mx-auto mb-6 max-w-4xl">
+        While walking through the maze, you stumble across a tiny maize maze,
+        which happens to be laid out exactly the same as the maze... but this
+        one's burning away!
       </div>
 
-      <div className="max-w-4xl mx-auto mb-6">
+      <div className="mx-auto mb-6 max-w-4xl">
+        There are two paths in the maize maze, each starting at a statue and
+        finishing at a mushroom. When you traverse each path, you'll find
+        letters on the ground. When you do, you must continue traveling
+        straight.
+      </div>
+
+      <div className="mx-auto mb-6 max-w-4xl">
         How should you put out the burning corn?
       </div>
 
@@ -63,7 +61,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return <div className="text-center"><a href="https://docs.google.com/document/d/1nMd1LjL1a0zczmLgNin2mWWuVQmdRNHo1kL3CZ-d9Uk/edit?usp=sharing">Solution.</a></div>;
+  return (
+    <div className="text-center">
+      <a href="https://docs.google.com/document/d/1nMd1LjL1a0zczmLgNin2mWWuVQmdRNHo1kL3CZ-d9Uk/edit?usp=sharing">
+        Solution.
+      </a>
+    </div>
+  );
 }
 
 export const copyText = `This is a metapuzzle. It uses answers from 10 of the feeders.

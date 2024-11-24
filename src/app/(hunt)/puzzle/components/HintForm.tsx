@@ -111,7 +111,7 @@ export default function HintForm({
               <FormControl>
                 <AutosizeTextarea
                   maxHeight={500}
-                  className="text-black resize-none"
+                  className="resize-none text-black"
                   disabled={
                     isSolved ||
                     !!unansweredHint ||
@@ -121,7 +121,9 @@ export default function HintForm({
                   {...field}
                 />
               </FormControl>
-              <FormDescription className="text-slate-300">{getFormDescription()}</FormDescription>
+              <FormDescription className="text-slate-300">
+                {getFormDescription()}
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
