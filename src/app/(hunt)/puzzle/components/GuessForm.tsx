@@ -83,9 +83,10 @@ export default function GuessForm({
                     });
                     setError(null);
                   }}
+                  className="bg-white text-black"
                 />
               </FormControl>
-              <FormDescription>
+              <FormDescription className="text-white">
                 {numberOfGuessesLeft}{" "}
                 {numberOfGuessesLeft === 1 ? "guess" : "guesses"} left
               </FormDescription>

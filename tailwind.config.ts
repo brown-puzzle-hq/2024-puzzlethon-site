@@ -14,7 +14,12 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      colors: {},
+      colors: {
+        perwinkle: "#B8CDE4",
+        moon: "#F4DDA5",
+        "dark-gray": "#516E83",
+        darkblue: "#332f4a",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
