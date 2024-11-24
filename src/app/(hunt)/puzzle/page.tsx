@@ -20,7 +20,7 @@ export default async function Home() {
   const session = await auth()!;
   if (!session?.user?.id) {
     return (
-      <div className="flex grow flex-col items-center">
+      <div className="flex grow flex-col items-center text-white">
         <h1 className="mb-2">Puzzles!</h1>
         <div>
           <Link href="/login" className="text-blue-600 hover:underline">

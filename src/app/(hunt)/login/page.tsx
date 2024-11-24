@@ -6,7 +6,7 @@ export default async function Home() {
   const session = await auth();
 
   return (
-    <div className="flex grow flex-col items-center justify-center">
+    <div className="flex grow flex-col items-center justify-center text-white">
       {session?.user?.displayName ? (
         <>
           <p className="p-4">Welcome, {session?.user?.displayName}!</p>

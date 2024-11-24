@@ -65,16 +65,16 @@ export default function FeedbackForm({
             name="description"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Please enter your thoughts on the hunt!</FormLabel>
+                <FormLabel className="text-white">Please enter your thoughts on the hunt!</FormLabel>
                 <FormControl>
-                  <Textarea placeholder="No response yet" {...field} />
+                  <Textarea className="text-white" placeholder="No response yet" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
           {error && <p className="text-red-500">{error}</p>}
-          <Button type="submit">Submit</Button>
+          <Button className="text-white" type="submit">Submit</Button>
         </form>
       </Form>
       <FeedbackDialog feedbackList={feedbackList} />
