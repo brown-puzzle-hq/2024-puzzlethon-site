@@ -2,32 +2,77 @@
 import "@pixi/events";
 import { Stage, Container, Sprite } from "@pixi/react";
 import { useMemo } from "react";
+import { PuzzleBlock, PuzzleSection } from "./types";
 
-export type Block = {
-  i: number; // Row index
-  j: number; // Column index
-  url: string; // Image URL
-};
+export default function Map({
+  puzzleIcons,
+  puzzleBlocks,
+  puzzleSections,
+}: {
+  puzzleIcons: PuzzleBlock[];
+  puzzleBlocks: PuzzleBlock[];
+  puzzleSections: PuzzleSection[];
+}) {
+  console.log("puzzleBlocks");
+  console.log(puzzleBlocks);
+  console.log("puzzleSections");
+  console.log(puzzleSections);
 
-export default function Map({ blocks }: { blocks: Block[] }) {
+  const scale = 0.8;
+  const width = 1000 * scale;
+  const height = 1000 * scale;
+  const blockSize = 100 * scale;
   const backgroundUrl = "/map/cloud.png";
 
   // Initialize sprites
-  const blockSize = 100;
-  const sprites = useMemo(() => {
-    return blocks.map(({ i, j, url }) => (
+  const terrainSprites = useMemo(() => {
+    const puzzleBlockSprites = puzzleBlocks.map(({ i, j, url, puzzleId }) => (
       <Sprite
-        key={`${i}-${j}`}
+        key={`${i}-${j}-block`}
         image={url}
         x={j * blockSize}
         y={i * blockSize}
-        interactive={true}
-        pointerdown={() => onClick("/")} // Handle click event
+        scale={scale}
+        pointerdown={() => onClick(`${i}-${j}-block`)} // Handle click event
+        eventMode="dynamic"
+      />
+    ));
+
+    const puzzleSectionSprites = puzzleSections.map(({ i, j, url }) => (
+      <Sprite
+        key={`${i}-${j}-section`}
+        image={url}
+        x={j * blockSize}
+        y={i * blockSize}
+        scale={scale}
+        pointerdown={() => onClick(`${i}-${j}-section`)} // Handle click event
+        eventMode="dynamic"
+      />
+    ));
+    return [...puzzleBlockSprites, ...puzzleSectionSprites];
+  }, [puzzleBlocks, puzzleSections]);
+
+  const iconSprites = useMemo(() => {
+    const puzzleIconSprites = puzzleIcons.map(({ i, j, url, puzzleId }) => (
+      <Sprite
+        key={`${i}-${j}-icon`}
+        image={url}
+        x={j * blockSize}
+        y={i * blockSize}
+        scale={scale}
+        eventMode="dynamic"
+        pointerdown={() => onClick(`${i}-${j}-icon`)} // Handle click event
+        // pointerdown={() => onClick(`/puzzle/${puzzleId}`)} // Handle click event
         pointerover={(event) => onHover(event.currentTarget)} // Handle hover event
         pointerout={(event) => onHoverOut(event.currentTarget)}
       />
     ));
-  }, [blocks]);
+    return puzzleIconSprites;
+  }, [puzzleIcons]);
+
+  const onClick = (link: string) => {
+    window.open(link, "_blank");
+  };
 
   const onHover = (sprite: any) => {
     sprite.tint = 0xe72264; // Change the tint color on hover
@@ -39,54 +84,11 @@ export default function Map({ blocks }: { blocks: Block[] }) {
     // sprite.scale.set(1); // Reset scale
   };
 
-  const onClick = (link: string) => {
-    window.open(link, "_blank");
-  };
-
   return (
-    <Stage width={1000} height={1000}>
+    <Stage width={width} height={height}>
       <Sprite image={backgroundUrl}></Sprite>
-      <Container>{sprites}</Container>
+      <Container>{terrainSprites}</Container>
+      <Container>{iconSprites}</Container>
     </Stage>
   );
-
-  //   return (
-  //     <div>
-  //       <Stage width={window.innerWidth * .8} height={window.innerHeight * .8} options={{ background: 0x1099bb /*, resizeTo: window */ }}>
-  //         <Sprite image={bunnyUrl} x={300} y={150} />
-  //         <Sprite image={bunnyUrl} x={500} y={150} />
-  //         <Sprite
-  //           image={bunnyUrl}
-  //           x={400}
-  //           y={200}
-  //           interactive={true}
-  //           pointerdown={() => onClick("/")} // Handle click event
-  //           pointerover={(event) => onHover(event.currentTarget)} // Handle hover event
-  //           pointerout={(event) => onHoverOut(event.currentTarget)}
-  //           anchor={0.5} // Center the sprite
-  //         />
-
-  //         <Container x={200} y={200}>
-  //           <Text
-  //             text="Hello World"
-  //             anchor={0.5}
-  //             x={220}
-  //             y={150}
-  //             // filters={[blurFilter]}
-  //             style={
-  //               new TextStyle({
-  //                 align: "center",
-  //                 fill: "0xffffff",
-  //                 fontSize: 50,
-  //                 letterSpacing: 20,
-  //                 dropShadow: true,
-  //                 dropShadowColor: "#E72264",
-  //                 dropShadowDistance: 6,
-  //               })
-  //             }
-  //           />
-  //         </Container>
-  //       </Stage>
-  //     </div>
-  //   );
 }
