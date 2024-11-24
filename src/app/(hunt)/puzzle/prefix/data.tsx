@@ -1,5 +1,6 @@
 export function PuzzleBody() {
-  return <div className="text-center">Python file extension (2)
+  return <div className="text-center">
+    Python file extension (2)
   Chinese dynasty, 1368-1644 (4) ** 
   “I’ve got this in the ___” (3)
   Flesh and blood (3)
