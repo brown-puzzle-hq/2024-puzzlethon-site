@@ -11,6 +11,7 @@ import { sql } from "drizzle-orm";
 import { and, asc, desc, eq, lt } from "drizzle-orm/expressions";
 import { teams, guesses } from "~/server/db/schema";
 import { HUNT_END_TIME } from "~/hunt.config";
+import { formatTime } from "~/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -75,9 +76,7 @@ export default async function Home() {
                   {teamRow.correctGuesses ?? 0}
                 </TableCell>
                 <TableCell>
-                  {teamRow.finishTime
-                    ? teamRow.finishTime.toLocaleString()
-                    : ""}
+                  {formatTime(teamRow.finishTime)}
                 </TableCell>
               </TableRow>
             ))}

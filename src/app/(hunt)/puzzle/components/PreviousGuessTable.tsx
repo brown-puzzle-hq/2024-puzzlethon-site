@@ -1,5 +1,6 @@
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { guesses } from "~/server/db/schema";
+import { formatTime } from "~/lib/utils";
 
 export default function PreviousGuessTable({
   previousGuesses,
@@ -24,8 +25,8 @@ export default function PreviousGuessTable({
                     <p className="text-rose-600">INCORRECT</p>
                   )}
                 </TableCell>
-                <TableCell className="w-[17.7%] max-w-0 text-left overflow-hidden text-ellipsis whitespace-nowrap hidden sm:table-cell">
-                  {guess.submitTime.toLocaleString()}
+                <TableCell className="hidden w-[17.7%] max-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-left sm:table-cell">
+                  {formatTime(guess.submitTime)}
                 </TableCell>
               </TableRow>
             ))}
