@@ -29,7 +29,9 @@ export const puzzleBody = (
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return null;
+  return <div className="text-center">
+  By indexing into the second and fourth letters of each meta answer, we get ESC KEY. Hitting the escape key completes the hunt.
+</div>;
 }
 
 export const copyText = `This is a metameta; it uses the answers of Public Eye Exam, Maize Maze, and Alice in Poker Hand.
