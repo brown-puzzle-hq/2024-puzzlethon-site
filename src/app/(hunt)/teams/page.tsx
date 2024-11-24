@@ -56,7 +56,7 @@ export default async function Home() {
       <div>
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="hover:bg-transparent">
               <TableHead className="text-perwinkle">#</TableHead>
               <TableHead className="w-[20em] text-perwinkle">
                 Team Name
@@ -69,7 +69,7 @@ export default async function Home() {
           </TableHeader>
           <TableBody>
             {teamRows.map((teamRow, index) => (
-              <TableRow>
+              <TableRow className="hover:bg-darkblue">
                 <TableCell>{index + 1}</TableCell>
                 <TableCell className="w-[20em] break-all">
                   {teamRow.displayName}

@@ -30,9 +30,13 @@ export default function PuzzleTable({
     <div className="min-w-[40%]">
       <Table className="justify-center">
         <TableHeader>
-          <TableRow>
-            <TableHead>Puzzle</TableHead>
-            <TableHead>Answer</TableHead>
+          <TableRow className="hover:bg-transparent">
+            <TableHead className="text-perwinkle dark:text-neutral-400">
+              Puzzle
+            </TableHead>
+            <TableHead className="text-perwinkle dark:text-neutral-400">
+              Answer
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -57,13 +61,13 @@ export default function PuzzleTable({
                     router.refresh();
                   }
                 }}
-                className="cursor-pointer"
+                className="hover:bg-darkblue cursor-pointer"
                 key={puzzle.id}
               >
                 <TableCell>{puzzle.name}</TableCell>
                 <TableCell>
                   {solvedPuzzles.some((sp) => sp.puzzleId === puzzle.id) && (
-                    <p className="text-emerald-600">{puzzle.answer}</p>
+                    <p className="text-emerald-300">{puzzle.answer}</p>
                   )}
                 </TableCell>
               </TableRow>
