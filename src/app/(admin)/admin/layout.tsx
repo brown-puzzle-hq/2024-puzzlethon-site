@@ -13,6 +13,6 @@ export default function RootLayout({
         {children}
       </main>
       <Toaster />
-    </div>
+      </div>
   );
 }
