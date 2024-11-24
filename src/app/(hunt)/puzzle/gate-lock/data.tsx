@@ -26,4 +26,6 @@ export function SolutionBody(): JSX.Element | null {
   // return <div className="text-center">This is an example solution.</div>;
 }
 
-export const copyText = null;
+export const copyText = `This is a metameta; it uses the answers of the other three metas.
+
+This maze took [2][4] hours to construct. How will you get out?`;
