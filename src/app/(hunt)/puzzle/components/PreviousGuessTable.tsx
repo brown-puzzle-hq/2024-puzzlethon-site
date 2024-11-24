@@ -7,25 +7,33 @@ export default function PreviousGuessTable({
 }: {
   previousGuesses: (typeof guesses.$inferSelect)[];
 }) {
+  const maxLength = Math.max(...previousGuesses.map(guess => guess.guess.length));
   return (
-    <div className="justify-center">
-      <Table>
+    <div>
+      <Table className="table-auto">
         <TableBody>
           {previousGuesses
             .sort((a, b) => b.submitTime.getTime() - a.submitTime.getTime())
             .map((guess) => (
               <TableRow key={guess.id}>
-                <TableCell className="w-fit max-w-0 overflow-hidden text-ellipsis">
+                <TableCell className="max-w-sm overflow-hidden text-ellipsis whitespace-nowrap sm:max-w-lg">
                   {guess.guess}
                 </TableCell>
-                <TableCell className="w-[8%] overflow-hidden">
+                <TableCell>
                   {guess.isCorrect ? (
                     <p className="text-emerald-600">CORRECT</p>
                   ) : (
                     <p className="text-rose-600">INCORRECT</p>
                   )}
                 </TableCell>
-                <TableCell className="hidden w-[17.7%] max-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-left sm:table-cell">
+                {/* TODO: actually learn Tailwind */}
+                <TableCell
+                  className={
+                    maxLength < 30
+                      ? "whitespace-nowrap"
+                      : "hidden whitespace-nowrap md:table-cell"
+                  }
+                >
                   {formatTime(guess.submitTime)}
                 </TableCell>
               </TableRow>
