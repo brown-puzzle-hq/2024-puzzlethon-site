@@ -1,6 +1,11 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+const dateTimeFormatter = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "short",
+  timeStyle: "medium",
+});
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -8,8 +13,9 @@ export function cn(...inputs: ClassValue[]) {
 export function formatTime(time: any) {
   if (!time) {
     return "";
-  } else if (typeof time === "string") {
+  }
+  if (typeof time === "string") {
     time = new Date(time);
   }
-  return time.toLocaleString("en-US");
+  return dateTimeFormatter.format(time);
 }
