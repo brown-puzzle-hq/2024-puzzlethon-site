@@ -37,7 +37,7 @@ export function PuzzleBody(): JSX.Element {
         <Image src={Ex3} height={124} alt={`(5)`} />
       </div>
       <div className="mb-6 text-center">How does this game end?</div>
-      <div className="mx-auto mb-6 grid max-w-3xl grid-cols-3">
+      <div className="mx-auto mb-6 grid max-w-3xl grid-cols-3 gap-4">
         <Image src={Img1} height={124} alt={`(5)`} />
         <Image src={Img2} height={124} alt={`(3)`} />
         <Image src={Img3} height={124} alt={`(7)`} />

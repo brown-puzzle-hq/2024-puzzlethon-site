@@ -1,3 +1,29 @@
+import Image from "next/image";
+import Vamp1 from "./images/1.jpg";
+import Vamp2 from "./images/2.jpg";
+import Vamp3 from "./images/3.jpg";
+import Vamp4 from "./images/4.png";
+import Vamp5 from "./images/5.jpg";
+import Vamp6 from "./images/6.jpg";
+import Vamp7 from "./images/7.png";
+import Vamp8 from "./images/8.jpg";
+import Vamp9 from "./images/9.png";
+import Vamp10 from "./images/10.png";
+import Vamp11 from "./images/11.png";
+import Vamp12 from "./images/12.png";
+import Grid1 from "./images/1-grid.png";
+import Grid2 from "./images/2-grid.png";
+import Grid3 from "./images/3-grid.png";
+import Grid4 from "./images/4-grid.png";
+import Grid5 from "./images/5-grid.png";
+import Grid6 from "./images/6-grid.png";
+import Grid7 from "./images/7-grid.png";
+import Grid8 from "./images/8-grid.png";
+import Grid9 from "./images/9-grid.png";
+import Grid10 from "./images/10-grid.png";
+import Grid11 from "./images/11-grid.png";
+import Grid12 from "./images/12-grid.png";
+
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
  * It should be equal to the name of the folder this file is currently under.
@@ -13,14 +39,48 @@ export const puzzleId = "bloodsuckers";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="text-center">
-        <i>
-          Instead of being nicely post-prodded, this puzzle is a{" "}
-          <a href="https://docs.google.com/spreadsheets/d/1LpaVMJyvaantgNe977t4qxOKdXMhxWwcMdNh_ugfVF4/edit?usp=sharing">
-            <u>Google sheet</u>.
-          </a>
-        </i>
+      <div className="text-center max-w-3xl mb-6">
+        <i>Help us decipher whether stereotypes about these famous bloodsuckers are fact or myth.</i>
       </div>
+
+      <div className="mx-auto mb-6 grid max-w-3xl grid-cols-2 gap-10">
+        <Image src={Vamp1} height={124} />
+        <Image src={Grid1} height={124} />
+
+        <Image src={Vamp2} height={124} />
+        <Image src={Grid2} height={124} />
+
+        <Image src={Vamp3} height={124} />
+        <Image src={Grid3} height={124} />
+
+        <Image src={Vamp4} height={124} />
+        <Image src={Grid4} height={124} />
+
+        <Image src={Vamp5} height={124} />
+        <Image src={Grid5} height={124} />
+
+        <Image src={Vamp6} height={124} />
+        <Image src={Grid6} height={124} />
+
+        <Image src={Vamp7} height={124} />
+        <Image src={Grid7} height={124} />
+
+        <Image src={Vamp8} height={124} />
+        <Image src={Grid8} height={124} />
+
+        <Image src={Vamp9} height={124} />
+        <Image src={Grid9} height={124} />
+
+        <Image src={Vamp10} height={124} />
+        <Image src={Grid10} height={124} />
+
+        <Image src={Vamp11} height={124} />
+        <Image src={Grid11} height={124} />
+
+        <Image src={Vamp12} height={124} />
+        <Image src={Grid12} height={124} />
+      </div>
+
     </div>
   );
 }
