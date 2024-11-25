@@ -28,6 +28,6 @@ export default async function Page() {
       />
     );
   } else {
-    return <p>{interactionMode}</p>;
+    return <p>You may need to log out, then log back in again for this puzzle to display correctly.</p>;
   }
 }
