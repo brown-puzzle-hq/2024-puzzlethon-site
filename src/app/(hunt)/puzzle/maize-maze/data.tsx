@@ -72,9 +72,22 @@ export function SolutionBody(): JSX.Element | null {
 
 export const copyText = `This is a metapuzzle. It uses answers from 10 of the feeders.
 
-This puzzle uses the layout of the page.
+This puzzle uses the layout of the maze.
 
 While walking through the maze, you stumble across a tiny maize maze, which happens to be laid out exactly the same as the maze... but this one's burning away!
-There are two paths in the maize maze, each starting at a FIXME and finishing at a FIXME. When you traverse each path, you'll find letters on the ground. When you do, you must continue traveling straight.
 
-How should you put out the burning corn?`;
+There are two paths in the maize maze, each starting at a statue and finishing at a mushroom.
+When you traverse each path, you'll find letters on the ground. When you do, you must continue traveling straight.
+
+How should you put out the burning corn?
+
+數學題目
+Shiritori
+Previous Commute
+Prefix
+Incomplete Instrumentation
+Objections
+An Elementary Introduction to Spindle Choreography
+Triple Threat
+Flag Code
+Staze`;
