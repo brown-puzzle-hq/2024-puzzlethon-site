@@ -3,7 +3,7 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { teams } from "~/server/db/schema";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
-import { formatTime } from "~/lib/utils";
+import { FormattedTime } from "~/lib/time";
 
 // Define the columns for the table using TanStack
 export const columns: ColumnDef<typeof teams.$inferSelect>[] = [
@@ -112,9 +112,9 @@ export const columns: ColumnDef<typeof teams.$inferSelect>[] = [
       </div>
     ),
     cell: ({ row }) => {
-      const time = row.getValue("createTime");
+      const time: Date = row.getValue("createTime");
       return (
-        <div className="w-32 truncate font-medium">{formatTime(time)}</div>
+        <div className="w-32 truncate font-medium"><FormattedTime time={time} /></div>
       );
     },
   },
@@ -133,9 +133,9 @@ export const columns: ColumnDef<typeof teams.$inferSelect>[] = [
       </div>
     ),
     cell: ({ row }) => {
-      const time = row.getValue("startTime");
+      const time: Date = row.getValue("startTime");
       return (
-        <div className="w-32 truncate font-medium">{formatTime(time)}</div>
+        <div className="w-32 truncate font-medium"><FormattedTime time={time} /></div>
       );
     },
   },
@@ -154,9 +154,9 @@ export const columns: ColumnDef<typeof teams.$inferSelect>[] = [
       </div>
     ),
     cell: ({ row }) => {
-      const time = row.getValue("finishTime");
+      const time: Date = row.getValue("finishTime");
       return (
-        <div className="w-32 truncate font-medium">{formatTime(time)}</div>
+        <div className="w-32 truncate font-medium"><FormattedTime time={time} /></div>
       );
     },
   },

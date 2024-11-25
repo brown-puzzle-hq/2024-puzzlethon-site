@@ -1,5 +1,5 @@
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
-import { formatTime } from "~/lib/utils";
+import { FormattedTime } from "~/lib/time";
 
 export default function FeedbackDialog({
   feedbackList,
@@ -13,7 +13,7 @@ export default function FeedbackDialog({
           <AlertDescription key={e.id} className="overflow-hidden break-words">
             {index != 0 && <br />}
             <p className="whitespace-normal">
-              <strong>{formatTime(e.timestamp)}</strong>: {e.description}
+              <strong><FormattedTime time={e.timestamp} /></strong>: {e.description}
             </p>
           </AlertDescription>
         ))}

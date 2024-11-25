@@ -14,7 +14,7 @@ import PreviousGuessTable from "~/app/(hunt)/puzzle/components/PreviousGuessTabl
 import { RequestBox } from "../components/hint-page/RequestBox";
 import { ResponseBox } from "../components/hint-page/ResponseBox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { formatTime } from "~/lib/utils";
+import { FormattedTime } from "~/lib/time";
 
 export default async function Page({
   params,
@@ -144,15 +144,15 @@ export default async function Page({
               </p>
               <p>
                 <strong>Request Time: </strong>
-                {formatTime(hint.requestTime)}
+                <FormattedTime time={hint.requestTime} />
               </p>
               <p>
                 <strong>Claim Time: </strong>
-                {formatTime(hint.claimTime)}
+                <FormattedTime time={hint.claimTime} />
               </p>
               <p>
                 <strong>Response Time: </strong>
-                {formatTime(hint.responseTime)}
+                <FormattedTime time={hint.responseTime} />
               </p>
             </div>
           </TabsContent>

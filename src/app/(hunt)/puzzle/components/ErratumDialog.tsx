@@ -1,5 +1,5 @@
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
-import { formatTime } from "~/lib/utils";
+import { FormattedTime } from "~/lib/time";
 import { errata } from "~/server/db/schema";
 
 export default function ErratumDialog({
@@ -14,7 +14,7 @@ export default function ErratumDialog({
           <AlertDescription key={e.id} className="overflow-hidden break-words">
             {index != 0 && <br />}
             <p className="whitespace-normal text-slate-300">
-              <strong>Erratum {formatTime(e.timestamp)}</strong>:{" "}
+              <strong>Erratum <FormattedTime time={e.timestamp} /></strong>:{" "}
               {e.description}
             </p>
           </AlertDescription>
