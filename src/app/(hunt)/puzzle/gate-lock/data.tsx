@@ -28,8 +28,13 @@ export function PuzzleBody(): JSX.Element {
  * If there are no solutions available, return null.
  */
 export function SolutionBody(): JSX.Element | null {
-  return null;
-  // return <div className="text-center">This is an example solution.</div>;
+  return (
+    <div className="text-center hover:underline">
+      <a href="https://docs.google.com/document/d/1w5KBpUEH3p9ljQ7K737Xvsw3yrMT0LeagWu4L3I1pvs/edit?usp=sharing">
+        Solution
+      </a>
+    </div>
+  );
 }
 
 export const copyText = `This is a metameta; it uses the answers of the three metas.

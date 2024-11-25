@@ -47,7 +47,7 @@ export function PuzzleBody(): JSX.Element {
 export function SolutionBody(): JSX.Element | null {
   return (
     <div className="text-center hover:underline">
-      <a href="https://docs.google.com/document/d/1ckY9YmNDis19peWDMtFO4dcGSdL83PBVs5jS-b5LAgA/edit?usp=sharing">
+      <a href="https://docs.google.com/document/d/1Q8dVyOfJ6gK4xhd0InEnMzxV6bLKeoadj059452_0Sc/edit?usp=sharing">
         Solution
       </a>
     </div>

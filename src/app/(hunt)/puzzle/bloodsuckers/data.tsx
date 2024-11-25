@@ -44,41 +44,41 @@ export function PuzzleBody(): JSX.Element {
       </div>
 
       <div className="mx-auto mb-6 grid max-w-3xl grid-cols-2 gap-10">
-        <Image src={Vamp1} height={124} />
-        <Image src={Grid1} height={124} />
+        <Image src={Vamp1} height={124} className={"mx-auto"} />
+        <Image src={Grid1} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp2} height={124} />
-        <Image src={Grid2} height={124} />
+        <Image src={Vamp2} height={124} className={"mx-auto"} />
+        <Image src={Grid2} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp3} height={124} />
-        <Image src={Grid3} height={124} />
+        <Image src={Vamp3} height={124} className={"mx-auto"} />
+        <Image src={Grid3} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp4} height={124} />
-        <Image src={Grid4} height={124} />
+        <Image src={Vamp4} height={124} className={"mx-auto"} />
+        <Image src={Grid4} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp5} height={124} />
-        <Image src={Grid5} height={124} />
+        <Image src={Vamp5} height={124} className={"mx-auto"} />
+        <Image src={Grid5} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp6} height={124} />
-        <Image src={Grid6} height={124} />
+        <Image src={Vamp6} height={124} className={"mx-auto"} />
+        <Image src={Grid6} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp7} height={124} />
-        <Image src={Grid7} height={124} />
+        <Image src={Vamp7} height={124} className={"mx-auto"} />
+        <Image src={Grid7} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp8} height={124} />
-        <Image src={Grid8} height={124} />
+        <Image src={Vamp8} height={124} className={"mx-auto"} />
+        <Image src={Grid8} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp9} height={124} />
-        <Image src={Grid9} height={124} />
+        <Image src={Vamp9} height={124} className={"mx-auto"} />
+        <Image src={Grid9} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp10} height={124} />
-        <Image src={Grid10} height={124} />
+        <Image src={Vamp10} height={124} className={"mx-auto"} />
+        <Image src={Grid10} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp11} height={124} />
-        <Image src={Grid11} height={124} />
+        <Image src={Vamp11} height={124} className={"mx-auto"} />
+        <Image src={Grid11} height={124} className={"mx-auto"} />
 
-        <Image src={Vamp12} height={124} />
-        <Image src={Grid12} height={124} />
+        <Image src={Vamp12} height={124} className={"mx-auto"} />
+        <Image src={Grid12} height={124} className={"mx-auto"} />
       </div>
 
     </div>

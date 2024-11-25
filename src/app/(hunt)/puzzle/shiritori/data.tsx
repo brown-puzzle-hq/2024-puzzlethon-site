@@ -32,21 +32,21 @@ export function PuzzleBody(): JSX.Element {
       </div>
       <div className="mb-6 text-center">Example (in order):</div>
       <div className="mx-auto mb-24 grid max-w-3xl grid-cols-3">
-        <Image height={124} src={Ex1} alt={`(5)`} />
-        <Image src={Ex2} height={124} alt={`(6)`} />
-        <Image src={Ex3} height={124} alt={`(5)`} />
+        <Image height={124} src={Ex1} alt={`(5)`} className={"mx-auto"} />
+        <Image src={Ex2} height={124} alt={`(6)`} className={"mx-auto"} />
+        <Image src={Ex3} height={124} alt={`(5)`} className={"mx-auto"} />
       </div>
       <div className="mb-6 text-center">How does this game end?</div>
       <div className="mx-auto mb-6 grid max-w-3xl grid-cols-3 gap-4">
-        <Image src={Img1} height={124} alt={`(5)`} />
-        <Image src={Img2} height={124} alt={`(3)`} />
-        <Image src={Img3} height={124} alt={`(7)`} />
-        <Image src={Img4} height={124} alt={`(6)`} />
-        <Image src={Img5} height={124} alt={`(5)`} />
-        <Image src={Img6} height={124} alt={`(5)`} />
-        <Image src={Img7} height={124} alt={`(5)`} />
-        <Image src={Img8} height={124} alt={`(5)`} />
-        <Image src={Img9} height={124} alt={`(3)`} />
+        <Image src={Img1} height={124} alt={`(5)`} className={"mx-auto"} />
+        <Image src={Img2} height={124} alt={`(3)`} className={"mx-auto"} />
+        <Image src={Img3} height={124} alt={`(7)`} className={"mx-auto"} />
+        <Image src={Img4} height={124} alt={`(6)`} className={"mx-auto"} />
+        <Image src={Img5} height={124} alt={`(5)`} className={"mx-auto"} />
+        <Image src={Img6} height={124} alt={`(5)`} className={"mx-auto"} />
+        <Image src={Img7} height={124} alt={`(5)`} className={"mx-auto"} />
+        <Image src={Img8} height={124} alt={`(5)`} className={"mx-auto"} />
+        <Image src={Img9} height={124} alt={`(3)`} className={"mx-auto"} />
       </div>
     </div>
   );
