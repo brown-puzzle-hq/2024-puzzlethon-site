@@ -58,9 +58,9 @@ export function PuzzleBody(): JSX.Element {
  */
 export function SolutionBody(): JSX.Element | null {
   return (
-    <div className="text-center">
-      <a href="https://docs.google.com/document/d/1ELrYrxbqNhVDKHmBRAq9_SzrvnjScnESOY6VVe1px-w/edit?usp=sharing">
-        Solution.
+    <div className="text-center hover:underline">
+      <a href="https://docs.google.com/document/d/1yjUU9oJRN2wnnxZWfalgaki0BuZvj9DrxPCb-CqU3gk/edit?usp=sharing">
+        Solution
       </a>
     </div>
   );

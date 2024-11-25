@@ -31,9 +31,9 @@ export function PuzzleBody(): JSX.Element {
  */
 export function SolutionBody(): JSX.Element | null {
   return (
-    <div className="text-center">
-      <a href="https://docs.google.com/document/d/1ELrYrxbqNhVDKHmBRAq9_SzrvnjScnESOY6VVe1px-w/edit?usp=sharing">
-        Solution.
+    <div className="text-center hover:underline">
+      <a href="https://docs.google.com/document/d/1cKJTP4tHe4GJRd8J5hbOb2xTRzTRSrszjdGrkWdusJ4/edit?usp=sharing">
+        Solution
       </a>
     </div>
   );

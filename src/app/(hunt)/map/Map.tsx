@@ -15,11 +15,6 @@ export default function Map({
   puzzleSections: PuzzleSection[];
   puzzlePieces: PuzzleSection[];
 }) {
-  console.log("puzzleBlocks");
-  console.log(puzzleBlocks);
-  console.log("puzzleSections");
-  console.log(puzzleSections);
-
   const scale = 0.8;
   const width = 1000 * scale;
   const height = 1000 * scale;
@@ -35,7 +30,6 @@ export default function Map({
         x={j * blockSize}
         y={i * blockSize}
         scale={scale}
-        pointerdown={() => onClick(`${i}-${j}-block`)} // Handle click event
         eventMode="dynamic"
       />
     ));
@@ -47,7 +41,6 @@ export default function Map({
         x={j * blockSize}
         y={i * blockSize}
         scale={scale}
-        pointerdown={() => onClick(`${i}-${j}-section`)} // Handle click event
         eventMode="dynamic"
       />
     ));
@@ -57,16 +50,12 @@ export default function Map({
   const puzzleSprites = useMemo(() => {
     const puzzlePiecesSprites = puzzlePieces.map(({ i, j, url }) => (
       <Sprite
-        key={`${i}-${j}-icon`}
+        key={`${i}-${j}-pieces`}
         image={url}
         x={j * blockSize}
         y={i * blockSize}
         scale={scale}
         eventMode="dynamic"
-        pointerdown={() => onClick(`${i}-${j}-icons`)} // Handle click event
-        // pointerdown={() => onClick(`/puzzle/${puzzleId}`)} // Handle click event
-        pointerover={(event) => onHover(event.currentTarget)} // Handle hover event
-        pointerout={(event) => onHoverOut(event.currentTarget)}
       />
     ));
     return puzzlePiecesSprites;
@@ -81,9 +70,8 @@ export default function Map({
         y={i * blockSize}
         scale={scale}
         eventMode="dynamic"
-        pointerdown={() => onClick(`${i}-${j}-icons`)} // Handle click event
-        // pointerdown={() => onClick(`/puzzle/${puzzleId}`)} // Handle click event
-        pointerover={(event) => onHover(event.currentTarget)} // Handle hover event
+        pointerdown={() => onClick(`/puzzle/${puzzleId}`)}
+        pointerover={(event) => onHover(event.currentTarget)}
         pointerout={(event) => onHoverOut(event.currentTarget)}
       />
     ));
@@ -95,13 +83,11 @@ export default function Map({
   };
 
   const onHover = (sprite: any) => {
-    sprite.tint = 0xe72264; // Change the tint color on hover
-    // sprite.scale.set(1.2); // Scale up the sprite on hover
+    sprite.tint = 0xe72264;
   };
 
   const onHoverOut = (sprite: any) => {
-    sprite.tint = 0xffffff; // Reset tint color
-    // sprite.scale.set(1); // Reset scale
+    sprite.tint = 0xffffff;
   };
 
   return (
@@ -112,6 +98,7 @@ export default function Map({
     >
       <Sprite image={backgroundUrl}></Sprite>
       <Container>{terrainSprites}</Container>
+      <Container>{puzzleSprites}</Container>
       <Container>{puzzleSprites}</Container>
       <Container>{iconSprites}</Container>
     </Stage>

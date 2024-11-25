@@ -113,9 +113,9 @@ export async function PuzzleBody() {
  */
 export function SolutionBody(): JSX.Element | null {
   return (
-    <div className="test-center">
+    <div className="test-center hover:underline">
       <a href="https://docs.google.com/spreadsheets/d/1e-5yjCpyKwk-I4YnSySet2N0s27XP1Xl3A3vfZscGNo/edit?usp=sharing">
-        Solution.
+        Solution
       </a>
     </div>
   );

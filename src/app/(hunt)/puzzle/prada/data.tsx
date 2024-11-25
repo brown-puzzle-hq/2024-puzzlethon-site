@@ -93,9 +93,9 @@ export function RemotePuzzleBody(): JSX.Element {
  */
 export function SolutionBody(): JSX.Element | null {
   return (
-    <div className="text-center">
+    <div className="text-center hover:underline">
       <a href="https://docs.google.com/document/d/1nOfd2I4uQh6ON_OYw3cLePVcasbCn-KBbxJhQlS1CQU/edit?usp=sharing">
-        Solution.
+        Solution
       </a>
     </div>
   );

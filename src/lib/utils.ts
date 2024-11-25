@@ -5,9 +5,11 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatTime(time: unknown) {
-  if (!(time instanceof Date)) {
+export function formatTime(time: any) {
+  if (!time) {
     return "";
+  } else if (typeof time === "string") {
+    time = new Date(time);
   }
   return time.toLocaleString("en-US");
 }
