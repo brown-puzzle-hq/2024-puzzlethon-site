@@ -19,6 +19,7 @@ export default {
         moon: "#F4DDA5",
         "dark-gray": "#516E83",
         darkblue: "#332f4a",
+        otherblue: "#433e61",
       },
     },
   },

@@ -94,7 +94,7 @@ export default function GuessForm({
             </FormItem>
           )}
         />
-        <Button type="submit" className="m-0">
+        <Button className="bg-darkblue hover:bg-otherblue" type="submit">
           Submit
         </Button>
       </form>

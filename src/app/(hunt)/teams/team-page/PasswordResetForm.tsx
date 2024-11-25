@@ -95,7 +95,7 @@ export function PasswordResetForm({ teamId }: PasswordResetForm) {
             </FormItem>
           )}
         />
-        <Button type="submit">Reset password</Button>
+        <Button className="bg-slate-900 hover:bg-gray-800" type="submit">Reset password</Button>
       </form>
     </Form>
   );

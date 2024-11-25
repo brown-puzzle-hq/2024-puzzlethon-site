@@ -80,7 +80,7 @@ export default function FeedbackForm({
             )}
           />
           {error && <p className="text-red-500">{error}</p>}
-          <Button className="text-white" type="submit">
+          <Button className="bg-slate-900 hover:bg-gray-800" type="submit">
             Submit
           </Button>
         </form>

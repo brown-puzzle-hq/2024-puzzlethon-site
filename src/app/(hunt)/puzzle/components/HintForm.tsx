@@ -129,6 +129,7 @@ export default function HintForm({
           )}
         />
         <Button
+          className="bg-darkblue hover:bg-otherblue"
           type="submit"
           disabled={
             isSolved ||
