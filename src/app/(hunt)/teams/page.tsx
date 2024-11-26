@@ -12,6 +12,7 @@ import { and, asc, desc, eq, lt } from "drizzle-orm/expressions";
 import { teams, guesses } from "~/server/db/schema";
 import { HUNT_END_TIME } from "~/hunt.config";
 import { FormattedTime } from "~/lib/time";
+
 export const fetchCache = 'force-no-store';
 
 export default async function Home() {

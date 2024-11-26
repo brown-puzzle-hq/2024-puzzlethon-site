@@ -7,7 +7,6 @@ import { HUNT_END_TIME, HUNT_START_TIME } from "~/hunt.config";
 import { db } from "~/server/db";
 import { guesses } from "~/server/db/schema";
 import { and, eq } from "drizzle-orm";
-export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const session = await auth();
