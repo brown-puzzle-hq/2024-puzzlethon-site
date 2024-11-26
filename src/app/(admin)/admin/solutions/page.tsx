@@ -1,4 +1,3 @@
-"use server";
 import Link from "next/link";
 import { db } from "@/db/index";
 import {
@@ -12,14 +11,33 @@ import {
 import { getNextUnlocks } from "~/hunt.config";
 import { eq } from "drizzle-orm";
 import { puzzles } from "~/server/db/schema";
+export const fetchCache = "force-no-store";
 
 export default async function Home() {
   const allPuzzles = await db.query.puzzles.findMany({
     columns: { id: true, name: true, answer: true },
   });
 
+  const allPuzzlesWithNextUnlocks = await Promise.all(
+    allPuzzles.map(async (puzzle) => ({
+      ...puzzle,
+      nextUnlocks: await Promise.all(
+        getNextUnlocks(puzzle.id).map(async (nextUnlock) => ({
+          id: nextUnlock,
+          name:
+            (
+              await db.query.puzzles.findFirst({
+                where: eq(puzzles.id, nextUnlock),
+                columns: { name: true },
+              })
+            )?.name || "",
+        })),
+      ),
+    })),
+  );
+
   return (
-    <div className="flex grow flex-col items-center">
+    <div className="flex grow flex-col items-center p-4">
       <h1 className="mb-2">Solutions!</h1>
       <div className="min-w-[40%]">
         <Table className="justify-center">
@@ -31,7 +49,7 @@ export default async function Home() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {allPuzzles
+            {allPuzzlesWithNextUnlocks
               // If both puzzles have null times, sort alphabetically
               // Otherwise, prioritize the puzzle with null time
               // If neither puzzles have null times, sort by earliest unlock
@@ -52,22 +70,15 @@ export default async function Home() {
                     <p className="text-emerald-600">{puzzle.answer}</p>
                   </TableCell>
                   <TableCell>
-                    {getNextUnlocks(puzzle.id)?.map(async (puzzleId) => (
+                    {puzzle.nextUnlocks.map((nextUnlock) => (
                       <>
                         <>[</>
                         <Link
-                          key={puzzleId}
-                          href={`/puzzle/${puzzleId}`}
+                          key={nextUnlock.id}
+                          href={`/puzzle/${nextUnlock.id}`}
                           className="hover:underline"
                         >
-                          {
-                            (
-                              await db.query.puzzles.findFirst({
-                                where: eq(puzzles.id, puzzleId),
-                                columns: { name: true },
-                              })
-                            )?.name
-                          }
+                          {nextUnlock.name}
                         </Link>
                         <>] </>
                       </>
