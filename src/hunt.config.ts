@@ -169,7 +169,7 @@ export function getTotalHints(teamId: string) {
   const initialNumberOfHints = 1;
   const currentTime = new Date();
   const timeDifference = currentTime.getTime() - HUNT_START_TIME.getTime(); // In milliseconds
-  const rate = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+  const rate = 12 * 60 * 60 * 1000; // 24 hours in milliseconds
   return initialNumberOfHints + Math.floor(timeDifference / rate);
 }
 
