@@ -11,6 +11,8 @@ import publicEyeExamBlur3 from "./images/publiceyeexamblur3.png";
 import publicEyeExamBlur4 from "./images/publiceyeexamblur4.png";
 import publicEyeExamBlur5 from "./images/publiceyeexamblur5.png";
 
+import type { JSX } from "react";
+
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
  * It should be equal to the name of the folder this file is currently under.

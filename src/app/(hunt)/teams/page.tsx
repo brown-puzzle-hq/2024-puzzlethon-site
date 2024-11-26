@@ -12,8 +12,7 @@ import { and, asc, desc, eq, lt } from "drizzle-orm/expressions";
 import { teams, guesses } from "~/server/db/schema";
 import { HUNT_END_TIME } from "~/hunt.config";
 import { FormattedTime } from "~/lib/time";
-
-export const dynamic = "force-dynamic";
+export const fetchCache = 'force-no-store';
 
 export default async function Home() {
   const teamRows = await db
@@ -69,7 +68,7 @@ export default async function Home() {
           </TableHeader>
           <TableBody>
             {teamRows.map((teamRow, index) => (
-              <TableRow className="hover:bg-darkblue">
+              <TableRow className="hover:bg-darkblue" key={`${teamRow.id}`}>
                 <TableCell>{index + 1}</TableCell>
                 <TableCell className="w-[20em] break-all">
                   {teamRow.displayName}

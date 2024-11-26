@@ -1,5 +1,6 @@
 import Image from "next/image";
 import WhoAmI from "./images/whoami.png";
+import type { JSX } from "react";
 
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.

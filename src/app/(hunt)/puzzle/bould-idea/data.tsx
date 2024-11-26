@@ -1,6 +1,8 @@
 import Image from "next/image";
 import BouldIdea from "./images/bouldidea.png";
 
+import type { JSX } from "react";
+
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
  * It should be equal to the name of the folder this file is currently under.

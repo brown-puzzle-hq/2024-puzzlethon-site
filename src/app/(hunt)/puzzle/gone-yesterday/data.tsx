@@ -18,6 +18,8 @@ import Outline7 from "./images/Silhouette 7.png";
 import Outline8 from "./images/Silhouette 8.png";
 import Outline9 from "./images/Silhouette 9.png";
 
+import type { JSX } from "react";
+
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
  * It should be equal to the name of the folder this file is currently under.

@@ -12,6 +12,8 @@ import Ex1 from "./images/example-1.jpg";
 import Ex2 from "./images/example-2.jpg";
 import Ex3 from "./images/example-3.jpg";
 
+import type { JSX } from "react";
+
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
  * It should be equal to the name of the folder this file is currently under.

@@ -3,6 +3,8 @@ import Img1 from "./images/redacted1.png";
 import Img2 from "./images/redacted2.png";
 import Img3 from "./images/redacted3.png";
 
+import type { JSX } from "react";
+
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
  * It should be equal to the name of the folder this file is currently under.
