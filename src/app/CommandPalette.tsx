@@ -21,7 +21,7 @@ import {
   PartyPopper,
   UserSearch,
   MessageCircleWarning,
-  Map
+  Map,
 } from "lucide-react";
 
 export function CommandPalette() {

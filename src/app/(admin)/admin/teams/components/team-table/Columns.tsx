@@ -114,7 +114,9 @@ export const columns: ColumnDef<typeof teams.$inferSelect>[] = [
     cell: ({ row }) => {
       const time: Date = row.getValue("createTime");
       return (
-        <div className="w-32 truncate font-medium"><FormattedTime time={time} /></div>
+        <div className="w-32 truncate font-medium">
+          <FormattedTime time={time} />
+        </div>
       );
     },
   },
@@ -135,7 +137,9 @@ export const columns: ColumnDef<typeof teams.$inferSelect>[] = [
     cell: ({ row }) => {
       const time: Date = row.getValue("startTime");
       return (
-        <div className="w-32 truncate font-medium"><FormattedTime time={time} /></div>
+        <div className="w-32 truncate font-medium">
+          <FormattedTime time={time} />
+        </div>
       );
     },
   },
@@ -156,7 +160,9 @@ export const columns: ColumnDef<typeof teams.$inferSelect>[] = [
     cell: ({ row }) => {
       const time: Date = row.getValue("finishTime");
       return (
-        <div className="w-32 truncate font-medium"><FormattedTime time={time} /></div>
+        <div className="w-32 truncate font-medium">
+          <FormattedTime time={time} />
+        </div>
       );
     },
   },

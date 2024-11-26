@@ -102,7 +102,9 @@ export const columns: ColumnDef<HintWithRelations>[] = [
     cell: ({ row }) => {
       const time: Date = row.getValue("requestTime");
       return (
-        <div className="w-32 truncate font-medium"><FormattedTime time={time} /></div>
+        <div className="w-32 truncate font-medium">
+          <FormattedTime time={time} />
+        </div>
       );
     },
   },

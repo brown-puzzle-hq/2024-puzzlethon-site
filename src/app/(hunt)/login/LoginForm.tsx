@@ -90,7 +90,9 @@ export function LoginForm() {
             </FormItem>
           )}
         />
-        <Button className="bg-darkblue hover:bg-otherblue" type="submit">Log In</Button>
+        <Button className="bg-darkblue hover:bg-otherblue" type="submit">
+          Log In
+        </Button>
         <div className="py-2 text-sm">
           New to the hunt?{" "}
           <Link href="/register" className="text-perwinkle hover:underline">
@@ -103,5 +105,9 @@ export function LoginForm() {
 }
 
 export function LogoutForm() {
-  return <Button className="bg-darkblue hover:bg-otherblue" onClick={() => logout()}>Logout</Button>;
+  return (
+    <Button className="bg-darkblue hover:bg-otherblue" onClick={() => logout()}>
+      Logout
+    </Button>
+  );
 }

@@ -77,7 +77,9 @@ export default async function Home() {
                 <TableCell className="text-center">
                   {teamRow.correctGuesses ?? 0}
                 </TableCell>
-                <TableCell><FormattedTime time={teamRow.finishTime} /></TableCell>
+                <TableCell>
+                  <FormattedTime time={teamRow.finishTime} />
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

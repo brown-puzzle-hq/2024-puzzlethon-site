@@ -11,13 +11,15 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const session = await auth();
-  const huntComplete = session?.user?.id && await db.query.guesses.findFirst({
-    where: and(
-      eq(guesses.teamId, session.user.id),
-      eq(guesses.puzzleId, "gate-lock"),
-      eq(guesses.isCorrect, true),
-    ),
-  });
+  const huntComplete =
+    session?.user?.id &&
+    (await db.query.guesses.findFirst({
+      where: and(
+        eq(guesses.teamId, session.user.id),
+        eq(guesses.puzzleId, "gate-lock"),
+        eq(guesses.isCorrect, true),
+      ),
+    }));
 
   return (
     <div className="bg-top-left flex h-[100vh] w-[100vw] items-center justify-center bg-[url('/home/maze_background_title.png')] bg-auto bg-no-repeat">

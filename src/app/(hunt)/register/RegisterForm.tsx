@@ -207,7 +207,9 @@ export function RegisterForm({}: RegisterFormProps) {
             </FormItem>
           )}
         />
-        <Button className="bg-darkblue hover:bg-otherblue" type="submit">Register</Button>
+        <Button className="bg-darkblue hover:bg-otherblue" type="submit">
+          Register
+        </Button>
         <div className="py-2 text-sm">
           Already registered for the hunt?{" "}
           <Link href="/login" className="text-perwinkle hover:underline">
