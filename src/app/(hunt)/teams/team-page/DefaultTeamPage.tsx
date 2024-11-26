@@ -36,7 +36,7 @@ export default async function DefaultTeamPage({
   }
 
   return (
-    <div className="flex w-2/3 min-w-36 grow flex-col mb-6">
+    <div className="mb-6 flex w-2/3 min-w-36 grow flex-col">
       <div className="flex flex-col items-center pb-6">
         <h1 className="text-white">Welcome, {team.displayName}!</h1>
         <p>

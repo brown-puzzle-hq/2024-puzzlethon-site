@@ -39,8 +39,11 @@ export const puzzleId = "bloodsuckers";
 export function PuzzleBody(): JSX.Element {
   return (
     <div>
-      <div className="text-center max-w-3xl mb-6">
-        <i>Help us decipher whether stereotypes about these famous bloodsuckers are fact or myth.</i>
+      <div className="mb-6 max-w-3xl text-center">
+        <i>
+          Help us decipher whether stereotypes about these famous bloodsuckers
+          are fact or myth.
+        </i>
       </div>
 
       <div className="mx-auto mb-6 grid max-w-3xl grid-cols-2 gap-10">
@@ -80,7 +83,6 @@ export function PuzzleBody(): JSX.Element {
         <Image src={Vamp12} height={124} className={"mx-auto"} />
         <Image src={Grid12} height={124} className={"mx-auto"} />
       </div>
-
     </div>
   );
 }

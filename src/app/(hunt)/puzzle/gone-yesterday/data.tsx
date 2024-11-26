@@ -34,41 +34,104 @@ export function PuzzleBody(): JSX.Element {
   return (
     <div>
       <div className="mx-auto mb-6 grid max-w-3xl grid-cols-3 gap-4">
-        <div><Image src={Outline1} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag1} height={124} className={"mx-auto"} /></div>
-        <div>_ _ _ _ _ _ _ _ &nbsp; <span className="border-2 border-white">_</span> _ _ _</div>
+        <div>
+          <Image src={Outline1} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag1} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          _ _ _ _ _ _ _ _ &nbsp;{" "}
+          <span className="border-2 border-white">_</span> _ _ _
+        </div>
 
-        <div><Image src={Outline2} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag2} height={124} className={"mx-auto"} /></div>
-        <div>_ _ _ _ _ _ <span className="border-2 border-white">_</span> &nbsp; _ _ _ _ _</div>
+        <div>
+          <Image src={Outline2} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag2} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          _ _ _ _ _ _ <span className="border-2 border-white">_</span> &nbsp; _
+          _ _ _ _
+        </div>
 
-        <div><Image src={Outline3} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag3} height={124} className={"mx-auto"} /></div>
-        <div><span className="border-2 border-white">_</span> _ _ _ _  &nbsp; _ _  &nbsp; _ _ _ _ _ _ _</div>
+        <div>
+          <Image src={Outline3} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag3} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <span className="border-2 border-white">_</span> _ _ _ _ &nbsp; _ _
+          &nbsp; _ _ _ _ _ _ _
+        </div>
 
-        <div><Image src={Outline4} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag4} height={124} className={"mx-auto"} /></div>
-        <div>_ _ _ _ _ _ &nbsp; _ _ &nbsp; _ _. &nbsp; _ _ _ <span className="border-2 border-white">_</span></div>
+        <div>
+          <Image src={Outline4} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag4} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          _ _ _ _ _ _ &nbsp; _ _ &nbsp; _ _. &nbsp; _ _ _{" "}
+          <span className="border-2 border-white">_</span>
+        </div>
 
-        <div><Image src={Outline5} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag5} height={124} className={"mx-auto"} /></div>
-        <div>_ _ <span className="border-2 border-white">_</span> _ _ _ _ _ _    &nbsp;  _ _ _ _</div>
+        <div>
+          <Image src={Outline5} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag5} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          _ _ <span className="border-2 border-white">_</span> _ _ _ _ _ _
+          &nbsp; _ _ _ _
+        </div>
 
-        <div><Image src={Outline6} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag6} height={124} className={"mx-auto"} /></div>
-        <div>_ _ _ <span className="border-2 border-white">_</span> _    &nbsp;  _ _ _ _ _ _ _</div>
+        <div>
+          <Image src={Outline6} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag6} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          _ _ _ <span className="border-2 border-white">_</span> _ &nbsp; _ _ _
+          _ _ _ _
+        </div>
 
-        <div><Image src={Outline7} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag7} height={124} className={"mx-auto"} /></div>
-        <div>_ _ _ _ _ _ _ _ _    &nbsp;   _ _ _ _ <span className="border-2 border-white">_</span> _ _</div>
+        <div>
+          <Image src={Outline7} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag7} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          _ _ _ _ _ _ _ _ _ &nbsp; _ _ _ _{" "}
+          <span className="border-2 border-white">_</span> _ _
+        </div>
 
-        <div><Image src={Outline8} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag8} height={124} className={"mx-auto"} /></div>
-        <div>_ _ _ _ _ _ <span className="border-2 border-white">_</span>  &nbsp;  _ _ _ _ _ _</div>
+        <div>
+          <Image src={Outline8} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag8} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          _ _ _ _ _ _ <span className="border-2 border-white">_</span> &nbsp; _
+          _ _ _ _ _
+        </div>
 
-        <div><Image src={Outline9} height={124} className={"mx-auto"} /></div>
-        <div><Image src={Flag9} height={124} className={"mx-auto"} /></div>
-        <div>_ _ _ _ _ ' _   &nbsp; _ _ _ _ <span className="border-2 border-white">_</span> _ _ _</div>
+        <div>
+          <Image src={Outline9} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          <Image src={Flag9} height={124} className={"mx-auto"} />
+        </div>
+        <div>
+          _ _ _ _ _ ' _ &nbsp; _ _ _ _{" "}
+          <span className="border-2 border-white">_</span> _ _ _
+        </div>
       </div>
     </div>
   );

@@ -20,7 +20,7 @@ export function PuzzleBody(): JSX.Element {
         to stay safe. You’ve also been provided a map of where to go, but you
         only have time to worry about initials.
       </p>
-      <table className="mx-auto mt-8 mb-6 min-w-full table-auto border-collapse text-center">
+      <table className="mx-auto mb-6 mt-8 min-w-full table-auto border-collapse text-center">
         <tbody>
           <tr>
             <td className="border border-white px-4 py-2">Envy</td>

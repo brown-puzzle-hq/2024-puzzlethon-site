@@ -13,7 +13,10 @@ export default function FeedbackDialog({
           <AlertDescription key={e.id} className="overflow-hidden break-words">
             {index != 0 && <br />}
             <p className="whitespace-normal">
-              <strong><FormattedTime time={e.timestamp} /></strong>: {e.description}
+              <strong>
+                <FormattedTime time={e.timestamp} />
+              </strong>
+              : {e.description}
             </p>
           </AlertDescription>
         ))}
