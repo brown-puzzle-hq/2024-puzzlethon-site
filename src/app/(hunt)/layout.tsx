@@ -1,15 +1,57 @@
 import "~/styles/globals.css";
-import { HuntTopNav } from "../nav/HuntTopNav";
+import Link from "next/link";
 import { Toaster } from "@/components/ui/toaster";
 import { HuntTopNavSpacer } from "../nav/HuntTopNavSpacer";
-import Link from "next/link";
+import { auth } from "~/server/auth/auth";
+import { LogoutButton } from "../nav/LogoutButton";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const session = await auth();
   return (
     <>
-      <HuntTopNav />
+      <nav className="fixed z-50 flex w-full justify-between bg-darkblue p-4">
+        <div className="flex space-x-4 text-white">
+          <Link href="/" className="hover:underline">
+            Home
+          </Link>
+          <Link href="/map" className="hover:underline">
+            Map
+          </Link>
+          <Link href="/puzzle" className="hover:underline">
+            Puzzles
+          </Link>
+          <Link href="/teams" className="hover:underline">
+            Teams
+          </Link>
+          <Link href="/feedback" className="hover:underline">
+            Feedback
+          </Link>
+        </div>
+        <div className="flex space-x-4 text-white">
+          {session?.user?.id ? (
+            <>
+              <Link
+                href={`/teams/${session.user.username}`}
+                className="hover:underline"
+              >
+                {session.user.displayName}
+              </Link>
+              {session?.user?.role === "admin" && (
+                <Link href="/admin" className="hover:underline">
+                  Admin
+                </Link>
+              )}
+              <LogoutButton />
+            </>
+          ) : (
+            <Link href="/login" className="hover:underline">
+              Login
+            </Link>
+          )}
+        </div>
+      </nav>
       <HuntTopNavSpacer />
       <main className="to-dark-blue flex min-h-[calc(100vh-80px-2em)] bg-gradient-to-t from-slate-500 text-white">
         {children}
