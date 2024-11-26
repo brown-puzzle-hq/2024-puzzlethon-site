@@ -24,6 +24,8 @@ import Grid10 from "./images/10-grid.png";
 import Grid11 from "./images/11-grid.png";
 import Grid12 from "./images/12-grid.png";
 
+import type { JSX } from "react";
+
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
  * It should be equal to the name of the folder this file is currently under.

@@ -1,7 +1,4 @@
-"use server";
-
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { auth } from "~/server/auth/auth";
 import { db } from "@/db/index";
 import { guesses, hints } from "@/db/schema";

@@ -1,4 +1,3 @@
-"use server";
 import { auth } from "@/auth";
 import { HUNT_START_TIME } from "@/hunt.config";
 import Link from "next/link";

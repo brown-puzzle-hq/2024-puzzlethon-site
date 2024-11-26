@@ -8,6 +8,8 @@ export const puzzleId = "staze";
 import Image from "next/image";
 import map from "./images/map.png";
 
+import type { JSX } from "react";
+
 /**
  * The `PuzzleBody` renders above the guess submission form. Put flavor text, images,
  * and interactive puzzle components here.
