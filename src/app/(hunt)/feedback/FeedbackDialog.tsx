@@ -2,9 +2,11 @@ import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { FormattedTime } from "~/lib/time";
 
 export default function FeedbackDialog({
+  showTeam,
   feedbackList,
 }: {
-  feedbackList: { id: number; description: string; timestamp: Date }[];
+  showTeam: boolean;
+  feedbackList: { id: number; teamId: string; description: string; timestamp: Date }[];
 }) {
   if (feedbackList.length > 0) {
     return (
@@ -16,6 +18,7 @@ export default function FeedbackDialog({
               <strong>
                 <FormattedTime time={e.timestamp} />
               </strong>
+              {showTeam && <> ({e.teamId})</>}
               : {e.description}
             </p>
           </AlertDescription>

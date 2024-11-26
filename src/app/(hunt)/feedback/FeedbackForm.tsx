@@ -22,9 +22,13 @@ export const feedbackFormSchema = z.object({
 });
 
 export default function FeedbackForm({
+  teamId,
+  showTeam,
   feedbackList,
 }: {
-  feedbackList: { id: number; description: string; timestamp: Date }[];
+  teamId: string;
+  showTeam: boolean;
+  feedbackList: { id: number; teamId: string; description: string; timestamp: Date }[];
 }) {
   const [error, setError] = useState<string | null>(null);
 
@@ -43,6 +47,7 @@ export default function FeedbackForm({
       setError(null);
       const newFeedback = {
         id: feedbackList.length,
+        teamId: teamId,
         description: data.description,
         timestamp: new Date(),
       };
@@ -85,7 +90,7 @@ export default function FeedbackForm({
           </Button>
         </form>
       </Form>
-      <FeedbackDialog feedbackList={feedbackList} />
+      <FeedbackDialog showTeam={showTeam} feedbackList={feedbackList} />
     </>
   );
 }
