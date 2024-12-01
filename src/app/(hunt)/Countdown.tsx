@@ -45,13 +45,10 @@ export function Countdown({ targetDate }: { targetDate: Date }) {
   }
 
   return (
-    <div>
-      <p>
-        {timeRemaining.days} days, {timeRemaining.hours} hours,{" "}
-        {timeRemaining.minutes} minutes, {timeRemaining.seconds} seconds until
-        the hunt starts.
-      </p>
-    </div>
+    <>
+      {timeRemaining.days} days, {timeRemaining.hours} hours,{" "}
+      {timeRemaining.minutes} minutes, {timeRemaining.seconds} seconds
+    </>
   );
 }
 
