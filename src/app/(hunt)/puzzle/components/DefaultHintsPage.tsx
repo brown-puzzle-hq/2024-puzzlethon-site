@@ -27,11 +27,10 @@ export default async function DefaultHintsPage({
   if (!session?.user?.id) {
     return (
       <div>
-        You need to be{" "}
         <Link href="/login" className="text-perwinkle hover:underline">
-          logged
+          Login
         </Link>{" "}
-        in to see previous hints.
+        to see previous hints.
       </div>
     );
   }

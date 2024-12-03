@@ -57,7 +57,7 @@ export default function HintForm({
 
   function getFormDescription() {
     if (currDate > HUNT_END_TIME) {
-      return <>The hunt has ended and live-hinting has been closed.</>;
+      return <>The hunt has ended and live hinting has been closed.</>;
     }
 
     if (isSolved) {

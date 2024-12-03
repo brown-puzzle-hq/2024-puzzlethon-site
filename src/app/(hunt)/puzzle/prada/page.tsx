@@ -4,6 +4,7 @@ import { copyText, RemotePuzzleBody, InPersonPuzzleBody } from "./data";
 import { puzzleId } from "./data";
 import { canViewPuzzle } from "~/hunt.config";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 
 export default async function Page() {
   if (!(await canViewPuzzle(puzzleId))) {
@@ -15,7 +16,11 @@ export default async function Page() {
     return (
       <p>
         This puzzle tests some of the website's technical capabilities. You must
-        be logged in to solve this page.
+        be{" "}
+        <Link href="/login" className="text-perwinkle hover:underline">
+          logged in
+        </Link>{" "}
+        to solve this puzzle.
       </p>
     );
   }
