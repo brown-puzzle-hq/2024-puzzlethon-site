@@ -32,7 +32,7 @@ export default async function DefaultPuzzlePage({
         <div className="mt-4">{puzzleBody}</div>
         {copyText && <CopyButton copyText={copyText}></CopyButton>}
       </div>
-    )
+    );
   }
 
   // Get errata if user is logged in

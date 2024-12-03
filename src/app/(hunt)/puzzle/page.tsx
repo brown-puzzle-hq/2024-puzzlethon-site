@@ -45,7 +45,7 @@ export default async function Home() {
     answer: string;
   }[];
 
-  // If the user is logged in and the hunt has not ended 
+  // If the user is logged in and the hunt has not ended
   if (session?.user?.id && new Date() < HUNT_END_TIME) {
     let initialPuzzles = await db.query.puzzles.findMany({
       columns: { id: true, name: true, answer: true },

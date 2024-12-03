@@ -195,7 +195,7 @@ export async function canViewSolution(puzzleId: string) {
     return true;
   }
 
-  // If the hunt has not ended, users must be signed-in 
+  // If the hunt has not ended, users must be signed-in
   // And have solved the puzzle
   const session = await auth()!;
   if (!session?.user?.id) {
@@ -220,7 +220,7 @@ export async function canViewPuzzle(puzzleId: string) {
     return true;
   }
 
-  // If the hunt has not ended, users must be signed-in 
+  // If the hunt has not ended, users must be signed-in
   // And have unlocked the puzzle
   const session = await auth();
   if (!session?.user?.id) {

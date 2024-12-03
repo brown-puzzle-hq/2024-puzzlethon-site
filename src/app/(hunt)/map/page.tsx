@@ -23,8 +23,8 @@ export default async function Home() {
         <div>
           <Link href="/login" className="text-perwinkle hover:underline">
             Login
-          </Link>
-          {" "}to see the map.
+          </Link>{" "}
+          to see the map.
         </div>
       </div>
     );

@@ -50,9 +50,7 @@ export default async function DefaultSolutionPage({
 
   // Check if there is solution
   if (!solutionBody) {
-    return (
-      <div>There are currently no solutions for this puzzle.</div>
-    )
+    return <div>There are currently no solutions for this puzzle.</div>;
   }
 
   return (

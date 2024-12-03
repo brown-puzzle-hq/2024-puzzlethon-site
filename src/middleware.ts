@@ -9,7 +9,6 @@ export default auth(async (req) => {
   // if (req.auth?.user?.role === "admin") {
   //   return;
   // }
-
   // // Protect admin pages from non-admin users
   // if (
   //   req.auth?.user?.role !== "admin" &&
@@ -18,7 +17,6 @@ export default auth(async (req) => {
   //   const newUrl = new URL("./", req.nextUrl.origin);
   //   return Response.redirect(newUrl);
   // }
-
   // Protect puzzle pages.
   // This only matches on /puzzle/puzzleId, not /puzzle/puzzleId/solution
   // or /puzzle/puzzleId/hint
