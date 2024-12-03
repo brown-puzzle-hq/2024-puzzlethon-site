@@ -9,15 +9,27 @@ import CopyButton from "../components/CopyButton";
 import GateLockEscape from "./GateLockEscape";
 import { PuzzleBody } from "./data";
 import Image from "next/image";
+import Link from "next/link";
 
 export default async function Page() {
-  // Get user
-  const session = await auth()!;
-  if (!session?.user?.id || !(await canViewPuzzle(puzzleId))) {
+  if (!(await canViewPuzzle(puzzleId))) {
     redirect("/404");
   }
 
-  // Get solved metas
+  const session = await auth()!;
+  if (!session?.user?.id) {
+    return (
+      <p>
+        This puzzle tests some of the website's technical capabilities. You must
+        be{" "}
+        <Link href="/login" className="text-perwinkle hover:underline">
+          logged in
+        </Link>{" "}
+        to solve this puzzle.
+      </p>
+    );
+  }
+
   const metas = ["public-eye-exam", "alice", "maize-maze"];
   const metasSolved = await db.query.guesses.findMany({
     columns: { puzzleId: true },
