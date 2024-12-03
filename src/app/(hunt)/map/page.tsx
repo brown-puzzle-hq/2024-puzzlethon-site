@@ -1,3 +1,4 @@
+import Link from "next/link";
 import "@pixi/events";
 import Map from "./Map";
 import { auth } from "~/server/auth/auth";
@@ -12,16 +13,21 @@ import {
   numberToPuzzleIcon,
   numberToPuzzlePieces,
 } from "./types";
-import {
-  numbersToPuzzles,
-  puzzlesToNumbers,
-  INITIAL_PUZZLES,
-} from "~/hunt.config";
+import { puzzlesToNumbers, INITIAL_PUZZLES } from "~/hunt.config";
 
 export default async function Home() {
   const session = await auth();
   if (!session?.user?.id) {
-    return <div>Login to see the map.</div>;
+    return (
+      <div className="mx-auto my-auto">
+        <div>
+          <Link href="/login" className="text-perwinkle hover:underline">
+            Login
+          </Link>
+          {" "}to see the map.
+        </div>
+      </div>
+    );
   }
 
   // Get unlocked blocks

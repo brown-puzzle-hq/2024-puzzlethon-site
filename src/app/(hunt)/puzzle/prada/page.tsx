@@ -2,12 +2,22 @@ import { auth } from "~/server/auth/auth";
 import DefaultPuzzlePage from "../components/DefaultPuzzlePage";
 import { copyText, RemotePuzzleBody, InPersonPuzzleBody } from "./data";
 import { puzzleId } from "./data";
+import { canViewPuzzle } from "~/hunt.config";
 import { redirect } from "next/navigation";
 
 export default async function Page() {
+  if (!(await canViewPuzzle(puzzleId))) {
+    redirect("/404");
+  }
+
   const session = await auth();
   if (!session?.user?.id) {
-    redirect("/puzzle");
+    return (
+      <p>
+        This puzzle tests some of the website's technical capabilities. You must
+        be logged in to solve this page.
+      </p>
+    );
   }
 
   const interactionMode = session.user.interactionMode;
