@@ -28,9 +28,6 @@ export const puzzleId = "public-eye-exam";
 
 export async function PuzzleBody() {
   const session = await auth();
-  if (!session?.user?.id) {
-    redirect("/puzzle");
-  }
 
   const feeders = [
     "redacted",
@@ -39,13 +36,21 @@ export async function PuzzleBody() {
     "gone-yesterday",
     "who-am-i",
   ];
-  const solvedFeeders = await db.query.guesses.findMany({
-    where: and(
-      inArray(guesses.puzzleId, feeders),
-      eq(guesses.teamId, session.user.id),
-      eq(guesses.isCorrect, true),
-    ),
-  });
+
+  var solvedFeeders = 0;
+
+  if (!session?.user?.id) {
+    solvedFeeders = 5;
+  } else {
+    solvedFeeders = (await db.query.guesses.findMany({
+      where: and(
+        inArray(guesses.puzzleId, feeders),
+        eq(guesses.teamId, session.user.id),
+        eq(guesses.isCorrect, true),
+      ),
+    })).length;
+  }
+
   const countToImage: Record<number, StaticImageData> = {
     0: publicEyeExamBlur0,
     1: publicEyeExamBlur1,
@@ -54,7 +59,8 @@ export async function PuzzleBody() {
     4: publicEyeExamBlur4,
     5: publicEyeExamBlur5,
   };
-  const image = countToImage[solvedFeeders.length]!;
+
+  const image = countToImage[solvedFeeders]!;
 
   return (
     <div>
@@ -108,7 +114,7 @@ export async function PuzzleBody() {
           width={1530 * 0.2}
           height={2400 * 0.2}
           src={image}
-          alt={`Public eye exam blur ${solvedFeeders.length}`}
+          alt={`Public eye exam blur ${solvedFeeders}`}
         />
       </div>
     </div>
