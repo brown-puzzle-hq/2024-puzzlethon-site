@@ -13,7 +13,12 @@ import {
   numberToPuzzleIcon,
   numberToPuzzlePieces,
 } from "./types";
-import { puzzlesToNumbers, INITIAL_PUZZLES, HUNT_END_TIME } from "~/hunt.config";
+import {
+  puzzlesToNumbers,
+  INITIAL_PUZZLES,
+  HUNT_END_TIME,
+} from "~/hunt.config";
+import PostHuntDialog from "../puzzle/components/PostHuntDialog";
 
 export default async function Home() {
   const session = await auth();
@@ -42,20 +47,19 @@ export default async function Home() {
     unlockedPuzzles = (
       await db.query.puzzles.findMany({
         columns: { id: true },
-      }))?.map((puzzle) => puzzle.id)
-      ;
+      })
+    )?.map((puzzle) => puzzle.id);
   } else {
-    unlockedPuzzles =
-      [
-        ...INITIAL_PUZZLES,
-        ...(
-          await db.query.unlocks.findMany({
-            columns: { puzzleId: true },
-            where: eq(unlocks.teamId, session.user.id),
-          })
-        )?.map((unlock) => unlock.puzzleId)
-      ];
-  };
+    unlockedPuzzles = [
+      ...INITIAL_PUZZLES,
+      ...(
+        await db.query.unlocks.findMany({
+          columns: { puzzleId: true },
+          where: eq(unlocks.teamId, session.user.id),
+        })
+      )?.map((unlock) => unlock.puzzleId),
+    ];
+  }
 
   for (const puzzleId of unlockedPuzzles) {
     const puzzleNumber = puzzlesToNumbers[puzzleId]!;
@@ -83,8 +87,13 @@ export default async function Home() {
   const uniquePuzzlePieces = Array.from(new Set(puzzlePieces));
 
   return (
-    <div className="mx-auto mb-10">
+    <div className="mx-auto mb-10 flex flex-col items-center">
       <h1 className="mb-6 text-center">Map!</h1>
+      {!session?.user?.id && (
+        <div className="w-2/3 min-w-36">
+          <PostHuntDialog />
+        </div>
+      )}
       <Map
         puzzleIcons={uniquePuzzleIcons}
         puzzleSections={uniquePuzzleSections}
