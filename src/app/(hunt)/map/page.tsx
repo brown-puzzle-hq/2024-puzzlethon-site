@@ -13,11 +13,11 @@ import {
   numberToPuzzleIcon,
   numberToPuzzlePieces,
 } from "./types";
-import { puzzlesToNumbers, INITIAL_PUZZLES } from "~/hunt.config";
+import { puzzlesToNumbers, INITIAL_PUZZLES, HUNT_END_TIME } from "~/hunt.config";
 
 export default async function Home() {
   const session = await auth();
-  if (!session?.user?.id) {
+  if (new Date() < HUNT_END_TIME && !session?.user?.id) {
     return (
       <div className="mx-auto my-auto">
         <div>
@@ -35,17 +35,27 @@ export default async function Home() {
   var puzzleSections: PuzzleSection[] = [];
   var puzzleIcons: PuzzleBlock[] = [];
   var puzzlePieces: PuzzleSection[] = [];
+  var unlockedPuzzles: string[] = [];
 
-  // Includes puzzles in unlock table and initial puzzles
-  const unlockedPuzzles = [
-    ...INITIAL_PUZZLES,
-    ...(
-      await db.query.unlocks.findMany({
-        columns: { puzzleId: true },
-        where: eq(unlocks.teamId, session.user.id),
-      })
-    )?.map((unlock) => unlock.puzzleId),
-  ];
+  // If the user is not logged in (and it is passed HUNT_END_TIME), show all puzzles
+  if (!session?.user?.id) {
+    unlockedPuzzles = (
+      await db.query.puzzles.findMany({
+        columns: { id: true },
+      }))?.map((puzzle) => puzzle.id)
+      ;
+  } else {
+    unlockedPuzzles =
+      [
+        ...INITIAL_PUZZLES,
+        ...(
+          await db.query.unlocks.findMany({
+            columns: { puzzleId: true },
+            where: eq(unlocks.teamId, session.user.id),
+          })
+        )?.map((unlock) => unlock.puzzleId)
+      ];
+  };
 
   for (const puzzleId of unlockedPuzzles) {
     const puzzleNumber = puzzlesToNumbers[puzzleId]!;
@@ -66,31 +76,6 @@ export default async function Home() {
       puzzleSections = puzzleSections.concat(puzzleSection);
     }
   }
-
-  // NOTE: This must be non-empty.
-  // const unlockedPuzzles = [
-  //   1, 2, 3, 5, 7, 9, 11, 13, 15, 4, 17, 6, 8, 10, 12, 22, 14, 19, 16, 18, 20,
-  //   21, 23,
-  // ];
-  // const unlockedPuzzles = [
-  //   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-  //   21, 22, 23,
-  // ];
-
-  // for (const number of unlockedPuzzles) {
-  //   puzzleSections = puzzleSections.concat(numberToPuzzleSections[number]!);
-  //   puzzlePieces = puzzlePieces.concat(numberToPuzzlePieces[number]!);
-
-  //   puzzleBlocks.push({
-  //     ...numberToPuzzleBlock[number]!,
-  //     puzzleId: numbersToPuzzles[number]!,
-  //   });
-
-  //   puzzleIcons.push({
-  //     ...numberToPuzzleIcon[number]!,
-  //     puzzleId: numbersToPuzzles[number]!,
-  //   });
-  // }
 
   const uniquePuzzleSections = Array.from(new Set(puzzleSections));
   const uniquePuzzleBlocks = Array.from(new Set(puzzleBlocks));
