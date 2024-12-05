@@ -14,14 +14,10 @@ export default async function Page() {
   const session = await auth();
   if (!session?.user?.id) {
     return (
-      <p>
-        This puzzle tests some of the website's technical capabilities. You must
-        be{" "}
-        <Link href="/login" className="text-perwinkle hover:underline">
-          logged in
-        </Link>{" "}
-        to solve this puzzle.
-      </p>
+      <>
+        {RemotePuzzleBody()}
+        {InPersonPuzzleBody()}
+      </>
     );
   }
 
