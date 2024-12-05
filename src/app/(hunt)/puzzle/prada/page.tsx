@@ -4,7 +4,7 @@ import { copyText, RemotePuzzleBody, InPersonPuzzleBody } from "./data";
 import { puzzleId } from "./data";
 import { canViewPuzzle } from "~/hunt.config";
 import { redirect } from "next/navigation";
-import Link from "next/link";
+import PostHuntDialog from "../components/PostHuntDialog";
 
 export default async function Page() {
   if (!(await canViewPuzzle(puzzleId))) {
@@ -15,6 +15,9 @@ export default async function Page() {
   if (!session?.user?.id) {
     return (
       <>
+        <div className="w-2/3 min-w-36">
+          <PostHuntDialog />
+        </div>
         {RemotePuzzleBody()}
         {InPersonPuzzleBody()}
       </>
