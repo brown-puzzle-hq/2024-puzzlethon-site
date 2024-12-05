@@ -12,6 +12,7 @@ import publicEyeExamBlur4 from "./images/publiceyeexamblur4.png";
 import publicEyeExamBlur5 from "./images/publiceyeexamblur5.png";
 
 import type { JSX } from "react";
+import PostHuntDialog from "../components/PostHuntDialog";
 
 /**
  * The puzzle ID is used to uniquely identify the puzzle in the database.
@@ -28,9 +29,6 @@ export const puzzleId = "public-eye-exam";
 
 export async function PuzzleBody() {
   const session = await auth();
-  if (!session?.user?.id) {
-    redirect("/puzzle");
-  }
 
   const feeders = [
     "redacted",
@@ -39,13 +37,23 @@ export async function PuzzleBody() {
     "gone-yesterday",
     "who-am-i",
   ];
-  const solvedFeeders = await db.query.guesses.findMany({
-    where: and(
-      inArray(guesses.puzzleId, feeders),
-      eq(guesses.teamId, session.user.id),
-      eq(guesses.isCorrect, true),
-    ),
-  });
+
+  var solvedFeeders = 0;
+
+  if (!session?.user?.id) {
+    solvedFeeders = 5;
+  } else {
+    solvedFeeders = (
+      await db.query.guesses.findMany({
+        where: and(
+          inArray(guesses.puzzleId, feeders),
+          eq(guesses.teamId, session.user.id),
+          eq(guesses.isCorrect, true),
+        ),
+      })
+    ).length;
+  }
+
   const countToImage: Record<number, StaticImageData> = {
     0: publicEyeExamBlur0,
     1: publicEyeExamBlur1,
@@ -54,64 +62,67 @@ export async function PuzzleBody() {
     4: publicEyeExamBlur4,
     5: publicEyeExamBlur5,
   };
-  const image = countToImage[solvedFeeders.length]!;
+
+  const image = countToImage[solvedFeeders]!;
 
   return (
-    <div>
-      <div className="mb-6 text-center">
-        <i>This is a metapuzzle. It uses answers from 5 of the feeders.</i>
-      </div>
+    <>
+      <div>
+        <div className="mb-6 text-center">
+          <i>This is a metapuzzle. It uses answers from 5 of the feeders.</i>
+        </div>
 
-      <div className="mx-auto mb-6 max-w-4xl">
-        You've come upon a very unconventional ophthalmologist. She makes you
-        take this eye exam five times in a row, scoring you by sums of letter
-        values. But right now your eyes are darting around...
-      </div>
+        <div className="mx-auto mb-6 max-w-4xl">
+          You've come upon a very unconventional ophthalmologist. She makes you
+          take this eye exam five times in a row, scoring you by sums of letter
+          values. But right now your eyes are darting around...
+        </div>
 
-      <div className="mx-auto mb-6 max-w-4xl">
-        What do you need to exhibit to pass the eye exam?
-      </div>
+        <div className="mx-auto mb-6 max-w-4xl">
+          What do you need to exhibit to pass the eye exam?
+        </div>
 
-      <div className="mx-auto mb-6 max-w-4xl text-center">
-        <span className="border-2 border-white">_ _</span> _ _{" "}
-        <span className="border-2 border-white">_ _ _ _ _</span> _ _{" "}
-        <span className="border-2 border-white">_ _ _ _</span>
-      </div>
+        <div className="mx-auto mb-6 max-w-4xl text-center">
+          <span className="border-2 border-white">_ _</span> _ _{" "}
+          <span className="border-2 border-white">_ _ _ _ _</span> _ _{" "}
+          <span className="border-2 border-white">_ _ _ _</span>
+        </div>
 
-      <div className="mx-auto mb-6 max-w-4xl text-center">
-        _ _ <span className="border-2 border-white">_ _</span> _ _{" "}
-        <span className="border-2 border-white">_ _</span> _ _ _ _ _ _ _ _ _ _ _
-        _ _ <span className="border-2 border-white">_ _ _ _</span> _ _ _ _ _ _ _
-        _ _ _ _ _ _ _ _ _
-      </div>
+        <div className="mx-auto mb-6 max-w-4xl text-center">
+          _ _ <span className="border-2 border-white">_ _</span> _ _{" "}
+          <span className="border-2 border-white">_ _</span> _ _ _ _ _ _ _ _ _ _
+          _ _ _ <span className="border-2 border-white">_ _ _ _</span> _ _ _ _ _
+          _ _ _ _ _ _ _ _ _ _ _
+        </div>
 
-      <div className="mx-auto mb-6 max-w-4xl text-center">
-        <span className="border-2 border-white">_</span>{" "}
-        <span className="border-2 border-white">_ _</span> _ _{" "}
-        <span className="border-2 border-white">_</span>
-      </div>
+        <div className="mx-auto mb-6 max-w-4xl text-center">
+          <span className="border-2 border-white">_</span>{" "}
+          <span className="border-2 border-white">_ _</span> _ _{" "}
+          <span className="border-2 border-white">_</span>
+        </div>
 
-      <div className="mx-auto mb-6 max-w-4xl text-center">
-        <span className="border-2 border-white">_</span> _ _{" "}
-        <span className="border-2 border-white">_</span> _ _{" "}
-        <span className="border-2 border-white">_ _</span>
-      </div>
+        <div className="mx-auto mb-6 max-w-4xl text-center">
+          <span className="border-2 border-white">_</span> _ _{" "}
+          <span className="border-2 border-white">_</span> _ _{" "}
+          <span className="border-2 border-white">_ _</span>
+        </div>
 
-      <div className="mx-auto mb-6 max-w-4xl text-center">
-        <span className="border-2 border-white">_</span>{" "}
-        <span className="border-2 border-white">_ _</span>{" "}
-        <span className="border-2 border-white">_ _ _ _ _</span> _
-      </div>
+        <div className="mx-auto mb-6 max-w-4xl text-center">
+          <span className="border-2 border-white">_</span>{" "}
+          <span className="border-2 border-white">_ _</span>{" "}
+          <span className="border-2 border-white">_ _ _ _ _</span> _
+        </div>
 
-      <div className="mb-6 flex justify-center">
-        <Image
-          width={1530 * 0.2}
-          height={2400 * 0.2}
-          src={image}
-          alt={`Public eye exam blur ${solvedFeeders.length}`}
-        />
+        <div className="mb-6 flex justify-center">
+          <Image
+            width={1530 * 0.2}
+            height={2400 * 0.2}
+            src={image}
+            alt={`Public eye exam blur ${solvedFeeders}`}
+          />
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
