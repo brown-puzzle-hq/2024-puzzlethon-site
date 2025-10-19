@@ -43,7 +43,7 @@ export async function insertTeam(
     });
 
     await axios.post(process.env.DISCORD_WEBHOOK_URL!, {
-      content: `:busts_in_silhouette: **New Team**: ${displayName} ([${username}](https://puzzlethon.brownpuzzle.club/teams/${username}))`,
+      content: `:busts_in_silhouette: **New Team**: ${displayName} ([${username}](https://2024.puzzlethon.brownpuzzle.club/teams/${username}))`,
     });
 
     return login(username, password);
