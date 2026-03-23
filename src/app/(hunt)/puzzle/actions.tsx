@@ -74,7 +74,7 @@ export async function insertGuess(puzzleId: string, guess: string) {
   });
 
   await axios.post(process.env.DISCORD_WEBHOOK_URL!, {
-    content: `${puzzleId == "gate-lock" && correct ? "🏆" : "🧩"} **Guess** by [${user?.username}](https://2024.puzzlethon.brownpuzzle.club/teams/${user?.username}) on [${puzzleId}](https://2024.puzzlethon.brownpuzzle.club/puzzle/${puzzleId}): \`${guess}\` [${correct ? "✓" : "✕"}]`,
+    content: `${puzzleId == "gate-lock" && correct ? "🏆" : "🧩"} **Guess** by [${user?.username}](https://2024.puzzlethon.brownpuzzleclub.com/teams/${user?.username}) on [${puzzleId}](https://2024.puzzlethon.brownpuzzleclub.com/puzzle/${puzzleId}): \`${guess}\` [${correct ? "✓" : "✕"}]`,
   });
 
   revalidatePath(`/puzzle/${puzzleId}`);
@@ -119,7 +119,7 @@ export async function insertHint(puzzleId: string, hint: string) {
 
     // TODO: get specific hint ID
     await axios.post(process.env.DISCORD_WEBHOOK_URL!, {
-      content: `🙏 **Hint** [request](https://2024.puzzlethon.brownpuzzle.club/admin/hints) by [${user?.username}](https://2024.puzzlethon.brownpuzzle.club/teams/${user?.username}) on [${puzzleId}](https://2024.puzzlethon.brownpuzzle.club/puzzle/${puzzleId}): _${hint}_ <@&1310029428864057504>`,
+      content: `🙏 **Hint** [request](https://2024.puzzlethon.brownpuzzleclub.com/admin/hints) by [${user?.username}](https://2024.puzzlethon.brownpuzzleclub.com/teams/${user?.username}) on [${puzzleId}](https://2024.puzzlethon.brownpuzzleclub.com/puzzle/${puzzleId}): _${hint}_ <@&1310029428864057504>`,
     });
   }
 }

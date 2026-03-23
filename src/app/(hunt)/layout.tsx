@@ -69,7 +69,7 @@ export default async function RootLayout({
           </Link>{" "}
           to your friendly neighborhood{" "}
           <Link
-            href="http://brownpuzzle.club/"
+            href="http://brownpuzzleclub.com/"
             className="text-blue-300 hover:underline"
           >
             puzzle club
