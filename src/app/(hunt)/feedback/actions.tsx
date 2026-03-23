@@ -23,7 +23,7 @@ export async function insertFeedback(description: string) {
   });
 
   await axios.post(process.env.DISCORD_WEBHOOK_URL!, {
-    content: `📝 **Feedback** by [${user?.username}](https://2024.puzzlethon.brownpuzzle.club/teams/${user?.username}): _${description}_`,
+    content: `📝 **Feedback** by [${user?.username}](https://2024.puzzlethon.brownpuzzleclub.com/teams/${user?.username}): _${description}_`,
   });
 
   return { error: null };
